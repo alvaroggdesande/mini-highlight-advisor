@@ -259,5 +259,20 @@
   "layers": {
     "out_of_order": "Una capa superior es más oscura que la de debajo, así que las luces se verán mal.",
     "sort": "Ordenar de oscuro a claro"
+  },
+  "cutout": {
+    "title": "¿Es esta tu mini?",
+    "working": "Buscando tu mini…",
+    "downloading": "Descargando la herramienta de recorte. Solo la primera vez.",
+    "hint": "Las zonas rosas se ignorarán. Borra lo que no sea la mini, como los dedos o un mango de pintura.",
+    "tool": "Modo del pincel",
+    "erase": "Borrar",
+    "keep": "Conservar",
+    "move": "Mover",
+    "zoom": "Zoom",
+    "brush": "Tamaño del pincel",
+    "undo": "Deshacer",
+    "reset": "Empezar de nuevo",
+    "use": "Usar este recorte"
   }
 }

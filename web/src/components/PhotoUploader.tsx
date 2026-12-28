@@ -4,6 +4,7 @@ import { Badge, Button, Group, Image, Paper, Stack, Text, Title, UnstyledButton 
 import { listSamplePhotos, sampleBook, samplePhotoBlob, uploadPhoto } from "../api/client";
 import type { SampleBook, SamplePhoto } from "../api/types";
 import { useProjectStore } from "../store/projectStore";
+import { useCutout } from "../hooks/useCutout";
 import { downscaleImage } from "../lib/downscale";
 import { ErrorNotice } from "./ErrorNotice";
 import { PhotoTips } from "./PhotoTips";
@@ -14,6 +15,7 @@ export function PhotoUploader() {
   const [samples, setSamples] = useState<SamplePhoto[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { cutOut, dialog } = useCutout();
   const [tipsOpen, setTipsOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -23,6 +25,17 @@ export function PhotoUploader() {
     setBusy(true); setError(null);
     try { initFromPhoto(await uploadPhoto(await downscaleImage(blob), name), book); }
     catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(false); }
+  }
+
+  /** The user's own photo: find the mini first, then upload only that. */
+  async function handleFile(file: File) {
+    setBusy(true); setError(null);
+    try {
+      const photo = await downscaleImage(file);
+      const cut = await cutOut(photo);
+      if (cut) await handleBlob(cut, cut === photo ? file.name : "cutout.png");
+    } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
 
@@ -38,6 +51,7 @@ export function PhotoUploader() {
 
   return (
     <Stack gap="sm" mt="md">
+      {dialog}
       <Stack gap={4}>
         <Title order={4}>{t("intro.headline")}</Title>
         <Text size="sm" c="dimmed">{t("intro.sub")}</Text>
@@ -58,7 +72,7 @@ export function PhotoUploader() {
         type="file"
         accept="image/png,image/jpeg"
         style={{ display: "none" }}
-        onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) handleBlob(f, f.name); }}
+        onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) handleFile(f); }}
       />
       {samples.length > 0 && (
         <>

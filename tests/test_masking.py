@@ -44,3 +44,12 @@ def test_compute_mask_falls_back_to_grabcut_without_alpha(monkeypatch):
     monkeypatch.setattr(masking, "mask_from_grabcut", lambda img: sentinel)
     out = compute_mask(rgb, None)
     assert out is sentinel
+
+
+def test_mask_from_alpha_keeps_big_detached_parts_and_drops_specks():
+    alpha = np.zeros((100, 100), np.uint8)
+    alpha[40:95, 20:80] = 255      # body
+    alpha[5:25, 40:60] = 255       # banner, cut off from the body
+    alpha[2:5, 2:5] = 255          # speck
+    m = mask_from_alpha(alpha)
+    assert m[60, 50] and m[15, 50] and not m[3, 3]
