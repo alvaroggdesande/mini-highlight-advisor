@@ -14,8 +14,19 @@ def _largest_blob(binary: np.ndarray) -> np.ndarray:
     return binary > 0
 
 
+_MIN_PART_FRAC = 0.05   # detached parts smaller than this (vs the biggest) are scraps
+
+
 def mask_from_alpha(alpha: np.ndarray, thresh: int = 128) -> np.ndarray:
-    return _largest_blob((alpha > thresh).astype(np.uint8) * 255)
+    """Opaque pixels, minus specks. Sizeable detached parts stay: a banner whose thin
+    pole broke, or a part the user brushed back in, is still the mini."""
+    binary = (alpha > thresh).astype(np.uint8)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(binary, connectivity=8)
+    if n > 1:
+        areas = stats[1:, cv2.CC_STAT_AREA]
+        keep = 1 + np.flatnonzero(areas >= _MIN_PART_FRAC * areas.max())
+        binary = np.isin(labels, keep).astype(np.uint8)
+    return cv2.morphologyEx(binary, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0
 
 
 def mask_from_grabcut(rgb: np.ndarray, iters: int = 5, border: int = 8) -> np.ndarray:

@@ -78,6 +78,12 @@ A React+Vite frontend and FastAPI backend coexist alongside the Streamlit app.
 
 **Shared core:** `src/` is untouched and used by both the backend and Streamlit UI.
 
+**Background removal (web only):** `web/src/lib/cutout.ts` runs in the browser before
+upload: ISNet (88 MB, Hugging Face, pinned + checksummed) on computers with WebGPU,
+U2-Netp (`web/public/models/`, 4.6 MB) elsewhere. `CutoutDialog` lets the user fix it with
+a brush; the result is uploaded as a transparent PNG, so the server's alpha path is used.
+If no model can run, the plain photo is uploaded and the server falls back to GrabCut.
+
 **Streamlit coexistence:** Streamlit (`streamlit run app.py` on :8501) continues
 to run independently. The React app does not replace it; both are available.
 

@@ -3,6 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
 import { PhotoUploader } from "./PhotoUploader";
 import { useProjectStore } from "../store/projectStore";
+import * as cutoutHook from "../hooks/useCutout";
 import * as client from "../api/client";
 
 beforeEach(() => useProjectStore.setState(useProjectStore.getInitialState(), true));
@@ -66,4 +67,14 @@ it("a sample with a colour plan opens already coloured", async () => {
   render(<MantineProvider><PhotoUploader /></MantineProvider>);
   (await screen.findByRole("button", { name: /Rat/ })).click();
   await waitFor(() => expect(useProjectStore.getState().angles[0]?.book.drawn[0].name).toBe("Armour"));
+});
+
+it("cancelling the cut-out step uploads nothing", async () => {
+  vi.spyOn(cutoutHook, "useCutout").mockReturnValue({ cutOut: async () => null, dialog: null });
+  vi.spyOn(client, "listSamplePhotos").mockResolvedValue([]);
+  const up = vi.spyOn(client, "uploadPhoto");
+  const { container } = render(<MantineProvider><PhotoUploader /></MantineProvider>);
+  fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files: [new File(["x"], "a.png")] } });
+  await waitFor(() => expect(screen.getByRole("button", { name: "upload.button" })).not.toBeDisabled());
+  expect(up).not.toHaveBeenCalled();
 });

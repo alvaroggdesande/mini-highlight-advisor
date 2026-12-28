@@ -259,5 +259,20 @@
   "layers": {
     "out_of_order": "A lighter layer is darker than the one below it, so highlights will look wrong.",
     "sort": "Sort dark to light"
+  },
+  "cutout": {
+    "title": "Is this your mini?",
+    "working": "Finding your mini…",
+    "downloading": "Downloading the cut-out tool. Only needed the first time.",
+    "hint": "Pink areas will be ignored. Erase anything that isn't the mini, such as fingers or a painting handle.",
+    "tool": "Brush mode",
+    "erase": "Erase",
+    "keep": "Keep",
+    "move": "Move",
+    "zoom": "Zoom",
+    "brush": "Brush size",
+    "undo": "Undo",
+    "reset": "Start over",
+    "use": "Use this cut-out"
   }
 }
