@@ -134,7 +134,8 @@
     "import_btn": "Import collection",
     "importing": "Importing…",
     "import_success": "Imported {{count}} paints",
-    "import_error": "Import failed: {{err}}"
+    "import_error": "Import failed: {{err}}",
+    "show_more": "Show more ({{count}} left)"
   },
   "projects": {
     "react_toggle": "Projects",
@@ -194,11 +195,16 @@
     "placeholder": "Upload a photo or pick a sample to see the preview.",
     "rendering": "Rendering the preview…",
     "updating": "Updating preview…",
-    "alt": "Painted preview"
+    "alt": "Painted preview",
+    "view": "Preview style",
+    "painted": "Painted",
+    "layers": "Layers"
   },
   "upload": {
     "button": "Upload photo",
-    "or_sample": "Or start from a sample:"
+    "or_sample": "Or start from a sample:",
+    "sample_coloured": "With colours and regions",
+    "sample_primed": "Primed, start from scratch"
   },
   "intro": {
     "headline": "See where to highlight — on your mini",
@@ -249,5 +255,9 @@
     "sens": "How many edges",
     "fewer": "fewer, sharpest",
     "more": "more"
+  },
+  "layers": {
+    "out_of_order": "A lighter layer is darker than the one below it, so highlights will look wrong.",
+    "sort": "Sort dark to light"
   }
 }

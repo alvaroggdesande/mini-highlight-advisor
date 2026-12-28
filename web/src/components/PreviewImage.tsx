@@ -1,11 +1,12 @@
 import { useTranslation } from "react-i18next";
-import { Badge, Box, Center, Group, Loader, Text } from "@mantine/core";
+import { Badge, Box, Center, Group, Loader, SegmentedControl, Text } from "@mantine/core";
 import { useProjectStore, activeAngleOf } from "../store/projectStore";
 import { ErrorNotice } from "./ErrorNotice";
 
 export function PreviewImage() {
   const { t } = useTranslation();
   const angle = useProjectStore(activeAngleOf);
+  const setSettings = useProjectStore((s) => s.setSettings);
   const retry = useProjectStore((s) => s.retryAnalyze);
   if (!angle) return <Text c="dimmed">{t("preview.placeholder")}</Text>;
   const err = angle.error && <ErrorNotice message={t("errors.analyze")} detail={angle.error} onRetry={retry} />;
@@ -24,6 +25,11 @@ export function PreviewImage() {
             leftSection={<Loader size={10} color="white" />}>{t("preview.updating")}</Badge>
         )}
       </Box>
+      <SegmentedControl mt="xs" size="xs" fullWidth aria-label={t("preview.view")}
+        value={angle.settings.smooth_preview === false ? "layers" : "painted"}
+        onChange={(v) => setSettings({ smooth_preview: v === "painted" })}
+        data={[{ value: "painted", label: t("preview.painted") },
+               { value: "layers", label: t("preview.layers") }]} />
     </>
   );
 }

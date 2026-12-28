@@ -45,3 +45,14 @@ def test_build_scheme_returns_scheme_with_region_keys_and_band_lengths():
     assert len(scheme.palettes["Cloak"]) == 5
     assert len(scheme.palettes["Skin"]) == 4
     assert all(isinstance(p, PaintColor) for p in scheme.palettes["Cloak"])
+
+
+def test_mapped_ramp_never_gets_darker_toward_the_highlight():
+    # Snapping each step to the nearest paint can swap neighbours; order must survive.
+    from mini_highlight_advisor.color import lab_of_hex
+    from mini_highlight_advisor.palette import PaintColor
+    from mini_highlight_advisor.scheme_build import map_ramp_to_palette
+    a, b = PaintColor("a", "#8a8a8a", code="1"), PaintColor("b", "#7c7c7c", code="2")
+    pal = map_ramp_to_palette(["#8a8a8a", "#7c7c7c"], [a, b], [a, b], True)
+    ls = [lab_of_hex(p.hex)[0] for p in pal]
+    assert ls == sorted(ls)

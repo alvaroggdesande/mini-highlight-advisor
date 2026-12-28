@@ -47,6 +47,26 @@ def band_light(light: np.ndarray, mask: np.ndarray, coverage: list[float]) -> np
     return bands
 
 
+def band_tone(light: np.ndarray, mask: np.ndarray, coverage: list[float]) -> np.ndarray:
+    """Continuous twin of ``band_light``: each pixel's place on the ramp, 0..n-1.
+
+    Whole numbers sit at the middle of each band, so a renderer can blend between
+    neighbouring paints instead of drawing a hard step. Pixels with equal light share
+    one tone (mid-rank), so a flat patch stays one flat colour. Off-mask = 0.
+    """
+    tone = np.zeros(light.shape, dtype=np.float32)
+    vals = light[mask]
+    if vals.size == 0 or len(coverage) < 2:
+        return tone
+    _, inverse, counts = np.unique(vals, return_inverse=True, return_counts=True)
+    mid_rank = (np.cumsum(counts) - counts / 2.0) / vals.size
+    cuts = np.concatenate([[0.0], np.cumsum(coverage)])
+    centres = (cuts[:-1] + cuts[1:]) / 2.0
+    levels = np.interp(mid_rank, centres, np.arange(len(coverage)))
+    tone[mask] = levels[inverse.reshape(-1)].astype(np.float32)
+    return tone
+
+
 def band_by_value(light: np.ndarray, mask: np.ndarray, n_bands: int) -> np.ndarray:
     """Bands by VALUE interval (not rank). -1 off-mask, 0 dark .. n_bands-1 light.
 

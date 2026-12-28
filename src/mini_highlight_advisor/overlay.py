@@ -4,6 +4,7 @@ import os
 from dataclasses import dataclass
 from types import SimpleNamespace
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -124,7 +125,25 @@ def paint_preview(rgb, bands, mask, colors, alpha: float = 0.78, edge_overlays=N
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-def paint_regions(rgb, plans, alpha: float = 0.78) -> np.ndarray:
+_LUT_STEPS = 64          # blend steps between two neighbouring paints
+_SMOOTH_EDGE_ALPHA = 0.55  # softer edge lines, so they sit in the smooth render
+
+
+def _ramp_lut(colors) -> np.ndarray:
+    """Paint ramp blended in Lab, _LUT_STEPS entries per pair of neighbours."""
+    rgb = (np.stack(colors).astype(np.float32) / 255.0).reshape(1, -1, 3)
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB)[0]
+    n = len(colors)
+    at = np.linspace(0, n - 1, (n - 1) * _LUT_STEPS + 1)
+    ramp = np.stack([np.interp(at, np.arange(n), lab[:, c]) for c in range(3)], axis=-1)
+    out = cv2.cvtColor(ramp.astype(np.float32).reshape(1, -1, 3), cv2.COLOR_LAB2RGB)[0]
+    return np.clip(out * 255.0, 0, 255)
+
+
+def paint_regions(rgb, plans, alpha: float = 0.78, smooth: bool = False) -> np.ndarray:
+    """Composite every plan onto the photo. ``smooth`` blends between neighbouring
+    paints (how the mini should end up looking); off = hard-edged layers (the plan).
+    Plans without a ``tone`` map, or with a single paint, always use the layer look."""
     base = rgb.astype(np.float32)
     out = base.copy()
     union = np.zeros(rgb.shape[:2], bool)
@@ -132,13 +151,21 @@ def paint_regions(rgb, plans, alpha: float = 0.78) -> np.ndarray:
         union |= p.sub_mask
     out[~union] = out[~union] * _DIM
     for p in plans:
+        tone = getattr(p, "tone", None)
+        if smooth and tone is not None and len(p.colors) > 1:
+            idx = np.rint(tone[p.sub_mask] * _LUT_STEPS).astype(np.int32)
+            out[p.sub_mask] = _ramp_lut(p.colors)[idx]
+            continue
         for b, color in enumerate(p.colors):
             m = (p.bands == b) & p.sub_mask
             out[m] = (1 - alpha) * base[m] + alpha * color
     for p in plans:
         for emask, color in (getattr(p, 'edge_overlays', None) or []):
             m = emask & p.sub_mask
-            out[m] = (1 - alpha) * base[m] + alpha * color
+            if smooth:
+                out[m] = (1 - _SMOOTH_EDGE_ALPHA) * out[m] + _SMOOTH_EDGE_ALPHA * color
+            else:
+                out[m] = (1 - alpha) * base[m] + alpha * color
     return np.clip(out, 0, 255).astype(np.uint8)
 
 

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { NativeSelect, Stack } from "@mantine/core";
+import { Alert, Button, Group, NativeSelect, Stack, Text } from "@mantine/core";
 import { useProjectStore, activeBookOf } from "../../store/projectStore";
 import { roleNames, ROLE_KEY } from "../../lib/roles";
+import { isRampOutOfOrder, paletteHasValidHexes, sortDarkToLight } from "../../lib/color";
 import { StepSection } from "../StepSection";
 import { EdgeSettings } from "../EdgeSettings";
 import { BandCard } from "./BandCard";
@@ -13,6 +14,7 @@ export function BandEditor() {
   const book = useProjectStore((s) => activeBookOf(s));
   const setCoverage = useProjectStore((s) => s.setCoverage);
   const setSelected = useProjectStore((s) => s.setSelected);
+  const setPaletteAt = useProjectStore((s) => s.setPaletteAt);
   const [recipeKey, setRecipeKey] = useState(0);
 
   if (!book) return null;
@@ -44,6 +46,17 @@ export function BandEditor() {
           {names.map((name, i) => <option key={i} value={i}>{name}</option>)}
         </NativeSelect>
       }>
+      {paletteHasValidHexes(palette) && isRampOutOfOrder(palette) && (
+        <Alert color="yellow" variant="light" p="xs">
+          <Group justify="space-between" gap="xs">
+            <Text size="sm">{t("layers.out_of_order")}</Text>
+            <Button size="xs" variant="light" color="yellow"
+              onClick={() => { setPaletteAt(g, sortDarkToLight(palette)); setRecipeKey((k) => k + 1); }}>
+              {t("layers.sort")}
+            </Button>
+          </Group>
+        </Alert>
+      )}
       {/* Re-keyed after a recipe is applied: remounts cards and closes the fill panel. */}
       <Stack gap="xs" key={recipeKey}>
         {palette.map((paint, i) => (

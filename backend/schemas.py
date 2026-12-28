@@ -41,6 +41,7 @@ class SettingsModel(BaseModel):
     edge_sens: float = 0.5
     relief_cap: bool = True
     per_region_norm: bool = False
+    smooth_preview: bool = True
 
 
 class AnalyzeRequest(BaseModel):

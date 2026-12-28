@@ -134,7 +134,8 @@
     "import_btn": "Importar colección",
     "importing": "Importando…",
     "import_success": "Se importaron {{count}} pinturas",
-    "import_error": "Error al importar: {{err}}"
+    "import_error": "Error al importar: {{err}}",
+    "show_more": "Mostrar más (quedan {{count}})"
   },
   "projects": {
     "react_toggle": "Proyectos",
@@ -194,11 +195,16 @@
     "placeholder": "Sube una foto o elige un ejemplo para ver la vista previa.",
     "rendering": "Generando la vista previa…",
     "updating": "Actualizando vista previa…",
-    "alt": "Vista previa pintada"
+    "alt": "Vista previa pintada",
+    "view": "Estilo de la vista previa",
+    "painted": "Pintado",
+    "layers": "Capas"
   },
   "upload": {
     "button": "Subir foto",
-    "or_sample": "O empieza con un ejemplo:"
+    "or_sample": "O empieza con un ejemplo:",
+    "sample_coloured": "Con colores y regiones",
+    "sample_primed": "Imprimada, empieza de cero"
   },
   "intro": {
     "headline": "Descubre dónde iluminar — en tu mini",
@@ -249,5 +255,9 @@
     "sens": "Cuántos bordes",
     "fewer": "menos, más nítidos",
     "more": "más"
+  },
+  "layers": {
+    "out_of_order": "Una capa superior es más oscura que la de debajo, así que las luces se verán mal.",
+    "sort": "Ordenar de oscuro a claro"
   }
 }

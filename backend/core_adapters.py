@@ -4,8 +4,18 @@ import tempfile
 import numpy as np
 
 from mini_highlight_advisor.masking import load_image
-from mini_highlight_advisor.palette import PaintColor, DEFAULT_PALETTE, default_coverage
+from mini_highlight_advisor.palette import PaintColor, default_coverage
 from backend.schemas import PaintColorModel
+
+# First thing a visitor sees painted. A coloured ramp (not the core's greys) so the
+# preview is obviously different from the primed photo. Real Vallejo Model Colors.
+STARTER_PALETTE = [
+    PaintColor("Burnt Red", "#5c1d24", "Vallejo", "Model Color", code="70.814"),
+    PaintColor("Dark Red", "#7a1520", "Vallejo", "Model Color", code="70.947"),
+    PaintColor("Flat Red", "#b7091e", "Vallejo", "Model Color", code="70.958"),
+    PaintColor("Vermilion", "#e63946", "Vallejo", "Model Color", code="70.911"),
+    PaintColor("Salmon Rose", "#f08878", "Vallejo", "Model Color", code="70.836"),
+]
 
 
 def paint_from_model(m: PaintColorModel) -> PaintColor:
@@ -31,7 +41,7 @@ def paint_to_dict(p: PaintColor) -> dict:
 
 
 def default_whole() -> dict:
-    pal = list(DEFAULT_PALETTE)
+    pal = list(STARTER_PALETTE)
     return {
         "palette": [paint_to_dict(p) for p in pal],
         "coverage": list(default_coverage(len(pal))),
