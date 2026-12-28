@@ -57,8 +57,8 @@
     <div class="ba" id="ba">
       <img class="before" src="before.png" alt="Primed miniature, before" />
       <img class="after"  src="after.png"  alt="Highlight plan, after" />
-      <span class="lbl b">Angle 1</span>
-      <span class="lbl a">Angle 2</span>
+      <span class="lbl b" id="lblBefore">Your primed mini</span>
+      <span class="lbl a" id="lblAfter">Your highlight plan</span>
       <div class="handle"></div>
       <div class="knob">‹›</div>
     </div>
@@ -81,6 +81,8 @@
       cta:   "Try it free →",
       sub:   "Free · no signup · works best on primed (black/grey) minis",
       warm:  "Waking up the app…",
+      before: "Your primed mini",
+      after:  "Your highlight plan",
     },
     es: {
       lang:  "es",
@@ -91,6 +93,8 @@
       cta:   "Pruébalo gratis →",
       sub:   "Gratis · sin registro · funciona mejor con minis imprimadas (negro/gris)",
       warm:  "Iniciando la app…",
+      before: "Tu mini imprimada",
+      after:  "Tu plan de luces",
     },
   };
 
@@ -104,6 +108,8 @@
     document.getElementById("cta").innerHTML  = t.cta;
     document.getElementById("sub").textContent = t.sub;
     document.getElementById("warm").textContent = t.warm;
+    document.getElementById("lblBefore").textContent = t.before;
+    document.getElementById("lblAfter").textContent  = t.after;
     document.getElementById("btnEn").classList.toggle("active", lang === "en");
     document.getElementById("btnEs").classList.toggle("active", lang === "es");
     localStorage.setItem("mha-lang", lang);

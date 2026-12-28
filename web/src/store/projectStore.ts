@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { PhotoResponse, Settings, Whole, PaintColor, QualityCheck, ProjectManifestDto } from "../api/types";
+import type { PhotoResponse, SampleBook, Settings, Whole, PaintColor, QualityCheck, ProjectManifestDto } from "../api/types";
 import { newId } from "../lib/id";
 import i18next from "i18next";
 
@@ -9,6 +9,7 @@ const angleLabel = (n: number) =>
 
 export const DEFAULT_SETTINGS: Settings = {
   edge_hl: true, edge_extreme: false, edge_sens: 0.5, relief_cap: true, per_region_norm: false,
+  smooth_preview: true,
 };
 
 export interface WholeState extends Whole {
@@ -58,7 +59,7 @@ interface State {
   projectName: string | null;
   slug: string | null;
   undoSnapshot: { angle: number; book: Book } | null;
-  initFromPhoto(res: PhotoResponse): void;
+  initFromPhoto(res: PhotoResponse, sample?: SampleBook): void;
   addAngle(res: PhotoResponse): void;
   switchAngle(i: number): void;
   renameAngle(i: number, label: string): void;
@@ -136,12 +137,20 @@ function patchAngle(s: State, i: number, fn: (a: Angle) => Angle): Partial<State
   return { angles };
 }
 
-function neutralRegion(book: Book): DrawnRegion {
+/** Layer sizes for a new region: shadow widest, top highlight thinnest.
+ *  Mirrors default_coverage() in palette.py. */
+export function defaultCoverage(n: number): number[] {
+  const total = (n * (n + 1)) / 2;
+  return Array.from({ length: n }, (_, i) => (n - i) / total);
+}
+
+/** A new region starts with the whole mini's paints, so it never turns flat grey. */
+function newRegion(book: Book): DrawnRegion {
   const n = book.whole.palette.length;
   return {
     id: newId(), name: "", rings: [],
-    palette: Array.from({ length: n }, () => ({ name: "band", hex: "#808080" })),
-    coverage: Array.from({ length: n }, () => 1 / n),
+    palette: book.whole.palette.map((p) => ({ ...p })),
+    coverage: defaultCoverage(n),
     material: "matte", blank: false,
   };
 }
@@ -151,13 +160,16 @@ const INITIAL_STATE = { activeAngle: 0, angles: [] as Angle[], projectName: null
 export const useProjectStore = create<State>((set) => ({
   ...INITIAL_STATE,
 
-  initFromPhoto: (res) => set({
-    activeAngle: 0,
-    angles: [makeAngle(res, angleLabel(1), DEFAULT_SETTINGS)],
-    projectName: null,
-    slug: null,
-    undoSnapshot: null,
-  }),
+  initFromPhoto: (res, sample) => {
+    const angle = makeAngle(res, angleLabel(1), DEFAULT_SETTINGS);
+    if (sample) {
+      angle.book = {
+        ...angle.book, whole: sample.whole,
+        drawn: sample.drawn.map((r) => ({ ...r, id: newId(), blank: false })),
+      };
+    }
+    set({ activeAngle: 0, angles: [angle], projectName: null, slug: null, undoSnapshot: null });
+  },
 
   addAngle: (res) => set((s) => {
     const settings = s.angles[s.activeAngle]?.settings ?? DEFAULT_SETTINGS;
@@ -185,7 +197,7 @@ export const useProjectStore = create<State>((set) => ({
     g >= 0 && g <= b.drawn.length ? { ...b, selected: g } : b)),
 
   addRegion: (rings, name) => set((s) => patchBook(s, (b) => {
-    const region = { ...neutralRegion(b), rings, name: (name ?? `region ${b.drawn.length + 1}`).trim() };
+    const region = { ...newRegion(b), rings, name: (name ?? `region ${b.drawn.length + 1}`).trim() };
     const drawn = b.drawn.concat(region);
     return { ...b, drawn, selected: drawn.length };
   })),

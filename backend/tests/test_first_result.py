@@ -1,0 +1,86 @@
+import base64
+import io
+
+import numpy as np
+from fastapi.testclient import TestClient
+from PIL import Image
+
+from backend.core_adapters import default_whole
+from backend.main import app
+from mini_highlight_advisor.catalog import load_catalog
+from mini_highlight_advisor.color import lab_of_hex
+
+client = TestClient(app)
+
+
+def _upload():
+    """A 40x60 mini in the middle of a 200x200 frame."""
+    rgba = np.zeros((200, 200, 4), np.uint8)
+    ramp = np.linspace(30, 220, 40).astype(np.uint8)
+    rgba[70:130, 80:120, :3] = ramp[None, :, None]
+    rgba[70:130, 80:120, 3] = 255
+    buf = io.BytesIO()
+    Image.fromarray(rgba, "RGBA").save(buf, "PNG")
+    r = client.post("/api/photo", files={"file": ("m.png", buf.getvalue(), "image/png")})
+    assert r.status_code == 200
+    return r.json()
+
+
+def _img(uri):
+    return Image.open(io.BytesIO(base64.b64decode(uri.split(",", 1)[1])))
+
+
+def _analyze(up, **settings):
+    r = client.post("/api/analyze", json={
+        "photo_id": up["photo_id"], "whole": up["default_whole"],
+        "settings": {"edge_hl": False, **settings}})
+    assert r.status_code == 200
+    return r.json()
+
+
+def test_default_whole_is_a_coloured_ramp_of_real_paints_dark_to_light():
+    pal = default_whole()["palette"]
+    codes = {p.code for p in load_catalog()}
+    labs = [lab_of_hex(p["hex"]) for p in pal]
+    assert all(p["code"] in codes for p in pal)
+    assert [l[0] for l in labs] == sorted(l[0] for l in labs)
+    assert max(np.hypot(l[1], l[2]) for l in labs) > 30
+
+
+def test_preview_and_steps_are_cropped_to_the_mini():
+    res = _analyze(_upload())
+    assert max(_img(res["preview_png"]).size) < 100
+    steps = client.get("/api/steps", params={"token": res["result_token"]}).json()
+    assert max(_img(steps["plans"][0]["steps"][0]["zone_png"]).size) < 120
+
+
+def test_preview_is_smooth_by_default_and_layers_on_request():
+    up = _upload()
+    smooth = _analyze(up)["preview_png"]
+    assert smooth == _analyze(up, smooth_preview=True)["preview_png"]
+    assert smooth != _analyze(up, smooth_preview=False)["preview_png"]
+
+
+def test_sample_with_a_colour_plan_lists_it_and_serves_a_valid_book():
+    listed = client.get("/api/samples/photos").json()
+    assert listed[0]["has_book"] is True
+    sid = listed[0]["id"]
+    book = client.get(f"/api/samples/photos/{sid}/book").json()
+    assert len(book["drawn"]) >= 3
+    for r in [book["whole"], *book["drawn"]]:
+        ls = [lab_of_hex(p["hex"])[0] for p in r["palette"]]
+        assert ls == sorted(ls)
+        assert abs(sum(r["coverage"]) - 1) < 1e-6
+    photo = client.get(f"/api/samples/photos/{sid}").content
+    up = client.post("/api/photo", files={"file": ("s.png", photo, "image/png")}).json()
+    for r in book["drawn"]:
+        for ring in r["rings"]:
+            assert all(0 <= x <= up["width"] and 0 <= y <= up["height"] for x, y in ring)
+
+
+def test_sample_without_a_plan_404s_and_thumb_is_small():
+    listed = client.get("/api/samples/photos").json()
+    plain = next(s for s in listed if not s["has_book"])
+    assert client.get(f"/api/samples/photos/{plain['id']}/book").status_code == 404
+    thumb = client.get(f"/api/samples/photos/{plain['id']}/thumb")
+    assert max(Image.open(io.BytesIO(thumb.content)).size) <= 320

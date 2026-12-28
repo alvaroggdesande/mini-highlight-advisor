@@ -42,7 +42,7 @@ export default function App() {
       {!hasAngle ? (
         <PhotoUploader />
       ) : (
-        <Tabs value={tab} onChange={(v) => setTab((v as MainTab) ?? "studio")}>
+        <Tabs value={tab} keepMounted={false} onChange={(v) => setTab((v as MainTab) ?? "studio")}>
           <AngleBar />
           <Tabs.List mb="md">
             <Tabs.Tab value="studio">{t("tabs.studio")}</Tabs.Tab>
@@ -51,13 +51,15 @@ export default function App() {
             <Tabs.Tab value="angles">{t("tabs.angles")}</Tabs.Tab>
           </Tabs.List>
 
-          <Tabs.Panel value="studio">
+          <Tabs.Panel value="studio" keepMounted>
             <StudioPanel onGoToPaint={() => setTab("paint")} />
           </Tabs.Panel>
-          <Tabs.Panel value="paint"><PaintTab active={tab === "paint"} /></Tabs.Panel>
+          <Tabs.Panel value="paint" keepMounted><PaintTab active={tab === "paint"} /></Tabs.Panel>
+          {/* Hundreds of paint rows: built only when opened, or they stall the first preview. */}
           <Tabs.Panel value="paints"><PaintsTab /></Tabs.Panel>
+          {/* keepMounted={false} only works on <Tabs>: a panel can opt in, never out. */}
           {/* Unmounted while hidden so the gallery only renders previews when viewed. */}
-          <Tabs.Panel value="angles" keepMounted={false}><AnglesTab /></Tabs.Panel>
+          <Tabs.Panel value="angles"><AnglesTab /></Tabs.Panel>
         </Tabs>
       )}
     </Container>

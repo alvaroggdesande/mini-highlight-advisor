@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Badge, Button, Group, Paper, Stack, Text, Title } from "@mantine/core";
-import { listSamplePhotos, samplePhotoBlob, uploadPhoto } from "../api/client";
-import type { SamplePhoto } from "../api/types";
+import { Badge, Button, Group, Image, Paper, Stack, Text, Title, UnstyledButton } from "@mantine/core";
+import { listSamplePhotos, sampleBook, samplePhotoBlob, uploadPhoto } from "../api/client";
+import type { SampleBook, SamplePhoto } from "../api/types";
 import { useProjectStore } from "../store/projectStore";
 import { downscaleImage } from "../lib/downscale";
 import { ErrorNotice } from "./ErrorNotice";
@@ -19,10 +19,20 @@ export function PhotoUploader() {
 
   useEffect(() => { listSamplePhotos().then(setSamples).catch(() => setSamples([])); }, []);
 
-  async function handleBlob(blob: Blob, name: string) {
+  async function handleBlob(blob: Blob, name: string, book?: SampleBook) {
     setBusy(true); setError(null);
-    try { initFromPhoto(await uploadPhoto(await downscaleImage(blob), name)); }
+    try { initFromPhoto(await uploadPhoto(await downscaleImage(blob), name), book); }
     catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(false); }
+  }
+
+  async function openSample(s: SamplePhoto) {
+    setBusy(true); setError(null);
+    try {
+      const [blob, book] = await Promise.all([
+        samplePhotoBlob(s.id), s.has_book ? sampleBook(s.id) : undefined]);
+      await handleBlob(blob, `${s.id}.png`, book);
+    } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
 
@@ -40,7 +50,7 @@ export function PhotoUploader() {
           </Group>
         ))}
       </Group>
-      <Button variant="default" loading={busy} onClick={() => fileRef.current?.click()}>
+      <Button size="md" style={{ alignSelf: "flex-start" }} loading={busy} onClick={() => fileRef.current?.click()}>
         {t("upload.button")}
       </Button>
       <input
@@ -53,15 +63,18 @@ export function PhotoUploader() {
       {samples.length > 0 && (
         <>
           <Text size="sm" c="dimmed">{t("upload.or_sample")}</Text>
-          <Group gap="xs">
+          <Group gap="sm" align="stretch">
             {samples.map((s) => (
-              <Button key={s.id} variant="subtle" size="xs" disabled={busy}
-                onClick={async () => {
-                  try { await handleBlob(await samplePhotoBlob(s.id), `${s.id}.png`); }
-                  catch (e) { setError(e instanceof Error ? e.message : String(e)); }
-                }}>
-                {s.name}
-              </Button>
+              <UnstyledButton key={s.id} disabled={busy} onClick={() => openSample(s)}
+                style={{ opacity: busy ? 0.5 : 1 }}>
+                <Paper withBorder p="xs" w={150}>
+                  <Image src={`/api/samples/photos/${s.id}/thumb`} alt="" h={120} fit="contain" />
+                  <Text size="sm" fw={600} ta="center" mt={4}>{s.name}</Text>
+                  <Text size="xs" c="dimmed" ta="center">
+                    {s.has_book ? t("upload.sample_coloured") : t("upload.sample_primed")}
+                  </Text>
+                </Paper>
+              </UnstyledButton>
             ))}
           </Group>
         </>

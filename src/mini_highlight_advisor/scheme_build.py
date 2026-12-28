@@ -5,6 +5,7 @@ This is the ONLY scheme-generator module that knows about paints.
 """
 from __future__ import annotations
 
+from .color import lab_of_hex
 from .matching import Target, match
 from .palette import PaintColor
 from .scheme_gen import RegionColorSpec, generate_ramps
@@ -29,7 +30,10 @@ def _paint_for_hex(hexv: str, owned: list[PaintColor],
 
 def map_ramp_to_palette(ramp_hexes: list[str], owned: list[PaintColor],
                         catalog: list[PaintColor], owned_only: bool) -> list[PaintColor]:
-    return [_paint_for_hex(h, owned, catalog, owned_only) for h in ramp_hexes]
+    # Snapping to real paints can swap neighbours; a layer must never be darker than
+    # the one below it, so restore dark -> light order.
+    paints = [_paint_for_hex(h, owned, catalog, owned_only) for h in ramp_hexes]
+    return sorted(paints, key=lambda p: float(lab_of_hex(p.hex)[0]))
 
 
 def build_scheme(name: str, specs: list[RegionColorSpec], anchor_name: str,

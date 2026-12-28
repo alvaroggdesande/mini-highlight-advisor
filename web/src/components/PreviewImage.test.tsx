@@ -34,3 +34,13 @@ it("error → friendly notice whose Retry bumps the nonce", () => {
   fireEvent.click(screen.getByText("errors.retry"));
   expect(useProjectStore.getState().angles[0].analyzeNonce).toBe(1);
 });
+
+it("switches between the painted and the layers view", () => {
+  const st = useProjectStore.getState();
+  st.initFromPhoto(photo as any); st.setPreview("data:x", "t");
+  wrap();
+  fireEvent.click(screen.getByText("preview.layers"));
+  expect(useProjectStore.getState().angles[0].settings.smooth_preview).toBe(false);
+  fireEvent.click(screen.getByText("preview.painted"));
+  expect(useProjectStore.getState().angles[0].settings.smooth_preview).toBe(true);
+});

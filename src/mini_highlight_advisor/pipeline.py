@@ -5,9 +5,9 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image
 
-from .banding import band_light, band_by_value, relief_recommended_bands
+from .banding import band_light, band_by_value, band_tone, relief_recommended_bands
 from .lighting import luminance_light, _clahe_gray, local_luminance_light
-from .masking import compute_mask
+from .masking import compute_mask, exclude_holder
 from .edges import (
     edge_mask, extreme_edge_mask, geometric_edge_mask, geometric_extreme_edge_mask,
     cavity_mask,
@@ -103,7 +103,7 @@ class ShadingResult:
 
 
 def prepare_shading(rgb: np.ndarray, alpha: np.ndarray | None) -> ShadingResult:
-    mask = compute_mask(rgb, alpha)
+    mask = exclude_holder(rgb, compute_mask(rgb, alpha))
     light = luminance_light(rgb, mask)
     return ShadingResult(mask, light)
 
@@ -171,6 +171,7 @@ class RegionPlan:
     flat_albedo: bool = False
     technique: str = "smooth"          # technique name (resolved via alias)
     palette: list[PaintColor] | None = None  # final PaintColor objects used (after capping/resampling)
+    tone: np.ndarray | None = None     # place on the ramp per pixel (smooth preview); None for NMM
 
 
 @dataclass
@@ -191,7 +192,8 @@ def plan_region(rgb, sub_mask, light, name, palette, coverage,
                 env: np.ndarray | None = None,
                 nmm_smooth: float = 0.0,
                 technique: str = "smooth",
-                with_steps: bool = True) -> RegionPlan:
+                with_steps: bool = True,
+                with_tone: bool = False) -> RegionPlan:
     is_nmm = material == "nmm" and normals is not None and env is not None
     if is_nmm:
         # Metal is a mirror: re-band from the reflection environment, not the
@@ -263,7 +265,9 @@ def plan_region(rgb, sub_mask, light, name, palette, coverage,
             steps = steps + shade_steps(rgb, recess, shade_rgb, start_index=len(steps))
     return RegionPlan(name, sub_mask, bands, colors, names, roles, cov, steps, overlays,
                       capped=capped, requested_bands=requested_bands,
-                      flat_albedo=flat_albedo, technique=spec.name, palette=palette)
+                      flat_albedo=flat_albedo, technique=spec.name, palette=palette,
+                      tone=(band_tone(light, sub_mask, coverage)
+                            if with_tone and not is_nmm else None))
 
 
 @dataclass
@@ -362,6 +366,7 @@ def analyze_regions(rgb, alpha, default_palette, coverage=None, regions=None,
                     whole_material: str = "matte",
                     whole_blank: bool = False,
                     with_steps: bool = True,
+                    smooth_preview: bool = False,
                     shading: "ShadingResult | None" = None) -> MultiRegionResult:
     mask, light, env, specs = _plan_specs(
         rgb, alpha, default_palette, coverage, regions, per_region_norm,
@@ -369,8 +374,9 @@ def analyze_regions(rgb, alpha, default_palette, coverage=None, regions=None,
         nmm_horizon, nmm_light_dir, nmm_bounce, nmm_hotspot, shading)
     ekw = _render_ekw(edges, extreme_edge, edge_sensitivity, relief_cap,
                       normal_field, shades, env, nmm_smooth, with_steps)
+    ekw["with_tone"] = smooth_preview
     plans = [_render_spec(rgb, s, ekw) for s in specs]
-    combined = paint_regions(rgb, plans)
+    combined = paint_regions(rgb, plans, smooth=smooth_preview)
     return MultiRegionResult(mask, light, plans, combined)
 
 

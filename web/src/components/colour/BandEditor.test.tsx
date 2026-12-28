@@ -63,4 +63,13 @@ describe("BandEditor", () => {
     rerender(<MantineProvider><BandEditor /></MantineProvider>);
     expect(screen.getByText("layer-tools-1")).toBeTruthy();
   });
+
+  it("warns about a backwards ramp and sorts it in one click", () => {
+    useProjectStore.getState().setHexSlot(0, 2, "#000000");
+    render(<MantineProvider><BandEditor /></MantineProvider>);
+    expect(screen.getByText("layers.out_of_order")).toBeTruthy();
+    fireEvent.click(screen.getByText("layers.sort"));
+    expect(activeBookOf(useProjectStore.getState())!.whole.palette.map((p) => p.hex)).toEqual(["#000000", "#111", "#aaa"]);
+    expect(screen.queryByText("layers.out_of_order")).toBeNull();
+  });
 });

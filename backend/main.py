@@ -12,6 +12,7 @@ from mini_highlight_advisor.pipeline import (
     analyze_regions, iter_region_plans, region_plan_names, prepare_shading,
 )
 from mini_highlight_advisor.regions import Region, polygons_to_mask
+from mini_highlight_advisor.masking import crop_box
 from mini_highlight_advisor.input_check import check_input
 from mini_highlight_advisor import samples
 from backend.cache import LRU
@@ -135,7 +136,16 @@ def _build_result(req: AnalyzeRequest, *, with_steps: bool):
     """Rebuild the analysis for a request. with_steps=False skips the heavy
     per-band step images (used for the live preview); True renders them (used
     only when the Paint tab requests the paint-along guide)."""
-    return analyze_regions(with_steps=with_steps, **_analyze_kwargs(req))
+    return analyze_regions(with_steps=with_steps, smooth_preview=req.settings.smooth_preview,
+                           **_analyze_kwargs(req))
+
+
+_STEP_MIN_SIDE = 96   # px of context kept around a tiny region
+
+
+def _crop(img, box):
+    y0, y1, x0, x1 = box
+    return img[y0:y1, x0:x1]
 
 
 def _step_paint(plan, step, edge_pos: int | None, n_edges: int):
@@ -161,6 +171,8 @@ def _plan_to_dto(plan) -> RegionPlanDto:
     steps_out: list[StepImageDto] = []
     edge_steps = [s for s in plan.steps if s.kind == "edge"]
     n_edges = len(edge_steps)
+    # Zoom each step to its own part, so a small region is readable at the desk.
+    box = crop_box(plan.sub_mask, pad=0.15, min_side=_STEP_MIN_SIDE)
     for step in plan.steps:
         if step.kind == "osl":
             continue  # OSL excluded from the web app
@@ -176,9 +188,9 @@ def _plan_to_dto(plan) -> RegionPlanDto:
             index=step.index,
             label=label,
             kind=step.kind,
-            zone_png=png_data_uri(step.zone_rgb),
-            cumulative_png=png_data_uri(step.cumulative_rgb),
-            exact_png=png_data_uri(step.exact_rgb) if step.exact_rgb is not None else None,
+            zone_png=png_data_uri(_crop(step.zone_rgb, box)),
+            cumulative_png=png_data_uri(_crop(step.cumulative_rgb, box)),
+            exact_png=png_data_uri(_crop(step.exact_rgb, box)) if step.exact_rgb is not None else None,
             is_last=step.is_last,
             paint_name=paint.name if paint else None,
             paint_hex=paint.hex if paint else None,
@@ -199,7 +211,8 @@ def analyze(req: AnalyzeRequest):
     result = _build_result(req, with_steps=False)
     token = hashlib.sha256((req.photo_id + req.model_dump_json()).encode("utf-8")).hexdigest()[:16]
     result_cache.set(token, req)  # cache the small request; steps rebuilt on demand
-    return {"preview_png": png_data_uri(result.combined_rgb), "result_token": token}
+    preview = _crop(result.combined_rgb, crop_box(result.mask))
+    return {"preview_png": png_data_uri(preview), "result_token": token}
 
 
 @app.get("/api/plans")
@@ -237,15 +250,47 @@ def get_steps(token: str, plan: str | None = None) -> StepsResponse:
 
 @app.get("/api/samples/photos")
 def sample_photos():
-    return [{"id": p.path.stem, "name": p.name} for p in samples.list_photos()]
+    """Samples that come with a colour plan first: they make the best first click."""
+    out = [{"id": p.path.stem, "name": p.name,
+            "has_book": samples.book_path(p.path.stem) is not None}
+           for p in samples.list_photos()]
+    return sorted(out, key=lambda s: not s["has_book"])
+
+
+def _sample_or_404(sid: str):
+    for p in samples.list_photos():
+        if p.path.stem == sid:
+            return p
+    raise HTTPException(status_code=404, detail="unknown sample id")
+
+
+@app.get("/api/samples/photos/{sid}/thumb")
+def sample_thumb(sid: str):
+    from PIL import Image
+    sample = _sample_or_404(sid)
+    painted = samples.painted_thumb_path(sample.path.stem)
+    if painted is not None:
+        return FileResponse(painted, headers={"Cache-Control": "public, max-age=86400"})
+    with Image.open(sample.path) as im:
+        im = im.convert("RGBA")
+        # Solid pixels only: background removal leaves a faint haze over the frame.
+        im = im.crop(im.getchannel("A").point(lambda a: 255 * (a > 128)).getbbox())
+        im.thumbnail((320, 320))
+        return Response(content=to_png_bytes(im), media_type="image/png",
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+
+@app.get("/api/samples/photos/{sid}/book")
+def sample_book(sid: str):
+    path = samples.book_path(_sample_or_404(sid).path.stem)
+    if path is None:
+        raise HTTPException(status_code=404, detail="this sample has no colour plan")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @app.get("/api/samples/photos/{sid}")
 def sample_photo(sid: str):
-    for p in samples.list_photos():
-        if p.path.stem == sid:
-            return FileResponse(p.path)
-    raise HTTPException(status_code=404, detail="unknown sample id")
+    return FileResponse(_sample_or_404(sid).path)
 
 
 @app.get("/api/photo/{photo_id}/image")

@@ -125,3 +125,11 @@ it("catalogue error shows a notice with retry instead of spinning", () => {
   fireEvent.click(screen.getByText("errors.retry"));
   expect(fetch).toHaveBeenCalled();
 });
+
+it("builds a long catalogue 100 rows at a time", () => {
+  seedCatalog(Array.from({ length: 150 }, (_, i) => `C${i}`));
+  render(<MantineProvider><PaintInventory /></MantineProvider>);
+  expect(screen.getAllByRole("checkbox")).toHaveLength(100);
+  fireEvent.click(screen.getByText(/paints.show_more/));
+  expect(screen.getAllByRole("checkbox")).toHaveLength(150);
+});

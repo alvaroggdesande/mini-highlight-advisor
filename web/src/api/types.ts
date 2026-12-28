@@ -6,6 +6,7 @@ export interface Whole { palette: PaintColor[]; coverage: number[]; material: st
 export interface Settings {
   edge_hl: boolean; edge_extreme: boolean; edge_sens: number;
   relief_cap: boolean; per_region_norm: boolean;
+  smooth_preview?: boolean;   // absent in older saved projects = on
 }
 export interface RegionPayload {
   name: string; rings: number[][][];
@@ -20,7 +21,12 @@ export interface PhotoResponse {
   quality_checks: QualityCheck[]; default_whole: Whole;
 }
 export interface AnalyzeResponse { preview_png: string; result_token: string; }
-export interface SamplePhoto { id: string; name: string; }
+export interface SamplePhoto { id: string; name: string; has_book?: boolean; }
+/** Ready-made regions + palettes for a sample photo. */
+export interface SampleBook {
+  whole: Whole & { surface?: string };
+  drawn: (RegionPayload & { surface?: string })[];
+}
 
 // Colour-panel request/response types
 export interface RegionColorSpec {

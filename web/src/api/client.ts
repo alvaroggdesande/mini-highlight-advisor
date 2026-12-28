@@ -1,4 +1,4 @@
-import type { AnalyzeRequest, AnalyzeResponse, PhotoResponse, SamplePhoto, StepsResponse, PlansManifest } from "./types";
+import type { AnalyzeRequest, AnalyzeResponse, PhotoResponse, SamplePhoto, SampleBook, StepsResponse, PlansManifest } from "./types";
 
 // The free host sits behind Cloudflare, which answers request bursts with
 // 429 (or 503 while the instance wakes). Retry those a few times with backoff,
@@ -63,6 +63,10 @@ export async function analyze(req: AnalyzeRequest): Promise<AnalyzeResponse> {
 
 export async function listSamplePhotos(): Promise<SamplePhoto[]> {
   return json<SamplePhoto[]>(await apiFetch("/api/samples/photos"));
+}
+
+export async function sampleBook(id: string): Promise<SampleBook> {
+  return json<SampleBook>(await apiFetch(`/api/samples/photos/${id}/book`));
 }
 
 export async function samplePhotoBlob(id: string): Promise<Blob> {

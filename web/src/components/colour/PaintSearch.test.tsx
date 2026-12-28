@@ -21,6 +21,10 @@ describe("paintFilter", () => {
   it("requires every word (brand + name)", () => {
     expect(paintFilter({ options: opts, search: "vallejo red", limit: 50 }).map((o: any) => o.value)).toEqual(["70957"]);
   });
+  it("honours the limit, with and without a search", () => {
+    expect(paintFilter({ options: opts, search: "", limit: 2 })).toHaveLength(2);
+    expect(paintFilter({ options: opts, search: "vallejo", limit: 1 })).toHaveLength(1);
+  });
   it("matches by code", () => {
     expect(paintFilter({ options: opts, search: "70918", limit: 50 }).map((o: any) => o.value)).toEqual(["70918"]);
   });

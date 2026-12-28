@@ -39,6 +39,66 @@ def mask_from_grabcut(rgb: np.ndarray, iters: int = 5, border: int = 8) -> np.nd
     return _largest_blob(fg)
 
 
+_HOLDER_WARMTH = 12.0     # Lab b* above the mini's own tone => cork / wood / skin
+_HOLDER_MIN_FRAC = 0.03   # ignore smaller warm patches
+_HOLDER_MAX_FRAC = 0.6    # more than this is the subject itself, not a holder
+
+
+def exclude_holder(rgb: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    """Drop a cork/wood painting holder from a primed mini's mask.
+
+    Primer is neutral or bluish and a cork is clearly warm, so a large warm blob that
+    reaches the bottom of the mask is the holder. Left in, it uses up the layer budget
+    (it was 24%+ of the mask on real photos). Returns the mask unchanged when unsure.
+    """
+    total = int(mask.sum())
+    if total == 0:
+        return mask
+    b = cv2.cvtColor(rgb.astype(np.float32) / 255.0, cv2.COLOR_RGB2LAB)[..., 2]
+    b = cv2.GaussianBlur(b, (0, 0), 2)
+    top = mask.copy()
+    ys = np.where(mask.any(axis=1))[0]
+    y0, y1 = int(ys[0]), int(ys[-1])
+    top[(y0 + y1) // 2:] = False            # the mini's own tone: upper half only
+    ref = float(np.median(b[top])) if top.any() else 0.0
+    if ref > _HOLDER_WARMTH:
+        return mask                          # warm (painted) subject: can't tell apart
+    warm = ((b > ref + _HOLDER_WARMTH) & mask).astype(np.uint8)
+    warm = cv2.morphologyEx(warm, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(warm, connectivity=8)
+    holder = np.zeros(mask.shape, bool)
+    for i in range(1, n):
+        bottom = stats[i, cv2.CC_STAT_TOP] + stats[i, cv2.CC_STAT_HEIGHT] - 1
+        if stats[i, cv2.CC_STAT_AREA] >= _HOLDER_MIN_FRAC * total and bottom >= y1 - 3:
+            holder |= labels == i
+    if not holder.any() or (holder & mask).sum() > _HOLDER_MAX_FRAC * total:
+        return mask
+    # Grow by the blur radius so no warm fringe is left, then drop loose scraps.
+    holder = cv2.dilate(holder.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    return _largest_blob((mask & ~holder).astype(np.uint8) * 255) & mask
+
+
+def crop_box(mask: np.ndarray, pad: float = 0.06, min_side: int = 0) -> tuple[int, int, int, int]:
+    """(y0, y1, x0, x1) around the mask plus padding, clipped to the frame."""
+    h, w = mask.shape
+    if not mask.any():
+        return 0, h, 0, w
+    ys, xs = np.where(mask.any(axis=1))[0], np.where(mask.any(axis=0))[0]
+
+    def span(lo: int, hi: int, size: int) -> tuple[int, int]:
+        extra = max(round((hi - lo) * pad), -(-(min_side - (hi - lo)) // 2), 0)
+        a, b = lo - extra, hi + extra
+        if a < 0:
+            a, b = 0, max(b, min(min_side, size))
+        if b > size:
+            a, b = min(a, max(0, size - min_side)), size
+        return max(0, a), min(size, b)
+
+    y0, y1 = span(int(ys[0]), int(ys[-1]) + 1, h)
+    x0, x1 = span(int(xs[0]), int(xs[-1]) + 1, w)
+    return y0, y1, x0, x1
+
+
 def load_image(path: str, max_side: int = 768) -> tuple[np.ndarray, np.ndarray | None]:
     im = Image.open(path)
     has_alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
