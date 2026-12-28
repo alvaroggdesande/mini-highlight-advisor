@@ -14,14 +14,16 @@ interface Props {
   style?: React.CSSProperties;
 }
 
-/** Every whitespace-separated word must appear in name, code, brand or range ("vallejo red"). */
-export const paintFilter: OptionsFilter = ({ options, search }) => {
+/** Every whitespace-separated word must appear in name, code, brand or range ("vallejo red").
+ *  A custom filter must apply `limit` itself: Mantine only does so in its default one, and
+ *  every closed picker still builds its options (823 paints × each layer froze the page). */
+export const paintFilter: OptionsFilter = ({ options, search, limit }) => {
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return options;
-  return (options as ComboboxItem[]).filter((o) => {
+  const matches = (options as ComboboxItem[]).filter((o) => {
     const hay = o.label.toLowerCase();
     return words.every((w) => hay.includes(w));
   });
+  return matches.slice(0, limit);
 };
 
 export function PaintSearch({ value = null, onPick, label, placeholder, style }: Props) {

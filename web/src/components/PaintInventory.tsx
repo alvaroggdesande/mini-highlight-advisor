@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Checkbox, ColorSwatch, Group, Loader, ScrollArea, Stack, Text, TextInput } from "@mantine/core";
+import { Button, Checkbox, ColorSwatch, Group, Loader, ScrollArea, Stack, Text, TextInput } from "@mantine/core";
 import { useCatalogStore } from "../store/catalogStore";
 import { ErrorNotice } from "./ErrorNotice";
+
+const PAGE = 100;   // rows built at a time; the full catalogue freezes the browser
 
 export function PaintInventory() {
   const { t } = useTranslation();
@@ -13,6 +15,7 @@ export function PaintInventory() {
   const fetchCatalog = useCatalogStore((s) => s.fetch);
   const catalogError = useCatalogStore((s) => s.error);
   const [search, setSearch] = useState("");
+  const [limit, setLimit] = useState(PAGE);
 
   if (status === "error") {
     return <ErrorNotice message={t("errors.catalog")} detail={catalogError ?? undefined} onRetry={fetchCatalog} />;
@@ -43,7 +46,7 @@ export function PaintInventory() {
         type="search"
         placeholder={t("paints.search_placeholder")}
         value={search}
-        onChange={(e) => setSearch(e.target.value)}
+        onChange={(e) => { setSearch(e.target.value); setLimit(PAGE); }}
         size="xs"
       />
       <Text size="xs" c="dimmed">
@@ -52,7 +55,7 @@ export function PaintInventory() {
       </Text>
       <ScrollArea h={420}>
         <Stack gap={0}>
-          {filtered.map((p) => {
+          {filtered.slice(0, limit).map((p) => {
             const code = p.code ?? "";
             const owned = ownedCodes.has(code);
             return (
@@ -71,6 +74,11 @@ export function PaintInventory() {
               </Group>
             );
           })}
+          {filtered.length > limit && (
+            <Button size="xs" variant="subtle" my="xs" onClick={() => setLimit((l) => l + PAGE)}>
+              {t("paints.show_more", { count: filtered.length - limit })}
+            </Button>
+          )}
           {filtered.length === 0 && q && (
             <Text size="sm" c="dimmed" p="xs">{t("paints.no_results")}</Text>
           )}
