@@ -3,7 +3,7 @@
   "paints": [
     {
       "code": "AK11001",
-      "name": "White (Intense)",
+      "name": "White",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
       "hex": "#FFFFFF"
@@ -13,333 +13,333 @@
       "name": "Offwhite",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#F4F1EA"
+      "hex": "#EBEBE1"
     },
     {
       "code": "AK11003",
       "name": "White Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#E3E4E0"
+      "hex": "#F5F5ED"
     },
     {
       "code": "AK11004",
       "name": "Ivory",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#ECE2CA"
+      "hex": "#F3EEC8"
     },
     {
       "code": "AK11005",
       "name": "Greenish White",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#E0E3D5"
+      "hex": "#E4EECC"
     },
     {
       "code": "AK11006",
       "name": "Silver Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#D1D5D4"
+      "hex": "#E2D7B7"
     },
     {
       "code": "AK11007",
       "name": "Rock Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#C2C4C1"
+      "hex": "#C1B897"
     },
     {
       "code": "AK11008",
       "name": "Grimy Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#B1B3AF"
+      "hex": "#DFC998"
     },
     {
       "code": "AK11009",
       "name": "Warm Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#C8C2B7"
+      "hex": "#B6A88B"
     },
     {
       "code": "AK11010",
       "name": "Medium Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#A2A4A1"
+      "hex": "#B6B8A3"
     },
     {
       "code": "AK11011",
       "name": "Blue Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#949C9E"
+      "hex": "#C7D0CD"
     },
     {
       "code": "AK11012",
       "name": "Sky Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#B9C2C6"
+      "hex": "#BBBAB6"
     },
     {
       "code": "AK11013",
       "name": "Pale Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#CDD1CE"
+      "hex": "#AEAFB4"
     },
     {
       "code": "AK11014",
       "name": "Medium Sea Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#8C9294"
+      "hex": "#A19B81"
     },
     {
       "code": "AK11015",
       "name": "Dark Sea Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#6C7175"
+      "hex": "#7B7873"
     },
     {
       "code": "AK11016",
       "name": "Grey Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#76827A"
+      "hex": "#808064"
     },
     {
       "code": "AK11017",
       "name": "Reddish Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#918785"
+      "hex": "#7B6B52"
     },
     {
       "code": "AK11018",
       "name": "Neutral Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#7A7D80"
+      "hex": "#696E68"
     },
     {
       "code": "AK11019",
       "name": "Graphite",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#4E5154"
+      "hex": "#6C6E60"
     },
     {
       "code": "AK11020",
       "name": "English Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#666A6D"
+      "hex": "#6D6D65"
     },
     {
       "code": "AK11021",
       "name": "Basalt Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#54585A"
+      "hex": "#5B605A"
     },
     {
       "code": "AK11022",
       "name": "Dark Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#404345"
+      "hex": "#494A45"
     },
     {
       "code": "AK11023",
       "name": "Lead Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3A3D40"
+      "hex": "#464741"
     },
     {
       "code": "AK11024",
       "name": "Ash Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#5D6160"
+      "hex": "#42423A"
     },
     {
       "code": "AK11025",
       "name": "German Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#333739"
+      "hex": "#383830"
     },
     {
       "code": "AK11026",
       "name": "Tenebrous Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#2B2E30"
+      "hex": "#302C21"
     },
     {
       "code": "AK11027",
       "name": "Rubber Black",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#212324"
+      "hex": "#29251A"
     },
     {
       "code": "AK11028",
       "name": "Smoke Black",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#1C1D1E"
+      "hex": "#2B2B21"
     },
     {
       "code": "AK11029",
       "name": "Black",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#111212"
+      "hex": "#101207"
     },
     {
       "code": "AK11030",
-      "name": "Pale Flesh",
+      "name": "Beige",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#F1D4C3"
+      "hex": "#E2B848"
     },
     {
       "code": "AK11031",
       "name": "Buff",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#E3C9A8"
+      "hex": "#D1AC5C"
     },
     {
       "code": "AK11032",
-      "name": "Pale Yellow",
+      "name": "Pale Sand",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#EFD78A"
+      "hex": "#EFD581"
     },
     {
       "code": "AK11033",
-      "name": "Ice Yellow",
+      "name": "Dark Sand",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#F3E7A0"
+      "hex": "#E6BC56"
     },
     {
       "code": "AK11034",
-      "name": "Medium Yellow",
+      "name": "Medium Sand",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#ECC343"
+      "hex": "#CC9B35"
     },
     {
       "code": "AK11035",
       "name": "Sand Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#D1B36A"
+      "hex": "#E9BD3A"
     },
     {
       "code": "AK11036",
-      "name": "Ice Yellow-Green",
+      "name": "Ice Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#DFE287"
+      "hex": "#FEEE8E"
     },
     {
       "code": "AK11037",
       "name": "Pastel Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#EAD77B"
+      "hex": "#FDDA76"
     },
     {
       "code": "AK11038",
-      "name": "Pale Yellow-Green",
+      "name": "Pale Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#C9D16F"
+      "hex": "#FEDD58"
     },
     {
       "code": "AK11039",
-      "name": "Light Yellow",
+      "name": "Purulent Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#E6CD53"
+      "hex": "#EBD03B"
     },
     {
       "code": "AK11040",
-      "name": "Deep Yellow",
+      "name": "Sahara Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#E5A928"
+      "hex": "#B1930D"
     },
     {
       "code": "AK11041",
       "name": "Golden Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#EFA22F"
+      "hex": "#FEB449"
     },
     {
       "code": "AK11042",
-      "name": "Ochre Yellow",
+      "name": "Volcanic Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#C6963B"
+      "hex": "#F09218"
     },
     {
       "code": "AK11043",
-      "name": "Yellow Ochre",
+      "name": "Dirty Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#B58434"
+      "hex": "#ECA71C"
     },
     {
       "code": "AK11044",
-      "name": "Yellow Light Orange",
+      "name": "Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#EFA25D"
+      "hex": "#FAB711"
     },
     {
       "code": "AK11045",
-      "name": "Deep Orange",
+      "name": "Deep Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#D95E28"
+      "hex": "#FDC500"
     },
     {
       "code": "AK11046",
-      "name": "Burnished Orange",
+      "name": "Radiant Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#C55B32"
+      "hex": "#FFD409"
     },
     {
       "code": "AK11047",
-      "name": "Dry Light Mud",
+      "name": "Lemon Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#C9B097"
+      "hex": "#FFE121"
     },
     {
       "code": "AK11048",
-      "name": "Basic Flesh Tone",
+      "name": "Laser Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#DDA587"
+      "hex": "#F5EF2B"
     },
     {
       "code": "AK11049",
-      "name": "Suntan Flesh",
+      "name": "Fluorescent Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
       "hex": "#C98C72"
@@ -349,1057 +349,1067 @@
       "name": "Light Flesh",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#E8BA9B"
+      "hex": "#FFDFB6"
     },
     {
       "code": "AK11051",
       "name": "Luminous Flesh",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#EFA68F"
+      "hex": "#EDC180"
     },
     {
       "code": "AK11052",
-      "name": "Flesh Lights",
+      "name": "Basic Skin Tone",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#EFC4B5"
+      "hex": "#F7B57B"
     },
     {
       "code": "AK11053",
-      "name": "Highlight Flesh",
+      "name": "Radiant Flesh",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#F3D2C5"
+      "hex": "#FEB254"
     },
     {
       "code": "AK11054",
-      "name": "Peach Flesh",
+      "name": "Medium Flesh Tone",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#EBA485"
+      "hex": "#C98230"
     },
     {
       "code": "AK11055",
-      "name": "Sunny Flesh Tone",
+      "name": "Sunny Skin Tone",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#E3A581"
+      "hex": "#FFA84F"
     },
     {
       "code": "AK11056",
-      "name": "Beige Red",
+      "name": "Dark Flesh",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#CE9381"
+      "hex": "#EBA43A"
     },
     {
       "code": "AK11057",
-      "name": "Reddish Flesh",
+      "name": "Vampiric Flesh",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#C58175"
+      "hex": "#CFBC81"
     },
     {
       "code": "AK11058",
       "name": "Decomposed Flesh",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#8A7973"
+      "hex": "#B7A261"
     },
     {
       "code": "AK11059",
-      "name": "Pink",
+      "name": "Pastel Pink",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#E79F9F"
+      "hex": "#F9C1AA"
     },
     {
       "code": "AK11060",
-      "name": "Pale Pink",
+      "name": "Sickly Pink",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#EBB7B7"
+      "hex": "#F6AF91"
     },
     {
       "code": "AK11061",
       "name": "Salmon",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#E58E7D"
+      "hex": "#F5A175"
     },
     {
       "code": "AK11062",
-      "name": "Intense Pink",
+      "name": "Old Rose",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#E25372"
+      "hex": "#FE9679"
     },
     {
       "code": "AK11063",
-      "name": "Laser Magenta",
+      "name": "Brown Rose",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#C92F67"
+      "hex": "#D78464"
     },
     {
       "code": "AK11064",
-      "name": "Muted Purple",
+      "name": "Beige Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#6C4F6B"
+      "hex": "#DE935A"
     },
     {
       "code": "AK11065",
-      "name": "Burgundy",
+      "name": "Intense Pink",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#5D2132"
+      "hex": "#E9748F"
     },
     {
       "code": "AK11066",
-      "name": "Violet Red",
+      "name": "Laser Magenta",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#8C344D"
+      "hex": "#6B102F"
     },
     {
       "code": "AK11067",
-      "name": "Laser Red",
+      "name": "Magenta",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#D1213A"
+      "hex": "#B1325F"
     },
     {
       "code": "AK11068",
-      "name": "Vermilion",
+      "name": "Fluorescent Magenta",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
       "hex": "#D93B2B"
     },
     {
       "code": "AK11069",
-      "name": "Pure Red",
+      "name": "Pastel Violet",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#C91A23"
+      "hex": "#FEE6F4"
     },
     {
       "code": "AK11070",
-      "name": "Signal Red",
+      "name": "Blue Violet",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#B11C23"
+      "hex": "#886DA4"
     },
     {
       "code": "AK11071",
-      "name": "Carmine",
+      "name": "Lilac",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#981F28"
+      "hex": "#656074"
     },
     {
       "code": "AK11072",
-      "name": "Magenta",
+      "name": "Deep Violet",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#8A2345"
+      "hex": "#74536E"
     },
     {
       "code": "AK11073",
       "name": "Purple",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#522659"
+      "hex": "#513851"
     },
     {
       "code": "AK11074",
       "name": "Deep Purple",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3E2145"
+      "hex": "#7A4967"
     },
     {
       "code": "AK11075",
-      "name": "Violet",
+      "name": "Violet Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#4C325B"
+      "hex": "#573536"
     },
     {
       "code": "AK11076",
-      "name": "Imperial Purple",
+      "name": "Pastel Peach",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#37244D"
+      "hex": "#F59A54"
     },
     {
       "code": "AK11077",
-      "name": "Medium Purple",
+      "name": "Light Orange",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#614775"
+      "hex": "#F07A3C"
     },
     {
       "code": "AK11078",
-      "name": "Pale Violet",
+      "name": "Medium Orange",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#8D789B"
+      "hex": "#FA682C"
     },
     {
       "code": "AK11079",
-      "name": "Pastel Violet",
+      "name": "Burn Orange",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#AAA0B8"
+      "hex": "#DB5E30"
     },
     {
       "code": "AK11080",
-      "name": "Deep Violet",
+      "name": "Deep Orange",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#2B1D35"
+      "hex": "#FE5E14"
     },
     {
       "code": "AK11081",
-      "name": "Shadow Flesh",
+      "name": "Fluorescent Orange",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
       "hex": "#6F5147"
     },
     {
       "code": "AK11082",
-      "name": "Cork",
+      "name": "Luminous Orange",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#AA7A61"
+      "hex": "#F18700"
     },
     {
       "code": "AK11083",
-      "name": "Reddish Brown",
+      "name": "Dead Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#8A4939"
+      "hex": "#F54949"
     },
     {
       "code": "AK11084",
-      "name": "Muted Red",
+      "name": "Ruby",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#994D44"
+      "hex": "#CF4747"
     },
     {
       "code": "AK11085",
-      "name": "Dirty Red",
+      "name": "Cadmium Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#833E37"
+      "hex": "#E9582C"
     },
     {
       "code": "AK11086",
-      "name": "Dark Red Brick",
+      "name": "Amaranth Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#672F2B"
+      "hex": "#CF4E27"
     },
     {
       "code": "AK11087",
-      "name": "Burnt Red",
+      "name": "Scarlet Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#542624"
+      "hex": "#D03B27"
     },
     {
       "code": "AK11088",
       "name": "Deep Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#421F20"
+      "hex": "#DC211A"
     },
     {
       "code": "AK11089",
       "name": "Blood Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#8E2024"
+      "hex": "#C52219"
     },
     {
       "code": "AK11090",
-      "name": "Chocolate Brown",
+      "name": "Vermillion",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#4A322C"
+      "hex": "#C44C33"
     },
     {
       "code": "AK11091",
-      "name": "Burnt Umber",
+      "name": "Carmine",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3E2B27"
+      "hex": "#B83E26"
     },
     {
       "code": "AK11092",
-      "name": "Grimy Brown",
+      "name": "Matt Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#534237"
+      "hex": "#B5311C"
     },
     {
       "code": "AK11093",
-      "name": "Brownish Green",
+      "name": "Brick Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#534E3B"
+      "hex": "#9E4429"
     },
     {
       "code": "AK11094",
-      "name": "Base Flesh",
+      "name": "Bordeaux Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#9F705C"
+      "hex": "#A13B2F"
     },
     {
       "code": "AK11095",
-      "name": "Dirty Flesh",
+      "name": "Dirty Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#8C6A5A"
+      "hex": "#7F190D"
     },
     {
       "code": "AK11096",
       "name": "Wine Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#512128"
+      "hex": "#69140D"
     },
     {
       "code": "AK11097",
-      "name": "Burnt Brown",
+      "name": "Burnt Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3A2825"
+      "hex": "#533125"
     },
     {
       "code": "AK11098",
-      "name": "Blackish Brown",
+      "name": "Black Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#281E1D"
+      "hex": "#42271E"
     },
     {
       "code": "AK11099",
-      "name": "Cadmium Red Light",
+      "name": "Ocher Orange",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#B3372B"
+      "hex": "#F5A75F"
     },
     {
       "code": "AK11100",
       "name": "Light Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#8E6D53"
+      "hex": "#CF8139"
     },
     {
       "code": "AK11101",
       "name": "Orange Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#A7653F"
+      "hex": "#B1581E"
     },
     {
       "code": "AK11102",
       "name": "Deep Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#543A32"
+      "hex": "#854A2A"
     },
     {
       "code": "AK11103",
-      "name": "Medium Brown",
+      "name": "Medium Rust",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#6C4B3E"
+      "hex": "#9C4B30"
     },
     {
       "code": "AK11104",
       "name": "Saddle Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#764232"
+      "hex": "#683A2B"
     },
     {
       "code": "AK11105",
-      "name": "Light Brown",
+      "name": "Light Rust",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#926B54"
+      "hex": "#DB5615"
     },
     {
       "code": "AK11106",
       "name": "Mahogany Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#51312E"
+      "hex": "#622A05"
     },
     {
       "code": "AK11107",
       "name": "Dark Rust",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#643C33"
+      "hex": "#542303"
     },
     {
       "code": "AK11108",
       "name": "Hull Red",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#4D3332"
+      "hex": "#381A02"
     },
     {
       "code": "AK11109",
-      "name": "Dark Earth",
+      "name": "Dark Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#5A4C41"
+      "hex": "#533914"
     },
     {
       "code": "AK11110",
       "name": "Leather Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#5D493A"
+      "hex": "#46311E"
     },
     {
       "code": "AK11111",
       "name": "Burnt Umber",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#443933"
+      "hex": "#2D1E01"
     },
     {
       "code": "AK11112",
-      "name": "Grimy Brown",
+      "name": "Grim Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#635848"
+      "hex": "#211404"
     },
     {
       "code": "AK11113",
-      "name": "Chocolate Brown",
+      "name": "Chocolate (chipping)",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#473B35"
+      "hex": "#331E09"
     },
     {
       "code": "AK11114",
-      "name": "Red Brown",
+      "name": "Deck Tan",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#71463D"
+      "hex": "#CCC4AF"
     },
     {
       "code": "AK11115",
       "name": "Light Earth",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#89755F"
+      "hex": "#D0B580"
     },
     {
       "code": "AK11116",
-      "name": "Greenish Brown",
+      "name": "Tan Yellow",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#6D644F"
+      "hex": "#D19849"
     },
     {
       "code": "AK11117",
-      "name": "Earth Brown",
+      "name": "Golden Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#736050"
+      "hex": "#AB7602"
     },
     {
       "code": "AK11118",
       "name": "Ochre",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#B48B4A"
+      "hex": "#C7932D"
     },
     {
       "code": "AK11119",
       "name": "Cork",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#A7825E"
+      "hex": "#8E6949"
     },
     {
       "code": "AK11120",
       "name": "Mud Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#594E42"
+      "hex": "#705331"
     },
     {
       "code": "AK11121",
-      "name": "Tan Green",
+      "name": "Tan Earth",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#767156"
+      "hex": "#7D5C33"
     },
     {
       "code": "AK11122",
-      "name": "Desert Yellow",
+      "name": "Green Ochre",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#BAA16E"
+      "hex": "#A68236"
     },
     {
       "code": "AK11123",
-      "name": "Khaki",
+      "name": "Japanese Brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#94876E"
+      "hex": "#966D1B"
     },
     {
       "code": "AK11124",
       "name": "Middle Stone",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#A89A6F"
+      "hex": "#8B7029"
     },
     {
       "code": "AK11125",
-      "name": "Greyish Yellow",
+      "name": "Grey-brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#A1987C"
+      "hex": "#705B3C"
     },
     {
       "code": "AK11126",
-      "name": "Greenish Yellow",
+      "name": "Green-brown",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#999E5C"
+      "hex": "#705923"
     },
     {
       "code": "AK11127",
       "name": "British Khaki",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#86795B"
+      "hex": "#654D1F"
     },
     {
       "code": "AK11128",
-      "name": "Golden Olive",
+      "name": "Luminous Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#7F7B4C"
+      "hex": "#CDD742"
     },
     {
       "code": "AK11129",
-      "name": "Interm. Green",
+      "name": "Fluorescent Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
       "hex": "#53644F"
     },
     {
       "code": "AK11130",
-      "name": "Olive Green",
+      "name": "Pistachio",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#4C563D"
+      "hex": "#DCD225"
     },
     {
       "code": "AK11131",
-      "name": "Pale Green",
+      "name": "Pastel Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#899A7A"
+      "hex": "#A9D099"
     },
     {
       "code": "AK11132",
-      "name": "Faded Green",
+      "name": "Green-grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#717E64"
+      "hex": "#DFE4BC"
     },
     {
       "code": "AK11133",
-      "name": "Dark Greenish Grey",
+      "name": "Dark Green-grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#4A534C"
+      "hex": "#3B4D3D"
     },
     {
       "code": "AK11134",
-      "name": "Green Black",
+      "name": "Green Sky",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#29322D"
+      "hex": "#8BB283"
     },
     {
       "code": "AK11135",
-      "name": "Field Green",
+      "name": "Faded Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#4A5647"
+      "hex": "#7C8872"
     },
     {
       "code": "AK11136",
-      "name": "Japanese Navy Green",
+      "name": "Frog Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3A463B"
+      "hex": "#97B821"
     },
     {
       "code": "AK11137",
-      "name": "US Dark Green",
+      "name": "Lime Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3E483D"
+      "hex": "#819F1D"
     },
     {
       "code": "AK11138",
-      "name": "Russian Green",
+      "name": "Interior Yellow Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#4A543E"
+      "hex": "#ACA300"
     },
     {
       "code": "AK11139",
-      "name": "Golden Green",
+      "name": "Golden Olive",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#6E7A44"
+      "hex": "#737B26"
     },
     {
       "code": "AK11140",
-      "name": "Greenish Grey",
+      "name": "Grass Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#7B877B"
+      "hex": "#62832C"
     },
     {
       "code": "AK11141",
       "name": "Light Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#5E8E5B"
+      "hex": "#59922B"
     },
     {
       "code": "AK11142",
       "name": "Deep Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#2B5D3A"
+      "hex": "#1C6128"
     },
     {
       "code": "AK11143",
-      "name": "Frog Green",
-      "brand": "AK Interactive",
-      "range": "3Gen Standard",
-      "hex": "#448741"
-    },
-    {
-      "code": "AK11144",
-      "name": "Lime Green",
-      "brand": "AK Interactive",
-      "range": "3Gen Standard",
-      "hex": "#73B243"
-    },
-    {
-      "code": "AK11145",
-      "name": "Bright Green",
-      "brand": "AK Interactive",
-      "range": "3Gen Standard",
-      "hex": "#339A46"
-    },
-    {
-      "code": "AK11146",
-      "name": "Vibrant Green",
-      "brand": "AK Interactive",
-      "range": "3Gen Standard",
-      "hex": "#228043"
-    },
-    {
-      "code": "AK11147",
-      "name": "Dark Green",
-      "brand": "AK Interactive",
-      "range": "3Gen Standard",
-      "hex": "#20462D"
-    },
-    {
-      "code": "AK11148",
       "name": "Mint Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#70BA96"
+      "hex": "#008C5F"
+    },
+    {
+      "code": "AK11144",
+      "name": "Emerald",
+      "brand": "AK Interactive",
+      "range": "3Gen Standard",
+      "hex": "#036242"
+    },
+    {
+      "code": "AK11145",
+      "name": "Lizard Green",
+      "brand": "AK Interactive",
+      "range": "3Gen Standard",
+      "hex": "#175A31"
+    },
+    {
+      "code": "AK11146",
+      "name": "Dark Green",
+      "brand": "AK Interactive",
+      "range": "3Gen Standard",
+      "hex": "#224618"
+    },
+    {
+      "code": "AK11147",
+      "name": "Olive Green",
+      "brand": "AK Interactive",
+      "range": "3Gen Standard",
+      "hex": "#4B5F20"
+    },
+    {
+      "code": "AK11148",
+      "name": "Medium Olive Green",
+      "brand": "AK Interactive",
+      "range": "3Gen Standard",
+      "hex": "#3E501C"
     },
     {
       "code": "AK11149",
-      "name": "Luminous Green",
+      "name": "Intermediate Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#A9D960"
+      "hex": "#506E32"
     },
     {
       "code": "AK11150",
       "name": "Gunship Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#445548"
+      "hex": "#485335"
     },
     {
       "code": "AK11151",
       "name": "Brownish Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#54563B"
+      "hex": "#57460E"
     },
     {
       "code": "AK11152",
-      "name": "Oceanic Green",
+      "name": "Alga Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#29665B"
+      "hex": "#555E1B"
     },
     {
       "code": "AK11153",
       "name": "Extra Dark Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#263B32"
+      "hex": "#243128"
     },
     {
       "code": "AK11154",
-      "name": "Flanker Green",
+      "name": "German Field Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#5F7D74"
+      "hex": "#423E23"
     },
     {
       "code": "AK11155",
-      "name": "Turquoise",
+      "name": "Command Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#1F847B"
+      "hex": "#312E0D"
     },
     {
       "code": "AK11156",
       "name": "Camouflage Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#576747"
+      "hex": "#4F411C"
     },
     {
       "code": "AK11157",
-      "name": "USMC Green",
+      "name": "Us Dark Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#354737"
+      "hex": "#423910"
     },
     {
       "code": "AK11158",
       "name": "Reflective Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3E4C34"
+      "hex": "#352E11"
     },
     {
       "code": "AK11159",
-      "name": "German Field Grey",
+      "name": "Russian Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#556257"
+      "hex": "#292907"
     },
     {
       "code": "AK11160",
-      "name": "Sauer Green",
+      "name": "Black Green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3D4E3A"
+      "hex": "#131E0D"
     },
     {
       "code": "AK11161",
-      "name": "Pale Blue Green",
+      "name": "Pale Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#76A2A6"
+      "hex": "#B4C4B7"
     },
     {
       "code": "AK11162",
-      "name": "Light Blue Green",
+      "name": "Spectrum Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#4F8D94"
+      "hex": "#B4BEBF"
     },
     {
       "code": "AK11163",
-      "name": "Blue Green",
+      "name": "Intermediate Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#286872"
+      "hex": "#676966"
     },
     {
       "code": "AK11164",
-      "name": "Dark Blue Green",
+      "name": "Dark Blue-grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#1C434B"
+      "hex": "#4A5E53"
     },
     {
       "code": "AK11165",
-      "name": "Grey Blue Green",
+      "name": "Grey-blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#556E74"
+      "hex": "#5F6772"
     },
     {
       "code": "AK11166",
-      "name": "French Blue Green",
+      "name": "French Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3C5D66"
+      "hex": "#545653"
     },
     {
       "code": "AK11167",
-      "name": "Sea Blue",
+      "name": "Anthracite Grey",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#243E48"
+      "hex": "#1C2A2B"
     },
     {
       "code": "AK11168",
-      "name": "Deep Turquoise",
+      "name": "Pastel Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#134952"
+      "hex": "#BDDDB8"
     },
     {
       "code": "AK11169",
-      "name": "Sky Blue Green",
+      "name": "Blue-green",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#A4CCD3"
+      "hex": "#358578"
     },
     {
       "code": "AK11170",
-      "name": "Pastel Blue Green",
+      "name": "Aquatic Turquoise",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#C2E2E5"
+      "hex": "#006557"
     },
     {
       "code": "AK11171",
-      "name": "Buff Sky Blue",
+      "name": "Turquoise",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#B1C7C1"
+      "hex": "#004A4D"
     },
     {
       "code": "AK11172",
-      "name": "Ocean Blue Green",
+      "name": "Archaic Turquoise",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#598387"
+      "hex": "#003839"
     },
     {
       "code": "AK11173",
-      "name": "Pale Azure",
+      "name": "Ocean Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#A1C5D9"
+      "hex": "#1E3636"
     },
     {
       "code": "AK11174",
-      "name": "Sky Blue",
+      "name": "Snow Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#7FB5D6"
+      "hex": "#CAE4E1"
     },
     {
       "code": "AK11175",
-      "name": "Light Blue",
+      "name": "Sky Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#5297C6"
+      "hex": "#88C2CD"
     },
     {
       "code": "AK11176",
-      "name": "Medium Blue",
+      "name": "Deep Sky Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3670A7"
+      "hex": "#69B4C7"
     },
     {
       "code": "AK11177",
-      "name": "Deep Blue",
+      "name": "Ducat Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#1F4E82"
+      "hex": "#3A889F"
     },
     {
       "code": "AK11178",
-      "name": "Dark Blue",
+      "name": "Fluorescent Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
       "hex": "#172F57"
     },
     {
       "code": "AK11179",
-      "name": "French Blue",
+      "name": "Ultramarine",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#2D5A8B"
+      "hex": "#1E357B"
     },
     {
       "code": "AK11180",
       "name": "Imperial Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#1B2A4A"
+      "hex": "#192152"
     },
     {
       "code": "AK11181",
-      "name": "Prussian Blue",
+      "name": "Dark Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#1D355C"
+      "hex": "#1E2D4C"
     },
     {
       "code": "AK11182",
-      "name": "Deep Navy Blue",
+      "name": "Deep Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#151F33"
+      "hex": "#1A4067"
     },
     {
       "code": "AK11183",
-      "name": "Sea Blue Dark",
+      "name": "Amethyst Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#1A2E44"
+      "hex": "#332A47"
     },
     {
       "code": "AK11184",
-      "name": "Captivating Blue",
+      "name": "Medium Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#2B4C7E"
+      "hex": "#163A48"
     },
     {
       "code": "AK11185",
-      "name": "Luminous Blue",
+      "name": "Star Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3C74C2"
+      "hex": "#014760"
     },
     {
       "code": "AK11186",
-      "name": "Pastel Blue",
+      "name": "Light Prussian Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#94BCE6"
+      "hex": "#132A38"
     },
     {
       "code": "AK11187",
-      "name": "Ice Blue",
+      "name": "Strong Dark Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#CBE0F2"
+      "hex": "#04151F"
     },
     {
       "code": "AK11188",
-      "name": "Space Grey",
+      "name": "Oxford",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#5B6A7A"
+      "hex": "#353942"
     },
     {
       "code": "AK11189",
       "name": "Dark Prussian Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#16223B"
+      "hex": "#0A0C1B"
     },
     {
       "code": "AK11190",
-      "name": "Steel Blue",
+      "name": "Dark Sea Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#3D5268"
+      "hex": "#0D1814"
     },
     {
       "code": "AK11191",
-      "name": "Ocean Blue",
+      "name": "Gold",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#314354"
+      "hex": "#9E6806",
+      "finish": "metallic"
     },
     {
       "code": "AK11192",
-      "name": "Night Blue",
+      "name": "Old Gold",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#181E26"
+      "hex": "#B89402",
+      "finish": "metallic"
     },
     {
       "code": "AK11193",
-      "name": "Violet Blue",
+      "name": "Rusty Gold",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#2F3159"
+      "hex": "#734B03",
+      "finish": "metallic"
     },
     {
       "code": "AK11194",
-      "name": "Periscope Blue",
+      "name": "Brass",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#2D3B4E"
+      "hex": "#A55D09",
+      "finish": "metallic"
     },
     {
       "code": "AK11195",
-      "name": "Anthracite Blue",
+      "name": "Rusty Brass",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#1F262E"
+      "hex": "#A04D0B",
+      "finish": "metallic"
     },
     {
       "code": "AK11196",
-      "name": "Base Blue",
+      "name": "Bronze",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#254875"
+      "hex": "#7F5405",
+      "finish": "metallic"
     },
     {
       "code": "AK11197",
-      "name": "Deep Violet",
+      "name": "Copper",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#2E2440"
+      "hex": "#BD500B",
+      "finish": "metallic"
     },
     {
       "code": "AK11198",
-      "name": "Violet",
+      "name": "Burnt Tin",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#4D325E"
+      "hex": "#331702",
+      "finish": "metallic"
     },
     {
       "code": "AK11199",
-      "name": "Medium Violet",
+      "name": "Metallic Blue",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#6C4B82"
+      "hex": "#829C99",
+      "finish": "metallic"
     },
     {
       "code": "AK11200",
-      "name": "Light Violet",
+      "name": "Astral Beryllium",
       "brand": "AK Interactive",
       "range": "3Gen Standard",
-      "hex": "#9274A4"
+      "hex": "#799E8D",
+      "finish": "metallic"
     },
     {"code": "AK11201", "name": "Cobalt Blue", "brand": "AK Interactive", "range": "3Gen Metallic", "hex": "#1A3B6C", "finish": "metallic"},
     {"code": "AK11202", "name": "Anodized Violet", "brand": "AK Interactive", "range": "3Gen Metallic", "hex": "#4B2C5C", "finish": "metallic"},
@@ -1413,24 +1423,24 @@
     {"code": "AK11210", "name": "Natural Steel", "brand": "AK Interactive", "range": "3Gen Metallic", "hex": "#767A7D", "finish": "metallic"},
     {"code": "AK11211", "name": "Oily Steel", "brand": "AK Interactive", "range": "3Gen Metallic", "hex": "#505356", "finish": "metallic"},
     {"code": "AK11212", "name": "Gun Metal", "brand": "AK Interactive", "range": "3Gen Metallic", "hex": "#3E4143", "finish": "metallic"},
-    {"code": "AK11213", "name": "Clear Red", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#C8102E", "finish": "gloss"},
-    {"code": "AK11214", "name": "Clear Blue", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#005A9C", "finish": "gloss"},
-    {"code": "AK11215", "name": "Clear Smoke", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#413A34", "finish": "gloss"},
-    {"code": "AK11216", "name": "Clear Green", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#008751", "finish": "gloss"},
-    {"code": "AK11217", "name": "Clear Yellow", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#FFCD00", "finish": "gloss"},
-    {"code": "AK11218", "name": "Clear Orange", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#FF671F", "finish": "gloss"},
-    {"code": "AK11219", "name": "Turquoise Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#00A3A6", "finish": "satin"},
-    {"code": "AK11220", "name": "Purple Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#522D80", "finish": "satin"},
-    {"code": "AK11221", "name": "Magenta Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#D10056", "finish": "satin"},
-    {"code": "AK11222", "name": "Red Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#DA291C", "finish": "satin"},
-    {"code": "AK11223", "name": "Orange Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#FF5800", "finish": "satin"},
-    {"code": "AK11224", "name": "Yellow Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#F4E000", "finish": "satin"},
-    {"code": "AK11225", "name": "Green Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#009639", "finish": "satin"},
-    {"code": "AK11226", "name": "Blue Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#002F6C", "finish": "satin"},
-    {"code": "AK11227", "name": "Sepia Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#5C4033", "finish": "satin"},
-    {"code": "AK11228", "name": "Flesh Tint Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#C39B78", "finish": "satin"},
-    {"code": "AK11229", "name": "Black Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#1A1A1A", "finish": "satin"},
-    {"code": "AK11230", "name": "White Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#FAFAFA", "finish": "satin"}
+    {"code": "AK11213", "name": "Clear Red", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#C61215", "finish": "gloss"},
+    {"code": "AK11214", "name": "Clear Blue", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#0D265C", "finish": "gloss"},
+    {"code": "AK11215", "name": "Clear Smoke", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#734C21", "finish": "gloss"},
+    {"code": "AK11216", "name": "Clear Green", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#029837", "finish": "gloss"},
+    {"code": "AK11217", "name": "Clear Yellow", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#F49401", "finish": "gloss"},
+    {"code": "AK11218", "name": "Clear Orange", "brand": "AK Interactive", "range": "3Gen Transparent", "hex": "#EB5D0B", "finish": "gloss"},
+    {"code": "AK11219", "name": "Sepia Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#230D00", "finish": "satin"},
+    {"code": "AK11220", "name": "Turquoise Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#005E5E", "finish": "satin"},
+    {"code": "AK11221", "name": "Skin Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#943718", "finish": "satin"},
+    {"code": "AK11222", "name": "Sooty Black Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#5F5D48", "finish": "satin"},
+    {"code": "AK11223", "name": "Carbon Black Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#110801", "finish": "satin"},
+    {"code": "AK11224", "name": "Purple Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#B47C89", "finish": "satin"},
+    {"code": "AK11225", "name": "Luminous Green Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#73B72C", "finish": "satin"},
+    {"code": "AK11226", "name": "Dark Green Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#01663E", "finish": "satin"},
+    {"code": "AK11227", "name": "Penetrating Red Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#B64026", "finish": "satin"},
+    {"code": "AK11228", "name": "Night Blue Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#0B1C26", "finish": "satin"},
+    {"code": "AK11229", "name": "Burnt Umber Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#1D1405", "finish": "satin"},
+    {"code": "AK11230", "name": "Titanium White Ink", "brand": "AK Interactive", "range": "3Gen Ink", "hex": "#FFFFFF", "finish": "satin"}
 
 
   ]

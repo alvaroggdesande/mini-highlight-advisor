@@ -37,7 +37,7 @@
         {"label": "Base",           "hex": "#1E4B87", "paint_ref": "Ultramarine Blue"},
         {"label": "Midtone",        "hex": "#3878B0", "paint_ref": "Royal Blue"},
         {"label": "Highlight",      "hex": "#6AA8D0", "paint_ref": "Sky Blue"},
-        {"label": "Edge Highlight", "hex": "#B8D8F0", "paint_ref": "Ice Blue"}
+        {"label": "Edge Highlight", "hex": "#B8D8F0", "paint_ref": "Glacier Blue"}
       ]
     },
     {
