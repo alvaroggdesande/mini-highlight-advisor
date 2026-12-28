@@ -24,7 +24,7 @@ class PaintColor:
 DEFAULT_PALETTE = [
     PaintColor("Black", "#1b1b1b", "Vallejo", "Model Color", code="70.950"),
     PaintColor("German Grey", "#3f4442", "Vallejo", "Model Color", code="70.995"),
-    PaintColor("Neutral Grey", "#6d7173", "Vallejo", "Model Color", code="70.991"),
+    PaintColor("Dark Sea Grey", "#6d7173", "Vallejo", "Model Color", code="70.991"),
     PaintColor("Light Grey", "#a7a9a6", "Vallejo", "Model Color", code="70.990"),
     PaintColor("Dead White", "#f3f3ee", "Vallejo", "Model Color", code="70.951"),
 ]

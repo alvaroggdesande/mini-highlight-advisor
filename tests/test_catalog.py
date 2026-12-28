@@ -20,7 +20,7 @@ def test_known_paint_resolves_to_expected_hex():
     cat = load_catalog()
     charred = find_by_name(cat, "Charred Brown")
     assert charred is not None
-    assert charred.hex.lower() == "#3d2a25"
+    assert charred.hex.lower() == "#422a26"
     assert charred.paint_range == "Game Color"
 
 
@@ -182,3 +182,37 @@ def test_all_tmm_entries_are_metallic():
     cat = load_catalog()
     tmm = [p for p in cat if p.paint_range == "True Metallic Metal"]
     assert tmm and all(p.finish == "metallic" for p in tmm)
+
+
+@pytest.mark.parametrize("code, name, channel", [
+    ("70.898", "Dark Sea Blue", "b"),
+    ("70.899", "Dark Prussian Blue", "b"),
+    ("70.962", "Flat Blue", "b"),
+    ("70.963", "Medium Blue", "b"),
+    ("70.965", "Prussian Blue", "b"),
+    ("70.812", "Violet Red", "r"),
+    ("AK11101", "Orange Brown", "r"),
+])
+def test_paints_once_wrong_have_the_right_name_and_hue(code, name, channel):
+    from mini_highlight_advisor.catalog import find_by_code
+    p = find_by_code(load_catalog(), code)
+    assert p.name == name
+    rgb = dict(zip("rgb", (int(p.hex[i:i + 2], 16) for i in (1, 3, 5))))
+    assert max(rgb, key=rgb.get) == channel
+
+
+def test_builtin_recipes_name_real_paints():
+    from mini_highlight_advisor.catalog import DATA_DIR
+    import json
+    cat = load_catalog()
+    recipes = json.loads((DATA_DIR / "recipes_builtin.json").read_text(encoding="utf-8"))["recipes"]
+    refs = {s["paint_ref"] for r in recipes for s in r["steps"] if s.get("paint_ref")}
+    assert {r for r in refs if find_by_name(cat, r) is None} == set()
+
+
+def test_default_palette_matches_catalogue_by_code():
+    from mini_highlight_advisor.catalog import find_by_code
+    cat = load_catalog()
+    for p in DEFAULT_PALETTE:
+        found = find_by_code(cat, p.code)
+        assert (found.name, found.hex.lower()) == (p.name, p.hex.lower())

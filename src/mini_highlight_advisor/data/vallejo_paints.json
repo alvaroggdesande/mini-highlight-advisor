@@ -6,28 +6,28 @@
       "name": "Camouflage Middle Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#5c4035"
+      "hex": "#513E20"
     },
     {
       "code": "70.741",
       "name": "Camouflage Black Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#1e2920"
+      "hex": "#313129"
     },
     {
       "code": "70.745",
       "name": "Dark Rose",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#9e5060"
+      "hex": "#805252"
     },
     {
       "code": "70.746",
       "name": "Chestnut Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#7b3f20"
+      "hex": "#603F36"
     },
     {
       "code": "70.747",
@@ -41,35 +41,35 @@
       "name": "Light Pink",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#f2b8c0"
+      "hex": "#E18DA4"
     },
     {
       "code": "70.749",
       "name": "Dark Purple",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4a1a6a"
+      "hex": "#452733"
     },
     {
       "code": "70.750",
       "name": "Light Violet",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c080d0"
+      "hex": "#A893BC"
     },
     {
       "code": "70.751",
       "name": "Black Violet",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#2a1040"
+      "hex": "#392A31"
     },
     {
       "code": "70.752",
       "name": "Infantry Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#1e3c6e"
+      "hex": "#25212F"
     },
     {
       "code": "70.753",
@@ -83,7 +83,7 @@
       "name": "Continental Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#2a4f8a"
+      "hex": "#25242A"
     },
     {
       "code": "70.755",
@@ -97,7 +97,7 @@
       "name": "Splinter Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#5d7a40"
+      "hex": "#456341"
     },
     {
       "code": "70.757",
@@ -118,14 +118,14 @@
       "name": "German Tank Crew",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#b0935a"
+      "hex": "#544A3E"
     },
     {
       "code": "70.760",
       "name": "Light Mud",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#b49070"
+      "hex": "#7C745D"
     },
     {
       "code": "70.761",
@@ -139,21 +139,21 @@
       "name": "Grey Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#8a7a6a"
+      "hex": "#5B4923"
     },
     {
       "code": "70.763",
       "name": "Canvas",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c8b890"
+      "hex": "#4D3E1F"
     },
     {
       "code": "70.764",
       "name": "Military Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#cca858"
+      "hex": "#937626"
     },
     {
       "code": "70.765",
@@ -167,63 +167,63 @@
       "name": "Cream White",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#f2edd8"
+      "hex": "#E3D1C3"
     },
     {
       "code": "70.767",
       "name": "Desert Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#a07848"
+      "hex": "#AB8556"
     },
     {
       "code": "70.768",
       "name": "BC Dark Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#3e2818"
+      "hex": "#76563D"
     },
     {
       "code": "70.769",
       "name": "Mustard Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#b08030"
+      "hex": "#9D714A"
     },
     {
       "code": "70.770",
       "name": "New Wood",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#a07050"
+      "hex": "#8A633C"
     },
     {
       "code": "70.771",
       "name": "Dark Rust",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#8a3e20"
+      "hex": "#3B2625"
     },
     {
       "code": "70.772",
       "name": "Medium Grey Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#6878a0"
+      "hex": "#779D92"
     },
     {
       "code": "70.773",
       "name": "Violet Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#8878a0"
+      "hex": "#5A5957"
     },
     {
       "code": "70.774",
       "name": "Lavender Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#b0a8c8"
+      "hex": "#7F6F6F"
     },
     {
       "code": "70.800",
@@ -246,329 +246,329 @@
       "name": "Sunset Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#d04828"
+      "hex": "#C02B49"
     },
     {
       "code": "70.803",
       "name": "Brown Rose",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c38e83"
+      "hex": "#9C6560"
     },
     {
       "code": "70.804",
       "name": "Beige Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#EAA88C"
+      "hex": "#B06E4B"
     },
     {
       "code": "70.805",
       "name": "German Orange",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#e8803a"
+      "hex": "#BA6254"
     },
     {
       "code": "70.806",
       "name": "German Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c0a030"
+      "hex": "#CEB65E"
     },
     {
       "code": "70.807",
       "name": "Oxford Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#1a2850"
+      "hex": "#3E3A53"
     },
     {
       "code": "70.808",
       "name": "Blue Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#306870"
+      "hex": "#007A89"
     },
     {
       "code": "70.809",
       "name": "Royal Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#2a4898"
+      "hex": "#1A427D"
     },
     {
       "code": "70.810",
       "name": "Royal Purple",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#3f37c9"
+      "hex": "#4D2740"
     },
     {
       "code": "70.811",
       "name": "Blue Violet",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#480ca8"
+      "hex": "#59467E"
     },
     {
       "code": "70.812",
       "name": "Violet Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#7209b7"
+      "hex": "#64353F"
     },
     {
       "code": "70.814",
       "name": "Burnt Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#5c1d24"
+      "hex": "#763C3A"
     },
     {
       "code": "70.815",
       "name": "Basic Skin Tone",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#f5cad3"
+      "hex": "#E9AC8D"
     },
     {
       "code": "70.816",
       "name": "Luftwaffe Uniform WWII",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#5a6880"
+      "hex": "#44404E"
     },
     {
       "code": "70.817",
       "name": "Scarlet",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#d42020"
+      "hex": "#C23D2E"
     },
     {
       "code": "70.818",
       "name": "Red Leather",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#8a3a28"
+      "hex": "#95543E"
     },
     {
       "code": "70.819",
       "name": "Iraqi Sand",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#d3be97"
+      "hex": "#B49360"
     },
     {
       "code": "70.820",
       "name": "Off-White",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#F5F5F3"
+      "hex": "#F5ECE7"
     },
     {
       "code": "70.821",
       "name": "German Beige WWII",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c0a880"
+      "hex": "#796950"
     },
     {
       "code": "70.822",
       "name": "German Camouflage Black Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#2c2421"
+      "hex": "#403436"
     },
     {
       "code": "70.823",
       "name": "Luftwaffe Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4a6848"
+      "hex": "#393F25"
     },
     {
       "code": "70.824",
       "name": "Orange Ochre",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#d08830"
+      "hex": "#AC8035"
     },
     {
       "code": "70.825",
       "name": "German Camouflage Pale Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#8c7355"
+      "hex": "#9F8375"
     },
     {
       "code": "70.826",
       "name": "German Camouflage Medium Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#574135"
+      "hex": "#5B483A"
     },
     {
       "code": "70.828",
       "name": "Mahogany Ink",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#6a2818"
+      "hex": "#674641"
     },
     {
       "code": "70.829",
       "name": "Amaranth Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#8a1830"
+      "hex": "#D14E30"
     },
     {
       "code": "70.830",
       "name": "German Camouflage Field Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#556055"
+      "hex": "#58523C"
     },
     {
       "code": "70.833",
       "name": "German Camouflage Bright Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#637d42"
+      "hex": "#475436"
     },
     {
       "code": "70.835",
       "name": "Salmon Rose",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#f08878"
+      "hex": "#E28F7F"
     },
     {
       "code": "70.836",
       "name": "London Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#62676a"
+      "hex": "#696363"
     },
     {
       "code": "70.837",
       "name": "Pale Sand",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#e7dfcc"
+      "hex": "#E3C28F"
     },
     {
       "code": "70.838",
       "name": "Emerald",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#2e8a58"
+      "hex": "#00624B"
     },
     {
       "code": "70.840",
       "name": "Light Turquoise",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#0094a5"
+      "hex": "#006989"
     },
     {
       "code": "70.841",
       "name": "Andrea Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#008dc9"
+      "hex": "#0270AF"
     },
     {
       "code": "70.843",
       "name": "Cork Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#a37a5c"
+      "hex": "#A16F4E"
     },
     {
       "code": "70.844",
       "name": "Deep Sky Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#1888c8"
+      "hex": "#4D95C5"
     },
     {
       "code": "70.845",
       "name": "Sunny Skin Tone",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#fcd5ce"
+      "hex": "#ED9646"
     },
     {
       "code": "70.846",
       "name": "Mahogany Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#6a3020"
+      "hex": "#79504A"
     },
     {
       "code": "70.847",
       "name": "Dark Sand",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#d6b779"
+      "hex": "#CBA868"
     },
     {
       "code": "70.850",
       "name": "Medium Olive",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#5e7143"
+      "hex": "#414E32"
     },
     {
       "code": "70.851",
       "name": "Bright Orange",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#f07030"
+      "hex": "#E05921"
     },
     {
       "code": "70.856",
       "name": "Ochre Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#a87820"
+      "hex": "#AA793E"
     },
     {
       "code": "70.858",
       "name": "Ice Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#FFFFE0"
+      "hex": "#EECF72"
     },
     {
       "code": "70.859",
       "name": "Black Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4a0010"
+      "hex": "#552F2C"
     },
     {
       "code": "70.860",
       "name": "Medium Fleshtone",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#e0a96d"
+      "hex": "#B07940"
     },
     {
       "code": "70.861",
       "name": "Glossy Black",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#0a0a0a"
+      "hex": "#241E1E"
     },
     {
       "code": "70.862",
       "name": "Black Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#323739"
+      "hex": "#302722"
     },
     {
       "code": "70.863",
@@ -599,84 +599,84 @@
       "name": "Grey Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#5e6561"
+      "hex": "#41403E"
     },
     {
       "code": "70.867",
-      "name": "Maya Blue",
+      "name": "Dark Blue Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#2c6b9e"
+      "hex": "#424345"
     },
     {
       "code": "70.868",
       "name": "Dark Sea Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4a534d"
+      "hex": "#4B4545"
     },
     {
       "code": "70.869",
       "name": "Basalt Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#596065"
+      "hex": "#5C5A5D"
     },
     {
       "code": "70.870",
       "name": "Medium Sea Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#8c969e"
+      "hex": "#7D7B7C"
     },
     {
       "code": "70.871",
       "name": "Leather Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#66503f"
+      "hex": "#594335"
     },
     {
       "code": "70.872",
       "name": "Chocolate Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4c3931"
+      "hex": "#58443D"
     },
     {
       "code": "70.873",
       "name": "US Field Drab",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#6c5a43"
+      "hex": "#826545"
     },
     {
       "code": "70.874",
       "name": "Tan Earth",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#967f65"
+      "hex": "#997457"
     },
     {
       "code": "70.875",
       "name": "Beige Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#826c5f"
+      "hex": "#816041"
     },
     {
       "code": "70.876",
       "name": "Brown Sand",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c0a070"
+      "hex": "#906145"
     },
     {
       "code": "70.877",
       "name": "Gold Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#a87828"
+      "hex": "#BF873C"
     },
     {
       "code": "70.878",
@@ -691,399 +691,399 @@
       "name": "Green Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#6a7848"
+      "hex": "#816D32"
     },
     {
       "code": "70.880",
       "name": "Khaki Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#908872"
+      "hex": "#7E6338"
     },
     {
       "code": "70.881",
-      "name": "Greenish Grey",
+      "name": "Green Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#878a7b"
+      "hex": "#6E653C"
     },
     {
       "code": "70.882",
       "name": "Middleston",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#968b6b"
+      "hex": "#937F42"
     },
     {
       "code": "70.883",
       "name": "Silver Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#9da6b0"
+      "hex": "#D8CDC9"
     },
     {
       "code": "70.884",
       "name": "Stone Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#928d7d"
+      "hex": "#8C7C63"
     },
     {
       "code": "70.885",
       "name": "Pastel Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#abaea2"
+      "hex": "#939870"
     },
     {
       "code": "70.886",
       "name": "Green Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#7a8870"
+      "hex": "#65624F"
     },
     {
       "code": "70.887",
-      "name": "Brown Violet",
+      "name": "US Olive Drab",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#605e49"
+      "hex": "#59513C"
     },
     {
       "code": "70.888",
       "name": "Olive Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#7a8060"
+      "hex": "#40422D"
     },
     {
       "code": "70.889",
       "name": "Olive Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#7a7050"
+      "hex": "#3F3126"
     },
     {
       "code": "70.890",
       "name": "Refractive Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#555d49"
+      "hex": "#474A35"
     },
     {
       "code": "70.891",
       "name": "Intermediate Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#687a4f"
+      "hex": "#506544"
     },
     {
       "code": "70.892",
       "name": "Yellow Olive",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4e5333"
+      "hex": "#383B32"
     },
     {
       "code": "70.893",
       "name": "US Dark Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#3f463c"
+      "hex": "#494B36"
     },
     {
       "code": "70.894",
-      "name": "Russian Green",
+      "name": "Camouflage Olive Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4b5343"
+      "hex": "#3C3D2F"
     },
     {
       "code": "70.895",
       "name": "Gunship Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#455041"
+      "hex": "#4C5840"
     },
     {
       "code": "70.896",
       "name": "Extra Dark Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#203420"
+      "hex": "#282A14"
     },
     {
       "code": "70.897",
       "name": "Bronze Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#344137"
+      "hex": "#313A29"
     },
     {
       "code": "70.898",
-      "name": "Dark Prussian Blue",
-      "brand": "Vallejo",
-      "range": "Model Color",
-      "hex": "#132a13"
-    },
-    {
-      "code": "70.899",
       "name": "Dark Sea Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#2F4F4F"
+      "hex": "#262C38"
+    },
+    {
+      "code": "70.899",
+      "name": "Dark Prussian Blue",
+      "brand": "Vallejo",
+      "range": "Model Color",
+      "hex": "#372741"
     },
     {
       "code": "70.901",
       "name": "Pastel Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#a0c0d8"
+      "hex": "#607A93"
     },
     {
       "code": "70.902",
       "name": "Azure",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#1878c0"
+      "hex": "#5B6B9E"
     },
     {
       "code": "70.905",
       "name": "Blue Grey Pale",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c0c8d8"
+      "hex": "#808686"
     },
     {
       "code": "70.906",
       "name": "Blue Grey Pale",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#9ba6b1"
+      "hex": "#90A3A9"
     },
     {
       "code": "70.907",
       "name": "Pale Grey Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#acb6be"
+      "hex": "#A7B6B3"
     },
     {
       "code": "70.908",
       "name": "Carmine Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#b01530"
+      "hex": "#97211F"
     },
     {
       "code": "70.909",
       "name": "Vermilion",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#e63946"
+      "hex": "#C42A28"
     },
     {
       "code": "70.911",
       "name": "Light Orange",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#ff9f43"
+      "hex": "#EE7228"
     },
     {
       "code": "70.912",
       "name": "Tan Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#d3ba85"
+      "hex": "#C19B6E"
     },
     {
       "code": "70.913",
       "name": "Yellow Ochre",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c69f52"
+      "hex": "#DEAA47"
     },
     {
       "code": "70.914",
       "name": "Green Ochre",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#bfa873"
+      "hex": "#A17F35"
     },
     {
       "code": "70.915",
       "name": "Deep Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#ffd700"
+      "hex": "#F1C701"
     },
     {
       "code": "70.916",
       "name": "Sand Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#dfc38a"
+      "hex": "#EABF56"
     },
     {
       "code": "70.918",
       "name": "Ivory",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#FFFFF0"
+      "hex": "#EBE2D1"
     },
     {
       "code": "70.919",
       "name": "Cold White",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#eef0f5"
+      "hex": "#F6F6F8"
     },
     {
       "code": "70.920",
       "name": "German Uniform",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#525e48"
+      "hex": "#434D42"
     },
     {
       "code": "70.921",
       "name": "English Uniform",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#7a7048"
+      "hex": "#6F532B"
     },
     {
       "code": "70.922",
       "name": "Uniform Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#566040"
+      "hex": "#4B5230"
     },
     {
       "code": "70.923",
       "name": "Japan Uniform WW2",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#9c8e6b"
+      "hex": "#9F7F2A"
     },
     {
       "code": "70.924",
       "name": "Russian Uniform WW2",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#6b7157"
+      "hex": "#585336"
     },
     {
       "code": "70.925",
       "name": "Intense Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4361ee"
+      "hex": "#372C4C"
     },
     {
       "code": "70.926",
       "name": "Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#9a031e"
+      "hex": "#792825"
     },
     {
       "code": "70.927",
       "name": "Dark Flesh",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#b07d62"
+      "hex": "#D3933B"
     },
     {
       "code": "70.928",
       "name": "Light Flesh",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#ffe5ec"
+      "hex": "#F3D4B8"
     },
     {
       "code": "70.929",
       "name": "Light Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c09060"
+      "hex": "#A25B31"
     },
     {
       "code": "70.930",
       "name": "Dark Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#1a2a4a"
+      "hex": "#273461"
     },
     {
       "code": "70.939",
       "name": "Smoke Ink",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4a4a4a"
+      "hex": "#5C4847"
     },
     {
       "code": "70.940",
       "name": "Saddle Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#7a3e20"
+      "hex": "#8C645C"
     },
     {
       "code": "70.941",
       "name": "Burnt Umber",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#6a3a18"
+      "hex": "#513B2E"
     },
     {
       "code": "70.943",
       "name": "Grey Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#708090"
+      "hex": "#596D85"
     },
     {
       "code": "70.944",
       "name": "Old Rose",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c09090"
+      "hex": "#BC6D70"
     },
     {
       "code": "70.945",
       "name": "Magenta",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#c030a0"
+      "hex": "#903153"
     },
     {
       "code": "70.946",
       "name": "Dark Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#7a1520"
+      "hex": "#692F24"
     },
     {
       "code": "70.947",
       "name": "Dark Vermilion",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#a02020"
+      "hex": "#B52A27"
     },
     {
       "code": "70.948",
       "name": "Golden Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#e8b020"
+      "hex": "#F8A734"
     },
     {
       "code": "70.949",
       "name": "Light Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#f5e888"
+      "hex": "#F8D347"
     },
     {
       "code": "70.950",
@@ -1104,266 +1104,266 @@
       "name": "Lemon Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#f0e820"
+      "hex": "#E4D202"
     },
     {
       "code": "70.953",
       "name": "Flat Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#fabc2a"
+      "hex": "#F6BA36"
     },
     {
       "code": "70.954",
       "name": "Yellow Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#9aba40"
+      "hex": "#DEDE26"
     },
     {
       "code": "70.955",
       "name": "Flat Flesh",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#ffb5a7"
+      "hex": "#E09959"
     },
     {
       "code": "70.956",
-      "name": "Light Orange Red",
+      "name": "Clear Orange",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#ff6b4a"
+      "hex": "#CC4527"
     },
     {
       "code": "70.957",
       "name": "Flat Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#b7091e"
+      "hex": "#A12B29"
     },
     {
       "code": "70.958",
       "name": "Pink",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#f090a8"
+      "hex": "#B04F7C"
     },
     {
       "code": "70.959",
       "name": "Purple",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#560bad"
+      "hex": "#533152"
     },
     {
       "code": "70.960",
       "name": "Violet",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#8040a0"
+      "hex": "#3C2C49"
     },
     {
       "code": "70.961",
       "name": "Sky Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#a8dadc"
+      "hex": "#74B8CF"
     },
     {
       "code": "70.962",
-      "name": "Flat Aluminium",
-      "brand": "Vallejo",
-      "range": "Model Color",
-      "hex": "#d3d3d3"
-    },
-    {
-      "code": "70.963",
       "name": "Flat Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#2d6a4f"
+      "hex": "#3F4873"
+    },
+    {
+      "code": "70.963",
+      "name": "Medium Blue",
+      "brand": "Vallejo",
+      "range": "Model Color",
+      "hex": "#16416C"
     },
     {
       "code": "70.964",
       "name": "Field Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#5870a0"
+      "hex": "#4D5256"
     },
     {
       "code": "70.965",
       "name": "Prussian Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#1b4332"
+      "hex": "#3C405D"
     },
     {
       "code": "70.966",
       "name": "Turquoise",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#00a896"
+      "hex": "#0C425A"
     },
     {
       "code": "70.967",
       "name": "Olive Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4f6d35"
+      "hex": "#526138"
     },
     {
       "code": "70.968",
       "name": "Flat Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#1a5235"
+      "hex": "#374B2F"
     },
     {
       "code": "70.969",
       "name": "Park Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#2a6f44"
+      "hex": "#21624A"
     },
     {
       "code": "70.970",
       "name": "Deep Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#114b3e"
+      "hex": "#1B4B33"
     },
     {
       "code": "70.971",
-      "name": "Light Green",
+      "name": "Green Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#6a996f"
+      "hex": "#B5B6AE"
     },
     {
       "code": "70.972",
-      "name": "Light Green Grey",
-      "brand": "Vallejo",
-      "range": "Model Color",
-      "hex": "#a8b5a5"
-    },
-    {
-      "code": "70.973",
       "name": "Light Green Blue",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#97b1a6"
+      "hex": "#86958E"
+    },
+    {
+      "code": "70.973",
+      "name": "Light Sea Grey",
+      "brand": "Vallejo",
+      "range": "Model Color",
+      "hex": "#A1B1B1"
     },
     {
       "code": "70.974",
       "name": "Green Sky",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#a0c890"
+      "hex": "#7A9165"
     },
     {
       "code": "70.975",
       "name": "Military Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#4d583b"
+      "hex": "#434434"
     },
     {
       "code": "70.976",
       "name": "Buff",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#d8c898"
+      "hex": "#D7AF4D"
     },
     {
       "code": "70.977",
       "name": "Desert Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#cab878"
+      "hex": "#B6854A"
     },
     {
       "code": "70.978",
       "name": "Dark Yellow",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#a89040"
+      "hex": "#90873A"
     },
     {
       "code": "70.979",
       "name": "Camouflage Dark Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#384030"
+      "hex": "#263025"
     },
     {
       "code": "70.980",
       "name": "Black Green",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#1a2318"
+      "hex": "#2A342B"
     },
     {
       "code": "70.981",
       "name": "Orange Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#A75A38"
+      "hex": "#AD623A"
     },
     {
       "code": "70.982",
       "name": "Cavalry Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#6a3828"
+      "hex": "#84443A"
     },
     {
       "code": "70.983",
       "name": "Flat Earth",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#634d3e"
+      "hex": "#69442A"
     },
     {
       "code": "70.984",
       "name": "Flat Brown",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#5c4033"
+      "hex": "#703F38"
     },
     {
       "code": "70.985",
       "name": "Hull Red",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#782828"
+      "hex": "#5C383C"
     },
     {
       "code": "70.986",
       "name": "Deck Tan",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#cbc6b9"
+      "hex": "#ABA390"
     },
     {
       "code": "70.987",
       "name": "Medium Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#808080"
+      "hex": "#867259"
     },
     {
       "code": "70.988",
       "name": "Khaki",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#9a8a72"
+      "hex": "#6F5F3B"
     },
     {
       "code": "70.989",
       "name": "Sky Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#bfc1ba"
+      "hex": "#AAABAD"
     },
     {
       "code": "70.990",
@@ -1374,7 +1374,7 @@
     },
     {
       "code": "70.991",
-      "name": "Neutral Grey",
+      "name": "Dark Sea Grey",
       "brand": "Vallejo",
       "range": "Model Color",
       "hex": "#6d7173"
@@ -1384,21 +1384,21 @@
       "name": "Neutral Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#7a7a7a"
+      "hex": "#61615F"
     },
     {
       "code": "70.993",
       "name": "White Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#dcdcda"
+      "hex": "#E3E2E0"
     },
     {
       "code": "70.994",
       "name": "Dark Grey",
       "brand": "Vallejo",
       "range": "Model Color",
-      "hex": "#505050"
+      "hex": "#312F32"
     },
     {
       "code": "70.995",
@@ -1448,325 +1448,325 @@
     },
     {
       "code": "72.002",
-      "name": "White Gold",
+      "name": "Arctic White",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#F3E5AB"
+      "hex": "#FFFFFF"
     },
     {
       "code": "72.003",
       "name": "Pale Flesh",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#FAD6A5"
+      "hex": "#CBA37F"
     },
     {
       "code": "72.004",
       "name": "Elf Skintone",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#ECAE8B"
+      "hex": "#CA8854"
     },
     {
       "code": "72.005",
       "name": "Moon Yellow",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#FFFF00"
+      "hex": "#EEB800"
     },
     {
       "code": "72.006",
       "name": "Sun Yellow",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#FFCC00"
+      "hex": "#F6A300"
     },
     {
       "code": "72.007",
       "name": "Gold Yellow",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#FFAA00"
+      "hex": "#D67419"
     },
     {
       "code": "72.008",
       "name": "Orange Fire",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#FF6600"
+      "hex": "#EB5B1E"
     },
     {
       "code": "72.009",
       "name": "Hot Orange",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#FF4500"
+      "hex": "#E23922"
     },
     {
       "code": "72.010",
       "name": "Bloody Red",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#C72323"
+      "hex": "#D41C1C"
     },
     {
       "code": "72.011",
       "name": "Gory Red",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#8B0000"
+      "hex": "#7D1F1F"
     },
     {
       "code": "72.012",
       "name": "Scarlet Red",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#A30000"
+      "hex": "#761E1D"
     },
     {
       "code": "72.013",
       "name": "Squid Pink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#FF69B4"
+      "hex": "#C778A5"
     },
     {
       "code": "72.014",
       "name": "Warlord Purple",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#860152"
+      "hex": "#862351"
     },
     {
       "code": "72.015",
       "name": "Hexed Lichen",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#4B0082"
+      "hex": "#4B2753"
     },
     {
       "code": "72.016",
       "name": "Royal Purple",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#6A0DAD"
+      "hex": "#302337"
     },
     {
       "code": "72.019",
       "name": "Night Blue",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#191970"
+      "hex": "#202430"
     },
     {
       "code": "72.020",
       "name": "Imperial Blue",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#1C335C"
+      "hex": "#262A47"
     },
     {
       "code": "72.021",
       "name": "Magic Blue",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#0047AB"
+      "hex": "#0069AA"
     },
     {
       "code": "72.022",
       "name": "Ultramarine Blue",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#4169E1"
+      "hex": "#383967"
     },
     {
       "code": "72.023",
       "name": "Electric Blue",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#00BFFF"
+      "hex": "#4399B2"
     },
     {
       "code": "72.024",
       "name": "Falcon Turquoise",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#008080"
+      "hex": "#016160"
     },
     {
       "code": "72.025",
       "name": "Foul Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#239378"
+      "hex": "#00A27D"
     },
     {
       "code": "72.026",
       "name": "Jade Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#00A86B"
+      "hex": "#007155"
     },
     {
       "code": "72.027",
       "name": "Scurvy Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#124E3F"
+      "hex": "#1F4D43"
     },
     {
       "code": "72.028",
       "name": "Dark Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#006400"
+      "hex": "#1F3727"
     },
     {
       "code": "72.029",
       "name": "Sick Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#228B22"
+      "hex": "#406037"
     },
     {
       "code": "72.030",
       "name": "Goblin Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#4A7C37"
+      "hex": "#576033"
     },
     {
       "code": "72.031",
       "name": "Camouflage Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#78866B"
+      "hex": "#8B7732"
     },
     {
       "code": "72.032",
       "name": "Scorpy Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#ADFF2F"
+      "hex": "#4F8436"
     },
     {
       "code": "72.033",
       "name": "Livery Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#32CD32"
+      "hex": "#9DC451"
     },
     {
       "code": "72.034",
       "name": "Bone White",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#EEDC82"
+      "hex": "#BEA374"
     },
     {
       "code": "72.035",
       "name": "Dead Flesh",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#99B898"
+      "hex": "#C3AA4D"
     },
     {
       "code": "72.036",
-      "name": "Bronze Fleshtone",
+      "name": "Bronze Brown",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#CD7F32"
+      "hex": "#B16921"
     },
     {
       "code": "72.038",
       "name": "Scrofulous Brown",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#A0522D"
+      "hex": "#A7691C"
     },
     {
       "code": "72.039",
       "name": "Plague Brown",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#D2B48C"
+      "hex": "#AB7131"
     },
     {
       "code": "72.040",
       "name": "Leather Brown",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#8B5A2B"
+      "hex": "#8D5E2A"
     },
     {
       "code": "72.041",
-      "name": "Beastly Brown",
+      "name": "Dwarf Skin",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#A0522D"
+      "hex": "#D99169"
     },
     {
       "code": "72.042",
       "name": "Parasite Brown",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#CD853F"
+      "hex": "#A35C1E"
     },
     {
       "code": "72.043",
-      "name": "Beige Brown",
+      "name": "Beasty Brown",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#F5F5DC"
+      "hex": "#7F5525"
     },
     {
       "code": "72.044",
       "name": "Dark Fleshtone",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#5C4033"
+      "hex": "#603429"
     },
     {
       "code": "72.045",
       "name": "Charred Brown",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#3D2A25"
+      "hex": "#422A26"
     },
     {
       "code": "72.047",
       "name": "Wolf Grey",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#B0C4DE"
+      "hex": "#C3D1D1"
     },
     {
       "code": "72.048",
       "name": "Sombre Grey",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#708090"
+      "hex": "#535D69"
     },
     {
       "code": "72.049",
       "name": "Stonewall Grey",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#C0C0C0"
+      "hex": "#9C9384"
     },
     {
       "code": "72.050",
-      "name": "Cold Grey",
+      "name": "Neutral Grey",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#808080"
+      "hex": "#6F6D61"
     },
     {
       "code": "72.051",
       "name": "Black",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#121212"
+      "hex": "#000000"
     },
     {
       "code": "72.052",
@@ -1845,196 +1845,196 @@
       "name": "Khaki",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#C3B091"
+      "hex": "#9A7B4C"
     },
     {
       "code": "72.062",
       "name": "Earth",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#4B3621"
+      "hex": "#775730"
     },
     {
       "code": "72.063",
       "name": "Desert Yellow",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#EDC9AF"
+      "hex": "#996732"
     },
     {
       "code": "72.064",
       "name": "Yellow Olive",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#4B5320"
+      "hex": "#1E4F39"
     },
     {
       "code": "72.065",
       "name": "Terracotta",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#E2725B"
+      "hex": "#693E38"
     },
     {
       "code": "72.066",
       "name": "Tan",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#D2B48C"
+      "hex": "#95604E"
     },
     {
       "code": "72.067",
       "name": "Cayman Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#2E8B57"
+      "hex": "#59542A"
     },
     {
       "code": "72.071",
       "name": "Barbarian Skin",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#e8a070"
+      "hex": "#926641"
     },
     {
       "code": "72.076",
       "name": "Alien Purple",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#9040c0"
+      "hex": "#7161A8"
     },
     {
       "code": "72.082",
       "name": "White Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#f5f5f5"
+      "hex": "#FFFFFF"
     },
     {
       "code": "72.083",
       "name": "Magenta Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#d020a0"
+      "hex": "#A62355"
     },
     {
       "code": "72.084",
       "name": "Dark Turquoise Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#008080"
+      "hex": "#01708B"
     },
     {
       "code": "72.085",
       "name": "Yellow Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#f5d020"
+      "hex": "#EBA90C"
     },
     {
       "code": "72.086",
       "name": "Red Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#c02020"
+      "hex": "#CD1316"
     },
     {
       "code": "72.087",
       "name": "Violet Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#7020b0"
+      "hex": "#6E3D74"
     },
     {
       "code": "72.088",
       "name": "Blue Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#1838c0"
+      "hex": "#00528E"
     },
     {
       "code": "72.089",
       "name": "Green Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#208040"
+      "hex": "#007133"
     },
     {
       "code": "72.090",
       "name": "Black Green Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#1a3020"
+      "hex": "#3D634A"
     },
     {
       "code": "72.091",
       "name": "Sepia Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#704818"
+      "hex": "#563D27"
     },
     {
       "code": "72.092",
-      "name": "White Ink",
+      "name": "Brown Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#f0f0f0"
+      "hex": "#9A632A"
     },
     {
       "code": "72.093",
       "name": "Skin Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#e0a880"
+      "hex": "#5C2D27"
     },
     {
       "code": "72.094",
       "name": "Black Ink",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#101010"
+      "hex": "#000000"
     },
     {
       "code": "72.095",
       "name": "Glacier Blue",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#b0c8e0"
+      "hex": "#CDD9F1"
     },
     {
       "code": "72.096",
       "name": "Verdigris",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#70a898"
+      "hex": "#86C7A9"
     },
     {
       "code": "72.098",
       "name": "Elfic Flesh",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#e8c8a8"
+      "hex": "#EAD7B9"
     },
     {
       "code": "72.099",
       "name": "Skin Tone",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#d09870"
+      "hex": "#E5AB85"
     },
     {
       "code": "72.100",
       "name": "Rosy Flesh",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#e0a898"
+      "hex": "#E58A6B"
     },
     {
       "code": "72.101",
       "name": "Off-White",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#f5f0e8"
+      "hex": "#FEF3DD"
     },
     {
       "code": "72.102",
@@ -2063,154 +2063,154 @@
       "name": "Scarlet Blood",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#d02020"
+      "hex": "#C22222"
     },
     {
       "code": "72.107",
       "name": "Athena Skin",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#c08060"
+      "hex": "#C85B54"
     },
     {
       "code": "72.108",
       "name": "Succubus Skin",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#905065"
+      "hex": "#933D46"
     },
     {
       "code": "72.109",
       "name": "Toxic Yellow",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#d0e020"
+      "hex": "#E8D457"
     },
     {
       "code": "72.110",
       "name": "Sunset Orange",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#f07030"
+      "hex": "#F4973A"
     },
     {
       "code": "72.111",
       "name": "Nocturnal Red",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#601020"
+      "hex": "#551C22"
     },
     {
       "code": "72.112",
       "name": "Evil Red",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#8a1020"
+      "hex": "#461E26"
     },
     {
       "code": "72.113",
       "name": "Deep Magenta",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#901850"
+      "hex": "#622640"
     },
     {
       "code": "72.114",
       "name": "Lustful Purple",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#701890"
+      "hex": "#B78BBC"
     },
     {
       "code": "72.115",
       "name": "Grunge Brown",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#6a4830"
+      "hex": "#864326"
     },
     {
       "code": "72.116",
       "name": "Midnight Purple",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#300850"
+      "hex": "#2D1E33"
     },
     {
       "code": "72.117",
       "name": "Elfic Blue",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#5898e0"
+      "hex": "#50617D"
     },
     {
       "code": "72.118",
       "name": "Sunrise Blue",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#3090e8"
+      "hex": "#73C9EC"
     },
     {
       "code": "72.119",
       "name": "Aquamarine",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#40c8a8"
+      "hex": "#007C74"
     },
     {
       "code": "72.120",
       "name": "Abyssal Turquoise",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#287068"
+      "hex": "#1B3E54"
     },
     {
       "code": "72.121",
       "name": "Ghost Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#a0e0b8"
+      "hex": "#83C192"
     },
     {
       "code": "72.122",
       "name": "Bile Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#a0b818"
+      "hex": "#D5D900"
     },
     {
       "code": "72.123",
       "name": "Angel Green",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#80cc80"
+      "hex": "#324D2C"
     },
     {
       "code": "72.124",
       "name": "Gorgon Brown",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#8a6048"
+      "hex": "#5A2E23"
     },
     {
       "code": "72.145",
       "name": "Dirty Grey",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#707068"
+      "hex": "#675F30"
     },
     {
       "code": "72.148",
       "name": "Warm Grey",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#8a8070"
+      "hex": "#B29E9D"
     },
     {
       "code": "72.155",
       "name": "Charcoal",
       "brand": "Vallejo",
       "range": "Game Color",
-      "hex": "#303030"
+      "hex": "#363638"
     },
     {
       "code": "72.156",
