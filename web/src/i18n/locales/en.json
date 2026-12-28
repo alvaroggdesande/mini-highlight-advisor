@@ -120,7 +120,18 @@
     "step_zone": "Where to paint",
     "step_cumulative": "After this layer",
     "step_exact": "What stays visible at the end",
-    "steps_hint": "Paint each layer over the pink area. Later, lighter layers go on top, so only part of each layer stays visible at the end."
+    "steps_hint": "Paint each layer over the pink area. Later, lighter layers go on top, so only part of each layer stays visible at the end.",
+    "follow": "Follow along step by step",
+    "step_of": "Step {{n}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "next_part": "Next part: {{name}}",
+    "finish": "Finish",
+    "close": "Close",
+    "part": "Part",
+    "view_zone": "Paint here",
+    "view_after": "After",
+    "view_final": "Stays visible"
   },
   "paints": {
     "heading": "Paints",

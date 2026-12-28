@@ -120,7 +120,18 @@
     "step_zone": "Dónde pintar",
     "step_cumulative": "Tras esta capa",
     "step_exact": "Lo que queda visible al final",
-    "steps_hint": "Pinta cada capa sobre la zona rosa. Las capas siguientes, más claras, van encima, así que al final solo queda visible una parte de cada capa."
+    "steps_hint": "Pinta cada capa sobre la zona rosa. Las capas siguientes, más claras, van encima, así que al final solo queda visible una parte de cada capa.",
+    "follow": "Seguir paso a paso",
+    "step_of": "Paso {{n}} de {{total}}",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "next_part": "Siguiente parte: {{name}}",
+    "finish": "Terminar",
+    "close": "Cerrar",
+    "part": "Parte",
+    "view_zone": "Pinta aquí",
+    "view_after": "Después",
+    "view_final": "Queda visible"
   },
   "paints": {
     "heading": "Pinturas",

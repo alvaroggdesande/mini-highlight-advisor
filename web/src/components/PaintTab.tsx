@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Center, Group, Loader, Tabs, Text } from "@mantine/core";
+import { Button, Center, Group, Loader, Tabs, Text } from "@mantine/core";
 import { fetchSteps, fetchPlanNames, analyze, TokenExpiredError } from "../api/client";
 import { useProjectStore, activeAngleOf } from "../store/projectStore";
 import { StepList } from "./StepList";
+import { PaintAlong } from "./PaintAlong";
 import { ErrorNotice } from "./ErrorNotice";
 import type { RegionPlanDto, RegionPayload, PlansManifest, StepsResponse } from "../api/types";
 
@@ -31,6 +32,7 @@ async function reanalyze(
 export function PaintTab({ active: visible = true }: { active?: boolean } = {}) {
   const { t } = useTranslation();
   const token = useProjectStore((s) => activeAngleOf(s)?.resultToken);
+  const photoId = useProjectStore((s) => activeAngleOf(s)?.photoId);
   const setPreview = useProjectStore((s) => s.setPreview);
 
   const [names, setNames] = useState<string[] | null>(null);
@@ -40,6 +42,7 @@ export function PaintTab({ active: visible = true }: { active?: boolean } = {}) 
   const [stepLoading, setStepLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
+  const [following, setFollowing] = useState(false);
   const loadedNamesToken = useRef<string | undefined>(undefined);
 
   // Load the region manifest (names only) whenever the result token changes.
@@ -123,10 +126,21 @@ export function PaintTab({ active: visible = true }: { active?: boolean } = {}) 
   if (error && !names) return <ErrorNotice message={t("errors.steps")} detail={error} onRetry={retry} />;
   if (!names || names.length === 0) return null;
 
+  const partName = (n: string) => (n === WHOLE_MINI_PLAN ? t("region.whole_mini") : n);
+
   return (
     <Tabs value={active} onChange={setActive} keepMounted={false}>
+      <Button mb="sm" onClick={() => setFollowing(true)}>{t("paint.follow")}</Button>
+      {following && visible && photoId && active && (
+        <PaintAlong
+          photoId={photoId} parts={names} active={active} partName={partName}
+          plan={cache[active]} error={error}
+          onSelectPart={(n) => { setError(null); setActive(n); }}
+          onRetry={retry} onClose={() => setFollowing(false)}
+        />
+      )}
       <Tabs.List mb="md">
-        {names.map((n) => <Tabs.Tab key={n} value={n}>{n === WHOLE_MINI_PLAN ? t("region.whole_mini") : n}</Tabs.Tab>)}
+        {names.map((n) => <Tabs.Tab key={n} value={n}>{partName(n)}</Tabs.Tab>)}
       </Tabs.List>
       {names.map((n) => (
         <Tabs.Panel key={n} value={n}>
