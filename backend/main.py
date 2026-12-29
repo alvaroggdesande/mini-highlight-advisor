@@ -2,7 +2,11 @@ import hashlib
 import json
 import math
 import os
+import re
+from collections import Counter
 from pathlib import Path
+
+import numpy as np
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response, StreamingResponse
@@ -13,6 +17,9 @@ from mini_highlight_advisor.pipeline import (
 )
 from mini_highlight_advisor.regions import Region, polygons_to_mask
 from mini_highlight_advisor.masking import crop_box
+from mini_highlight_advisor.color import delta_e00, hex_to_rgb, lab_of_hex, rgb_to_lab
+from mini_highlight_advisor.glow import Glow, apply_glow, glow_steps
+from mini_highlight_advisor.overlay import _zone_render
 from mini_highlight_advisor.input_check import check_input
 from mini_highlight_advisor import samples
 from backend.cache import LRU
@@ -205,17 +212,75 @@ def _plan_to_dto(plan) -> RegionPlanDto:
     )
 
 
+def _glow_inputs(req: AnalyzeRequest, result, box):
+    """(preview, photo, mask, glow) cut to the mini, as glow.py wants them."""
+    g = req.settings.glow
+    rgb = _get_shading(req.photo_id)[0]
+    return (_crop(result.combined_rgb, box), _crop(rgb, box), _crop(result.mask, box),
+            Glow(x=g.x - box[2], y=g.y - box[0], rgb=np.array(hex_to_rgb(g.colour), np.float32),
+                 strength=g.strength, reach=g.reach, dark=g.dark))
+
+
+OSL_PLAN = "__osl__"   # not a name: a drawn region may well be called "OSL"
+_NOT_FOR_GLAZES = {"Technical", "Dry", "3Gen Ink", "3Gen Transparent"}
+
+
+def _osl_paints(req: AnalyzeRequest, steps) -> list:
+    """The nearest matte paint for each step, from the brand the plan mostly uses. Each
+    glaze is lighter than the one before, or painting it would show nothing new."""
+    brands = Counter(p.brand for part in [req.whole, *req.regions] for p in part.palette if p.brand)
+    brand = brands.most_common(1)[0][0] if brands else None
+    matte = [p for p in _catalog() if p.finish == "matte" and p.paint_range not in _NOT_FOR_GLAZES
+             and not re.search(r"\bfluo|\bink\b", p.name, re.I)]   # screen colours mislead for these
+    pool = [p for p in matte if p.brand == brand] or matte
+    picked: list = []
+    floor = 0.0   # lightness the next glaze has to beat
+    for step in steps:
+        lab = rgb_to_lab(tuple(float(v) for v in step.rgb))
+        free = [p for p in pool if p not in picked]
+        lighter = [p for p in free if lab_of_hex(p.hex)[0] >= floor]
+        best = min(lighter or free, key=lambda p: delta_e00(lab, lab_of_hex(p.hex)))
+        picked.append(best)
+        if step.label != "OSL Light":
+            floor = lab_of_hex(best.hex)[0] + 4
+    return picked
+
+
+def _osl_plan(req: AnalyzeRequest) -> RegionPlanDto:
+    result = _build_result(req, with_steps=False)
+    preview, rgb, mask, glow = _glow_inputs(req, result, crop_box(result.mask))
+    steps = glow_steps(preview, rgb, mask, glow)
+    paints = _osl_paints(req, steps)
+    painted = np.logical_or.reduce([s.zone for s in steps]) if steps else mask
+    box = crop_box(painted, pad=0.25, min_side=2 * _STEP_MIN_SIDE)   # zoom in on a small light
+    return RegionPlanDto(name=OSL_PLAN, roles=[], coverage=[], steps=[
+        StepImageDto(
+            index=i, label=s.label, kind="osl",
+            zone_png=png_data_uri(_crop(_zone_render(rgb, s.zone), box)),
+            cumulative_png=png_data_uri(_crop(s.after, box)), exact_png=None,
+            is_last=i == len(steps) - 1, dark_beneath=s.dark_beneath,
+            paint_name=p.name, paint_hex=p.hex, paint_code=p.code or None, paint_finish=p.finish,
+        ) for i, (s, p) in enumerate(zip(steps, paints))])
+
+
 @app.post("/api/analyze")
 def analyze(req: AnalyzeRequest):
     # Preview only — no step images built or cached (keeps peak memory low).
     result = _build_result(req, with_steps=False)
-    token = hashlib.sha256((req.photo_id + req.model_dump_json()).encode("utf-8")).hexdigest()[:16]
+    # Glow only changes the preview: leaving it out keeps the painting steps already loaded.
+    plan_json = req.model_dump_json(exclude={"settings": {"glow"}})
+    token = hashlib.sha256((req.photo_id + plan_json).encode("utf-8")).hexdigest()[:16]
     result_cache.set(token, req)  # cache the small request; steps rebuilt on demand
     box = crop_box(result.mask)
     preview = _crop(result.combined_rgb, box)
+    osl_token = None
+    if req.settings.glow:
+        preview = apply_glow(*_glow_inputs(req, result, box))
+        osl_token = hashlib.sha256((req.photo_id + req.model_dump_json()).encode("utf-8")).hexdigest()[:16]
+        result_cache.set(osl_token, req)
     # The share card cuts the bare photo with the same box, so both pictures line up.
     return {"preview_png": png_data_uri(preview), "result_token": token,
-            "crop": [int(v) for v in box]}
+            "crop": [int(v) for v in box], "osl_token": osl_token}
 
 
 @app.get("/api/plans")
@@ -235,6 +300,10 @@ def get_steps(token: str, plan: str | None = None) -> StepsResponse:
     req = result_cache.get(token)
     if req is None:
         raise HTTPException(status_code=409, detail="token expired; re-analyze to refresh")
+    if plan == OSL_PLAN:
+        if not req.settings.glow:
+            raise HTTPException(status_code=404, detail="this plan has no light")
+        return StepsResponse(plans=[_osl_plan(req)])
     # Stream plans one at a time: each plan's heavy full-frame step arrays are
     # encoded to base64 (a RegionPlanDto) and then freed before the next plan is
     # built, so peak memory is ONE region's steps, not every region's at once.

@@ -35,6 +35,18 @@ class WholeModel(BaseModel):
     material: str = "matte"
 
 
+class GlowModel(BaseModel):
+    """One coloured light on the preview. x, y are pixels in the uploaded photo."""
+    x: float = Field(allow_inf_nan=False)
+    y: float = Field(allow_inf_nan=False)
+    colour: str
+    strength: float = Field(0.6, ge=0, le=1)
+    reach: float = Field(0.2, gt=0, le=1)
+    dark: float = Field(0.5, ge=0, le=1)
+
+    _validate_colour = field_validator("colour")(_normalise_hex)
+
+
 class SettingsModel(BaseModel):
     edge_hl: bool = True
     edge_extreme: bool = False
@@ -42,6 +54,7 @@ class SettingsModel(BaseModel):
     relief_cap: bool = True
     per_region_norm: bool = False
     smooth_preview: bool = True
+    glow: GlowModel | None = None
 
 
 class AnalyzeRequest(BaseModel):
@@ -112,7 +125,7 @@ class RecipeModel(BaseModel):
 class StepImageDto(BaseModel):
     index: int
     label: str
-    kind: str  # "band" | "edge" | "shade"
+    kind: str  # "band" | "edge" | "shade" | "osl"
     zone_png: str
     cumulative_png: str
     exact_png: str | None
@@ -121,6 +134,7 @@ class StepImageDto(BaseModel):
     paint_hex: str | None = None
     paint_code: str | None = None
     paint_finish: str | None = None
+    dark_beneath: bool = False   # osl only: needs a light undercoat to show
 
 
 class RegionPlanDto(BaseModel):

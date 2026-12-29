@@ -116,6 +116,58 @@ describe("PaintTab", () => {
     expect(client.fetchPlanNames).toHaveBeenLastCalledWith("newTok");
   });
 
+  it("recovers when the server restarted and hands back the same token", async () => {
+    vi.spyOn(client, "fetchPlanNames")
+      .mockRejectedValueOnce(new client.TokenExpiredError())
+      .mockResolvedValue(MANIFEST);
+    vi.spyOn(client, "fetchSteps")
+      .mockRejectedValueOnce(new client.TokenExpiredError())
+      .mockImplementation(async (_t, plan) => planOf(plan!));
+    vi.spyOn(client, "analyze").mockResolvedValue({ preview_png: "data:image/png;base64,y", result_token: "tok123" });
+    render(<MantineProvider><PaintTab /></MantineProvider>);
+    expect(await screen.findByTestId("step-list")).toBeTruthy();
+    expect(client.analyze).toHaveBeenCalledTimes(2);
+  });
+
+  describe("OSL part", () => {
+    const setOsl = (oslToken?: string) => act(() => useProjectStore.setState((s) => ({
+      angles: [{ ...s.angles[0], oslToken }] })));
+    const start = async () => {
+      vi.spyOn(client, "fetchPlanNames").mockResolvedValue(MANIFEST);
+      const steps = vi.spyOn(client, "fetchSteps").mockImplementation(async (_t, plan) => planOf(plan!));
+      render(<MantineProvider><PaintTab /></MantineProvider>);
+      await screen.findByTestId("step-list");
+      return steps;
+    };
+
+    it("is only there when a light is set, and comes last", async () => {
+      await start();
+      expect(screen.queryByRole("tab", { name: "osl.part" })).toBeNull();
+      setOsl("osl1");
+      expect(screen.getAllByRole("tab").map((e) => e.textContent)).toEqual(["region.whole_mini", "Cloak", "osl.part"]);
+    });
+
+    it("moving the light reloads only the OSL steps", async () => {
+      const steps = await start();
+      setOsl("osl1");
+      fireEvent.click(screen.getByRole("tab", { name: "osl.part" }));
+      await waitFor(() => expect(steps).toHaveBeenLastCalledWith("osl1", "__osl__"));
+      setOsl("osl2");
+      await waitFor(() => expect(steps).toHaveBeenLastCalledWith("osl2", "__osl__"));
+      expect(steps.mock.calls.filter(([, n]) => n === "Whole mini")).toHaveLength(1);
+      expect(client.fetchPlanNames).toHaveBeenCalledOnce();
+    });
+
+    it("removing the light goes back to the first part", async () => {
+      await start();
+      setOsl("osl1");
+      fireEvent.click(screen.getByRole("tab", { name: "osl.part" }));
+      await waitFor(() => expect(screen.getByTestId("step-list").textContent).toBe("__osl__"));
+      setOsl(undefined);
+      await waitFor(() => expect(screen.getByTestId("step-list").textContent).toBe("Whole mini"));
+    });
+  });
+
   it("shows loading text while the manifest loads", async () => {
     vi.spyOn(client, "fetchPlanNames").mockReturnValue(new Promise(() => {}));
     render(<MantineProvider><PaintTab /></MantineProvider>);

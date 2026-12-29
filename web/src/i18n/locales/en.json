@@ -19,7 +19,11 @@
     "bright_highlight": "Bright Highlight",
     "edge_highlight": "Edge Highlight",
     "extreme_edge_highlight": "Extreme Edge Highlight",
-    "recess_shade": "Recess Shade"
+    "recess_shade": "Recess Shade",
+    "osl_light": "The light itself",
+    "osl_wide": "Wide glaze",
+    "osl_tight": "Tighter glaze",
+    "osl_bright": "Bright spots"
   },
   "technique": {
     "material": "Finish",
@@ -251,6 +255,7 @@
     "input": "No mini detected — try a plainer background or a different photo."
   },
   "card": {
+    "no_osl": "The OSL paints could not be loaded, so they are not on the card. Analyze again and reopen it.",
     "button": "Share card",
     "title": "Share card",
     "name": "Title on the card",
@@ -262,6 +267,32 @@
     "share": "Share",
     "failed": "The card could not be made. Upload the photo again and retry.",
     "alt": "Card with the bare mini, the painted plan and its paints"
+  },
+  "osl": {
+    "part": "OSL",
+    "nothing": "The light does not reach the mini. Move it closer or give it more reach.",
+    "hint": "Experimental. Paint this last, over the finished mini. The areas are estimated from one photo: skip anything the light could not reach. If you darkened the rest, paint the mini a little darker than usual.",
+    "tip_light": "Paint the source nearly white. Nothing else on the mini should be brighter.",
+    "tip_wide": "Thin the paint a lot, so the colour beneath still shows. Build it up in several coats.",
+    "tip_tight": "A little less thinned, and only on surfaces that face the light.",
+    "tip_bright": "Small touches on the edges and bumps closest to the light.",
+    "tip_dark": "Much of this area is dark: put a thin light grey underneath first, or the glaze will hardly show."
+  },
+  "glow": {
+    "add": "+ Add OSL (light effect)",
+    "edit": "OSL (light effect)",
+    "title": "OSL · object source lighting",
+    "hint": "Tap the picture to place the light. This is an estimate from one photo, to help you imagine it.",
+    "picture": "Preview with the OSL",
+    "colour": "Colour",
+    "torch": "Torch",
+    "plasma": "Plasma",
+    "gem": "Gem",
+    "strength": "Strength",
+    "reach": "Reach",
+    "dark": "Darken the rest",
+    "remove": "Remove OSL",
+    "done": "Done"
   },
   "studio": {
     "go_to_paint": "See painting steps →",

@@ -22,6 +22,10 @@ export const ROLE_KEY: Record<string, string> = {
   "Edge Highlight": "roles.edge_highlight",
   "Extreme Edge Highlight": "roles.extreme_edge_highlight",
   "Recess Shade": "roles.recess_shade",
+  "OSL Light": "roles.osl_light",
+  "OSL Wide Glaze": "roles.osl_wide",
+  "OSL Tight Glaze": "roles.osl_tight",
+  "OSL Bright Spots": "roles.osl_bright",
 };
 
 export function defaultCoverage(n: number): number[] {
