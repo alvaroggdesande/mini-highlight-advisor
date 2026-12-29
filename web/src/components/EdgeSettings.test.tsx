@@ -14,7 +14,10 @@ const photo = (): PhotoResponse => ({
 });
 const reset = () => useProjectStore.setState(useProjectStore.getInitialState(), true);
 const settings = () => activeAngleOf(useProjectStore.getState())!.settings;
-const ui = () => render(<MantineProvider><EdgeSettings /></MantineProvider>);
+const ui = () => {
+  render(<MantineProvider><EdgeSettings /></MantineProvider>);
+  fireEvent.click(screen.getByRole("button", { name: /edges.title/ }));
+};
 
 describe("EdgeSettings", () => {
   beforeEach(() => { reset(); useProjectStore.getState().initFromPhoto(photo()); });

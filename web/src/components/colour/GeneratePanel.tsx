@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActionIcon, Button, Checkbox, ColorInput, Group, NativeSelect, Text } from "@mantine/core";
+import { Button, Checkbox, ColorInput, Group, NativeSelect, Stack, Text } from "@mantine/core";
 import { useProjectStore, activeBookOf, anchorIndexOf } from "../../store/projectStore";
 import { useCatalogStore } from "../../store/catalogStore";
 import { generateScheme } from "../../api/client";
 import { MOODS, VARIANTS } from "../../api/types";
 import type { RegionColorSpec } from "../../api/types";
 import { ErrorNotice } from "../ErrorNotice";
-import { StepSection } from "../StepSection";
 import { PaintSearch } from "./PaintSearch";
 
 const WHOLE_MINI_ID = "Whole Mini";   // API identifier — never translate
 
-export function GeneratePanel() {
+/** One main colour, harmonised across every region. */
+export function GeneratePanel({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation();
   const book = useProjectStore((s) => activeBookOf(s));
   const owned = useCatalogStore((s) => s.ownedCodes);
@@ -29,11 +29,8 @@ export function GeneratePanel() {
   const [ownedOnly, setOwnedOnly] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Collapsed once a scheme exists (hero_hex set); user can override with toggle.
-  const [open, setOpen] = useState<boolean | null>(null);
 
   if (!book) return null;
-  const expanded = open ?? !book.hero_hex;
   const anchorIndex = anchorIndexOf(book);
   const regionNames = [WHOLE_MINI_ID, ...book.drawn.map((r) => r.name)];
   const ownedCodes = ownedOnly ? Array.from(owned) : [];
@@ -43,7 +40,6 @@ export function GeneratePanel() {
   const handleGenerate = async () => {
     setLoading(true); setError(null);
     try {
-      snapshotUndo();
       const anchorName = regionNames[anchorIndex] ?? WHOLE_MINI_ID;
       const specs: RegionColorSpec[] = regionNames.map((name, i) => ({
         region_name: name, surface: surfaceOf(i), tone: toneOf(i),
@@ -51,23 +47,17 @@ export function GeneratePanel() {
         is_anchor: i === anchorIndex,
       }));
       const res = await generateScheme({ specs, anchor_name: anchorName, anchor_hex: heroHex, mood, variant, owned_codes: ownedCodes });
+      snapshotUndo();
       regionNames.forEach((name, i) => { const pal = res.palettes[name]; if (pal) setPaletteAt(i, pal); });
       setHeroHex(heroHex); setMood(mood); setVariant(variant);
+      onDone();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally { setLoading(false); }
   };
 
   return (
-    <StepSection n={2} title={t("studio.step_scheme")} caption={t("studio.scheme_caption")} testId="step-scheme"
-      right={
-        <ActionIcon size="sm" variant="subtle" data-testid="generate-toggle"
-          onClick={() => setOpen(!expanded)} aria-label={t("colour.toggle_generate")}>
-          {expanded ? "▾" : "▸"}
-        </ActionIcon>
-      }>
-      {expanded && (
-        <>
+    <Stack gap="xs">
           <Group gap="xs" align="flex-end" wrap="wrap">
             <ColorInput label={t("colour.hero_colour")} value={heroHex} onChange={(hex) => { setHeroHexLocal(hex); if (heroPick && heroPick.hex.toLowerCase() !== hex.toLowerCase()) setHeroPick(null); }}
               format="hex" size="xs" withEyeDropper={false} />
@@ -89,8 +79,6 @@ export function GeneratePanel() {
             <Text size="xs" c="dimmed">{t("colour.owned_only_none")}</Text>
           )}
           {error && <ErrorNotice message={t("errors.generate")} detail={error} />}
-        </>
-      )}
-    </StepSection>
+    </Stack>
   );
 }

@@ -149,3 +149,15 @@ def test_osl_token_follows_the_light_and_is_absent_without_one():
 def test_light_far_from_the_mini_gives_no_steps_instead_of_an_error():
     r = _osl_steps(_analyze(_upload(), glow={**GLOW, "x": -9000}))
     assert r.status_code == 200 and r.json()["plans"][0]["steps"] == []
+
+
+def test_sample_paints_match_the_catalogue():
+    """Otherwise the studio shows two different colours for the same paint."""
+    by_code = {p.code: p for p in load_catalog()}
+    for sample in client.get("/api/samples/photos").json():
+        if not sample["has_book"]:
+            continue
+        book = client.get(f"/api/samples/photos/{sample['id']}/book").json()
+        for part in [book["whole"], *book["drawn"]]:
+            for paint in part["palette"]:
+                assert paint["hex"].lower() == by_code[paint["code"]].hex.lower(), paint["name"]

@@ -12,11 +12,12 @@ interface Props {
   g: number; i: number; paint: PaintColor; finish: string; n: number; palette: PaintColor[];
   role: string; coverageValue: number; isAuto: boolean;
   onCoverage: (i: number, val: number) => void;
+  open: boolean; onToggle: () => void; onRemoved: () => void;
 }
 
 function toPaint({ delta_e: _d, owned: _o, ...paint }: NearestPaint): PaintColor { return paint; }
 
-export function BandCard({ g, i, paint, finish, n, palette, role, coverageValue, isAuto, onCoverage }: Props) {
+export function BandCard({ g, i, paint, finish, n, palette, role, coverageValue, isAuto, onCoverage, open, onToggle, onRemoved }: Props) {
   const { t } = useTranslation();
   const setPaletteSlot = useProjectStore((s) => s.setPaletteSlot);
   const setHexSlot = useProjectStore((s) => s.setHexSlot);
@@ -38,14 +39,18 @@ export function BandCard({ g, i, paint, finish, n, palette, role, coverageValue,
   };
 
   return (
-    <Box p="xs" style={{ border: "1px solid var(--mantine-color-dark-4)", borderRadius: 6 }}>
-      <Group justify="space-between" mb={4}>
-        <Text size="xs" fw={600}>{role}</Text>
-        {isAuto
-          ? <Text size="xs" c="dimmed">{pct}% · {t("colour.auto")}</Text>
-          : <ActionIcon size="sm" variant="subtle" color="red" disabled={n <= 3}
-              onClick={() => { if (n > 3) { snapshotUndo(); removeBand(i); } }} aria-label={t("colour.delete_band")}>✕</ActionIcon>}
-      </Group>
+    <Box style={{ border: "1px solid var(--mantine-color-dark-4)", borderRadius: 6, background: "var(--mantine-color-body)" }}>
+      <UnstyledButton w="100%" px="xs" py={6} aria-expanded={open} onClick={onToggle}>
+        <Group gap="xs" wrap="nowrap">
+          <ColorSwatch color={validHex(paint.hex) ?? "#808080"} size={20} style={{ flexShrink: 0 }} />
+          <Text size="xs" fw={600} w={92} style={{ flexShrink: 0 }}>{role}</Text>
+          <Text size="xs" c="dimmed" truncate style={{ flex: 1 }}>
+            {isCustom ? (matchResult ? matchPhrase(matchResult, hasOwned, t) : paint.hex) : paint.name}
+          </Text>
+          <Text size="xs" c="dimmed" aria-hidden>{open ? "▾" : "✎"}</Text>
+        </Group>
+      </UnstyledButton>
+      {open && <Box px="xs" pb="xs">
       <Group gap={4} align="center" wrap="nowrap">
         <Popover width={280} position="bottom-start" withArrow shadow="md">
           <Popover.Target>
@@ -80,16 +85,18 @@ export function BandCard({ g, i, paint, finish, n, palette, role, coverageValue,
           <ActionIcon size="sm" variant="subtle" onClick={handleBlend} title={t("colour.blend")}>↕</ActionIcon>
         )}
       </Group>
-      {isCustom && matchResult && <Text size="xs" c="dimmed" ml={28}>{matchPhrase(matchResult, hasOwned, t)}</Text>}
-      {!isAuto && (
+      {isAuto ? <Text size="xs" c="dimmed" mt={6}>{pct}% · {t("colour.auto")}</Text> : (
         <Group gap="xs" align="center" wrap="nowrap" mt={6}>
           <Tooltip label={t("colour.coverage_hint")} withArrow>
             <Text size="xs" miw={70} style={{ cursor: "help" }}>{t("colour.coverage")} ⓘ</Text>
           </Tooltip>
           <Slider thumbLabel={t("colour.coverage")} value={pct} onChange={(v) => onCoverage(i, v)} min={0} max={100} step={1} size="sm" style={{ flex: 1 }} />
           <Text size="xs" miw={32} ta="right">{pct}%</Text>
+          <ActionIcon size="sm" variant="subtle" color="red" disabled={n <= 3} aria-label={t("colour.delete_band")}
+            onClick={() => { snapshotUndo(); removeBand(i); onRemoved(); }}>✕</ActionIcon>
         </Group>
       )}
+      </Box>}
     </Box>
   );
 }
