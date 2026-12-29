@@ -66,6 +66,7 @@ interface State {
   removeAngle(i: number): void;
   setSelected(g: number): void;
   addRegion(rings: number[][][], name?: string): void;
+  setRegionRings(id: string, rings: number[][][]): void;
   removeRegion(g: number): void;
   renameRegion(g: number, name: string): void;
   toggleBlank(g: number): void;
@@ -201,6 +202,10 @@ export const useProjectStore = create<State>((set) => ({
     const drawn = b.drawn.concat(region);
     return { ...b, drawn, selected: drawn.length };
   })),
+
+  setRegionRings: (id, rings) => set((s) => patchBook(s, (b) => ({
+    ...b, drawn: b.drawn.map((r) => (r.id === id ? { ...r, rings } : r)),
+  }))),
 
   removeRegion: (g) => set((s) => patchBook(s, (b) => {
     if (g < 1 || g > b.drawn.length) return b;

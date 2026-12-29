@@ -12,7 +12,7 @@ export function StudioPanel({ onGoToPaint }: { onGoToPaint: () => void }) {
   const { t } = useTranslation();
   const resultToken = useProjectStore((s) => activeAngleOf(s)?.resultToken);
   return (
-    <Group align="flex-start" gap="xl" wrap="nowrap">
+    <Group className="studio" align="flex-start" gap="xl" wrap="nowrap">
       <Box data-testid="studio-preview"
         style={{ position: "sticky", top: 16, alignSelf: "flex-start", maxWidth: 360, flexShrink: 0 }}>
         <QualityAlert />

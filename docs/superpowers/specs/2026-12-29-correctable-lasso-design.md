@@ -38,3 +38,8 @@ Fix the bit that went wrong instead of starting again, on desktop or phone.
 
 ## Not included
 Edge snapping, tap-to-select, pinch zoom, the Studio layout on phones.
+
+## Found while building
+On a phone the Studio was wider than the screen, which pushed the dialog's Save
+button out of reach. The Studio now scrolls sideways inside itself on narrow
+screens; stacking its columns is still separate work.

@@ -6,3 +6,9 @@ body {
   min-height: 100svh;
   box-sizing: border-box;
 }
+
+/* On a phone the Studio is wider than the screen. Scroll it inside itself: a page
+   wider than the screen pushes dialogs, and their Save button, out of reach. */
+@media (max-width: 48em) {
+  .studio { overflow-x: auto; }
+}
