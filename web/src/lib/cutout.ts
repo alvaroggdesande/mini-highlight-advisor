@@ -6,7 +6,7 @@
 //  - small model (U2-Netp, 4.6 MB): everywhere else.
 
 export interface ModelSpec {
-  url: string; bytes: number; size: number; sha256?: string;
+  url: string; backup?: string; bytes: number; size: number; sha256?: string;
   mean: readonly number[]; std: readonly number[]; gpu: boolean;
 }
 
@@ -16,7 +16,10 @@ export const BIG_MODEL: ModelSpec = {
   bytes: 88_152_708, size: 1024, mean: [0.5, 0.5, 0.5], std: [1, 1, 1], gpu: true,
 };
 export const SMALL_MODEL: ModelSpec = {
-  url: "/models/u2netp.onnx",
+  // This repo's own file through a CDN: the free host only has 5 GB of traffic a month.
+  url: "https://cdn.jsdelivr.net/gh/alvaroggdesande/mini-highlight-advisor@43c0a34b4fb61f6ce265c4907c515800bbb9cd85/web/public/models/u2netp.onnx",
+  backup: "/models/u2netp.onnx",
+  sha256: "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
   bytes: 4_574_861, size: 320, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225], gpu: false,
 };
 
@@ -88,7 +91,9 @@ async function download(spec: ModelSpec, onProgress: (f: number) => void): Promi
   const cache = typeof caches === "undefined" ? null : await caches.open(MODEL_CACHE).catch(() => null);
   const hit = await cache?.match(spec.url);
   if (hit) return hit.arrayBuffer();
-  const res = await fetch(spec.url);
+  let res = await fetch(spec.url).catch(() => null);
+  if (!res?.ok && spec.backup) res = await fetch(spec.backup);
+  if (!res) throw new Error("model download failed");
   if (!res.ok || !res.body) throw new Error(`model download failed (${res.status})`);
   const parts: BlobPart[] = [];
   let got = 0;

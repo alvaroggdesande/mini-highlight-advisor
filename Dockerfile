@@ -33,5 +33,9 @@ COPY backend/ ./backend/
 COPY --from=frontend /app/web/dist ./web/dist
 
 ENV PYTHONPATH=/app/src
+# Small server: fewer memory pools and no idle maths threads.
+ENV MALLOC_ARENA_MAX=2 OPENBLAS_NUM_THREADS=1
 EXPOSE 8000
-CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Painters pause between clicks: the default closes an idle connection after 5 s, which can
+# drop the next request.
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--timeout-keep-alive", "120"]

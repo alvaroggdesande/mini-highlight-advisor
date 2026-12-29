@@ -1,10 +1,14 @@
+import asyncio
+import functools
 import hashlib
 import json
 import math
 import os
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import cv2
 import numpy as np
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -29,7 +33,7 @@ from backend.schemas import (
     StepsResponse, RegionPlanDto, StepImageDto,
     PlansManifestResponse, PlanNameDto,
 )
-from backend.serialize import png_data_uri, to_png_bytes
+from backend.serialize import jpeg_data_uri, to_png_bytes
 from backend import project_store
 
 from mini_highlight_advisor.catalog import load_catalog as _load_catalog_raw, is_layer_paint
@@ -50,8 +54,23 @@ app = FastAPI(title="Mini Highlight Advisor API")
 # per token — step images are rendered on demand in /api/steps and freed after
 # the response, never cached — so it can be large and cheap.
 shading_cache = LRU(maxsize=8)
-result_cache = LRU(maxsize=32)
+result_cache = LRU(maxsize=512)
 mask_cache = LRU(maxsize=32)
+
+# Picture work runs one job at a time and the rest wait their turn. Side by side they
+# finish no sooner on a fraction of a CPU, and their arrays add up: 15 visitors at once
+# killed the 512 MB server. The queue holds no threads, so light requests still answer.
+cv2.setNumThreads(1)
+_picture_queue = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pictures")
+
+
+def one_at_a_time(fn):
+    """Run a picture-heavy endpoint on the single picture thread."""
+    @functools.wraps(fn)
+    async def queued(*args, **kwargs):
+        return await asyncio.get_running_loop().run_in_executor(
+            _picture_queue, functools.partial(fn, *args, **kwargs))
+    return queued
 
 
 @app.get("/api/health")
@@ -61,16 +80,20 @@ def health():
 
 @app.post("/api/photo")
 async def upload_photo(file: UploadFile = File(...)):
-    data = await file.read()
+    return await _process_photo(await file.read(), file.filename or "upload.png")
+
+
+@one_at_a_time
+def _process_photo(data: bytes, filename: str) -> dict:
     photo_id = hashlib.sha256(data).hexdigest()[:16]
     cached = shading_cache.get(photo_id)
     if cached is None:
-        rgb, alpha = decode_image(data, file.filename or "upload.png")
+        rgb, alpha = decode_image(data, filename)
         shading = prepare_shading(rgb, alpha)
         shading_cache.set(photo_id, (rgb, alpha, shading))
     else:
         rgb, alpha, shading = cached
-    suffix = Path(file.filename or "upload.png").suffix or ".png"
+    suffix = Path(filename).suffix or ".png"
     project_store.save_photo(photo_id, suffix, data)
     checks = [{"id": c.id, "label": c.label, "ok": c.ok, "detail": c.detail}
               for c in check_input(rgb, shading.mask)]
@@ -194,9 +217,9 @@ def _plan_to_dto(plan) -> RegionPlanDto:
             index=step.index,
             label=label,
             kind=step.kind,
-            zone_png=png_data_uri(_crop(step.zone_rgb, box)),
-            cumulative_png=png_data_uri(_crop(step.cumulative_rgb, box)),
-            exact_png=png_data_uri(_crop(step.exact_rgb, box)) if step.exact_rgb is not None else None,
+            zone_png=jpeg_data_uri(_crop(step.zone_rgb, box)),
+            cumulative_png=jpeg_data_uri(_crop(step.cumulative_rgb, box)),
+            exact_png=jpeg_data_uri(_crop(step.exact_rgb, box)) if step.exact_rgb is not None else None,
             is_last=step.is_last,
             paint_name=paint.name if paint else None,
             paint_hex=paint.hex if paint else None,
@@ -253,14 +276,15 @@ def _osl_plan(req: AnalyzeRequest) -> RegionPlanDto:
     return RegionPlanDto(name=OSL_PLAN, roles=[], coverage=[], steps=[
         StepImageDto(
             index=i, label=s.label, kind="osl",
-            zone_png=png_data_uri(_crop(_zone_render(rgb, s.zone), box)),
-            cumulative_png=png_data_uri(_crop(s.after, box)), exact_png=None,
+            zone_png=jpeg_data_uri(_crop(_zone_render(rgb, s.zone), box)),
+            cumulative_png=jpeg_data_uri(_crop(s.after, box)), exact_png=None,
             is_last=i == len(steps) - 1, dark_beneath=s.dark_beneath,
             paint_name=p.name, paint_hex=p.hex, paint_code=p.code or None, paint_finish=p.finish,
         ) for i, (s, p) in enumerate(zip(steps, paints))])
 
 
 @app.post("/api/analyze")
+@one_at_a_time
 def analyze(req: AnalyzeRequest):
     # Preview only — no step images built or cached (keeps peak memory low).
     result = _build_result(req, with_steps=False)
@@ -276,11 +300,12 @@ def analyze(req: AnalyzeRequest):
         osl_token = hashlib.sha256((req.photo_id + req.model_dump_json()).encode("utf-8")).hexdigest()[:16]
         result_cache.set(osl_token, req)
     # The share card cuts the bare photo with the same box, so both pictures line up.
-    return {"preview_png": png_data_uri(preview), "result_token": token,
+    return {"preview_png": jpeg_data_uri(preview), "result_token": token,
             "crop": [int(v) for v in box], "osl_token": osl_token}
 
 
 @app.get("/api/plans")
+@one_at_a_time
 def get_plans(token: str) -> PlansManifestResponse:
     """The region names + order for a result, without rendering any step images.
     Backs the Paint-tab region selector so it can show tabs immediately and fetch
@@ -293,6 +318,7 @@ def get_plans(token: str) -> PlansManifestResponse:
 
 
 @app.get("/api/steps")
+@one_at_a_time
 def get_steps(token: str, plan: str | None = None) -> StepsResponse:
     req = result_cache.get(token)
     if req is None:
@@ -333,20 +359,25 @@ def _sample_or_404(sid: str):
     raise HTTPException(status_code=404, detail="unknown sample id")
 
 
-@app.get("/api/samples/photos/{sid}/thumb")
-def sample_thumb(sid: str):
+@functools.lru_cache(maxsize=16)
+def _thumb_png(path: Path) -> bytes:
     from PIL import Image
-    sample = _sample_or_404(sid)
-    painted = samples.painted_thumb_path(sample.path.stem)
-    if painted is not None:
-        return FileResponse(painted, headers={"Cache-Control": "public, max-age=86400"})
-    with Image.open(sample.path) as im:
+    with Image.open(path) as im:
         im = im.convert("RGBA")
         # Solid pixels only: background removal leaves a faint haze over the frame.
         im = im.crop(im.getchannel("A").point(lambda a: 255 * (a > 128)).getbbox())
         im.thumbnail((320, 320))
-        return Response(content=to_png_bytes(im), media_type="image/png",
-                        headers={"Cache-Control": "public, max-age=86400"})
+        return to_png_bytes(im)
+
+
+@app.get("/api/samples/photos/{sid}/thumb")
+def sample_thumb(sid: str):
+    sample = _sample_or_404(sid)
+    painted = samples.painted_thumb_path(sample.path.stem)
+    if painted is not None:
+        return FileResponse(painted, headers={"Cache-Control": "public, max-age=86400"})
+    return Response(content=_thumb_png(sample.path), media_type="image/png",
+                    headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/api/samples/photos/{sid}/book")
@@ -363,6 +394,7 @@ def sample_photo(sid: str):
 
 
 @app.get("/api/photo/{photo_id}/image")
+@one_at_a_time
 def photo_image(photo_id: str):
     cached = _get_shading(photo_id)
     if cached is None:

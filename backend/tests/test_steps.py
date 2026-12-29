@@ -62,8 +62,8 @@ def test_steps_images_are_base64_png():
     token = _upload_and_analyze(n_bands=2)
     body = client.get("/api/steps", params={"token": token}).json()
     step = body["plans"][0]["steps"][0]
-    assert step["zone_png"].startswith("data:image/png;base64,")
-    assert step["cumulative_png"].startswith("data:image/png;base64,")
+    assert step["zone_png"].startswith("data:image/jpeg;base64,")
+    assert step["cumulative_png"].startswith("data:image/jpeg;base64,")
 
 
 def test_steps_last_step_has_no_exact_png():
@@ -83,7 +83,7 @@ def test_steps_non_last_step_has_exact_png():
     first = band_steps[0]
     assert first["is_last"] is False
     assert first["exact_png"] is not None
-    assert first["exact_png"].startswith("data:image/png;base64,")
+    assert first["exact_png"].startswith("data:image/jpeg;base64,")
 
 
 def test_steps_band_step_label_matches_role():
