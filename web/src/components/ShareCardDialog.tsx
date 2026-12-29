@@ -6,6 +6,7 @@ import { photoToCanvas } from "../lib/cutout";
 import { cardFileName, cardParts, drawCard, oslPart } from "../lib/shareCard";
 import { fetchPhotoImage, fetchSteps } from "../api/client";
 import { OSL_PLAN, type StepImageDto } from "../api/types";
+import { track } from "../lib/track";
 
 /** The OSL steps, or null when the server no longer has them. */
 async function loadOsl(token?: string): Promise<StepImageDto[] | null> {
@@ -35,6 +36,8 @@ export function ShareCardDialog({ onClose }: { onClose: () => void }) {
   const [osl, setOsl] = useState<StepImageDto[] | null>([]);
   const [failed, setFailed] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => { track("share card opened"); }, []);
 
   useEffect(() => {
     let cancelled = false;
