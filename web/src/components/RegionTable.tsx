@@ -32,7 +32,7 @@ export function RegionTable() {
 
   return (
     <StepSection n={1} title={t("studio.step_regions")} testId="step-regions">
-      <Table verticalSpacing={4} highlightOnHover>
+      <Table className="region-table" verticalSpacing={4} highlightOnHover>
         <Table.Thead>
           <Table.Tr>
             <Table.Th />
@@ -81,8 +81,12 @@ export function RegionTable() {
                 </Table.Td>
                 <Table.Td onClick={stop}>
                   {g > 0 && (
-                    <Checkbox size="xs" aria-label={`${t("region.visible")} ${name}`}
-                      checked={!book.drawn[g - 1].blank} onChange={() => toggleBlank(g)} />
+                    <Group gap={4} wrap="nowrap">
+                      <Checkbox size="xs" aria-label={`${t("region.visible")} ${name}`}
+                        checked={!book.drawn[g - 1].blank} onChange={() => toggleBlank(g)} />
+                      {/* Narrow screens hide the column headings, so the checkbox names itself. */}
+                      <Text size="xs" hiddenFrom="md" aria-hidden>{t("region.visible")}</Text>
+                    </Group>
                   )}
                 </Table.Td>
                 <Table.Td onClick={stop}>
