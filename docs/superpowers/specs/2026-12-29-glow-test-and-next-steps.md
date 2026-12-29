@@ -46,3 +46,20 @@ Supports the sharing plan in `docs/sharing-and-presentation.md`.
 
 ## Suggested order
 Card, then glow, then the progress check on a half-painted photo (test first).
+
+## Update, rounds 3 and 4 (supersedes the table and Proposal A's control list above)
+- **Round 3:** lighting the painted surface instead of laying colour over it fixes most of the eye and
+  lamp problem (`round3_cases.png`). Still an estimate: nothing knows what blocks the light.
+- **Controls** (`round3_controls.png`): position, colour, strength, reach, darken the rest. Height
+  changed very little, so fix it.
+- **Colour** (`round4_colour.png`): rounds 1-3 add the glow colour and only use how *light* the paint
+  beneath is, not its hue. That is not how light works. Compared with
+  - real coloured light: paint colour x light colour, in linear light. Green on dark red goes dull brown.
+  - painter's glaze: partly the paint beneath, partly the glaze pigment. Green on dark red goes dark green.
+  Proposed: the glaze version, since it shows what the painter will get. The mix (55/45) is a guess,
+  not checked against real paint.
+- **Before building the paint steps:** compare with one real glazed test piece.
+- **Keep the app simple:** glow must not be a numbered Studio step; one small "Add glow" line at most.
+
+The scripts read `coloured.png`, a coloured preview of angle_05 placed on the full photo frame; it is
+not included.
