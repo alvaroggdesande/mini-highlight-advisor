@@ -90,6 +90,18 @@ describe("ColoursStep", () => {
     expect(book().whole.palette).toHaveLength(4);
   });
 
+  it("the last layer can be deleted too, and the one below then fills the rest", () => {
+    ui();
+    fireEvent.click(row(0));
+    fireEvent.click(screen.getByText("colour.add_band"));   // opens the new last layer
+    fireEvent.click(screen.getByLabelText("colour.delete_band"));
+    const { palette, coverage } = book().whole;
+    expect(palette.map((p) => p.hex)).toEqual(["#111111", "#aaaaaa", "#eeeeee"]);
+    expect(coverage.reduce((a, b) => a + b, 0)).toBeCloseTo(1);
+    fireEvent.click(screen.getByText("roles.highlight"));
+    expect(screen.getByText(/colour.auto/)).toBeTruthy();
+  });
+
   it("stops at seven layers", () => {
     ui();
     fireEvent.click(row(0));

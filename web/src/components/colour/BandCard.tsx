@@ -29,6 +29,11 @@ export function BandCard({ g, i, paint, finish, n, palette, role, coverageValue,
 
   const swatch = <ColorSwatch color={validHex(paint.hex) ?? "#808080"} size={22} />;
 
+  const remove = (
+    <ActionIcon size="sm" variant="subtle" color="red" disabled={n <= 3} aria-label={t("colour.delete_band")}
+      onClick={() => { snapshotUndo(); removeBand(i); onRemoved(); }}>✕</ActionIcon>
+  );
+
   const handleBlend = async () => {
     const left = palette[i - 1]; const right = palette[i + 1];
     if (!left || !right) return;
@@ -85,15 +90,19 @@ export function BandCard({ g, i, paint, finish, n, palette, role, coverageValue,
           <ActionIcon size="sm" variant="subtle" onClick={handleBlend} title={t("colour.blend")}>↕</ActionIcon>
         )}
       </Group>
-      {isAuto ? <Text size="xs" c="dimmed" mt={6}>{pct}% · {t("colour.auto")}</Text> : (
+      {isAuto ? (
+        <Group justify="space-between" mt={6}>
+          <Text size="xs" c="dimmed">{pct}% · {t("colour.auto")}</Text>
+          {remove}
+        </Group>
+      ) : (
         <Group gap="xs" align="center" wrap="nowrap" mt={6}>
           <Tooltip label={t("colour.coverage_hint")} withArrow>
             <Text size="xs" miw={70} style={{ cursor: "help" }}>{t("colour.coverage")} ⓘ</Text>
           </Tooltip>
           <Slider thumbLabel={t("colour.coverage")} value={pct} onChange={(v) => onCoverage(i, v)} min={0} max={100} step={1} size="sm" style={{ flex: 1 }} />
           <Text size="xs" miw={32} ta="right">{pct}%</Text>
-          <ActionIcon size="sm" variant="subtle" color="red" disabled={n <= 3} aria-label={t("colour.delete_band")}
-            onClick={() => { snapshotUndo(); removeBand(i); onRemoved(); }}>✕</ActionIcon>
+          {remove}
         </Group>
       )}
       </Box>}
