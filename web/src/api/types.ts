@@ -20,7 +20,9 @@ export interface PhotoResponse {
   photo_id: string; width: number; height: number;
   quality_checks: QualityCheck[]; default_whole: Whole;
 }
-export interface AnalyzeResponse { preview_png: string; result_token: string; }
+/** Where the preview sits in the photo: [y0, y1, x0, x1] in pixels. */
+export type Crop = [number, number, number, number];
+export interface AnalyzeResponse { preview_png: string; result_token: string; crop?: Crop; }
 export interface SamplePhoto { id: string; name: string; has_book?: boolean; }
 /** Ready-made regions + palettes for a sample photo. */
 export interface SampleBook {

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { act, render, screen, fireEvent } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
 import { StudioPanel } from "./StudioPanel";
 import { useProjectStore } from "../store/projectStore";
@@ -35,6 +35,16 @@ describe("StudioPanel", () => {
     rerender(<MantineProvider><StudioPanel onGoToPaint={go} /></MantineProvider>);
     fireEvent.click(btn());
     expect(go).toHaveBeenCalledOnce();
+  });
+
+  it("the share card waits for a finished, up-to-date preview", () => {
+    render(<MantineProvider><StudioPanel onGoToPaint={() => {}} /></MantineProvider>);
+    const btn = () => screen.getByRole("button", { name: "card.button" });
+    expect(btn()).toBeDisabled();
+    act(() => useProjectStore.getState().setPreview("data:x", "tok", [0, 5, 0, 5]));
+    expect(btn()).toBeEnabled();
+    act(() => useProjectStore.getState().setAnalyzing(true));
+    expect(btn()).toBeDisabled();
   });
 
   it("shows the photo-quality alert when a check fails", () => {
