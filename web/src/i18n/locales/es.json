@@ -264,11 +264,11 @@
     "alt": "Tarjeta con la mini sin pintar, el plan de pintura y sus pinturas"
   },
   "glow": {
-    "add": "+ Añadir resplandor",
-    "edit": "Resplandor",
-    "title": "Resplandor",
+    "add": "+ Añadir OSL (efecto de luz)",
+    "edit": "OSL (efecto de luz)",
+    "title": "OSL · luz desde un objeto",
     "hint": "Toca la imagen para colocar la luz. Es una estimación a partir de una sola foto, para ayudarte a imaginarlo.",
-    "picture": "Vista previa con el resplandor",
+    "picture": "Vista previa con el OSL",
     "colour": "Color",
     "torch": "Antorcha",
     "plasma": "Plasma",
@@ -276,7 +276,7 @@
     "strength": "Intensidad",
     "reach": "Alcance",
     "dark": "Oscurecer el resto",
-    "remove": "Quitar resplandor",
+    "remove": "Quitar OSL",
     "done": "Listo"
   },
   "studio": {

@@ -264,11 +264,11 @@
     "alt": "Card with the bare mini, the painted plan and its paints"
   },
   "glow": {
-    "add": "+ Add glow",
-    "edit": "Glow",
-    "title": "Glow",
+    "add": "+ Add OSL (light effect)",
+    "edit": "OSL (light effect)",
+    "title": "OSL · object source lighting",
     "hint": "Tap the picture to place the light. This is an estimate from one photo, to help you imagine it.",
-    "picture": "Preview with the glow",
+    "picture": "Preview with the OSL",
     "colour": "Colour",
     "torch": "Torch",
     "plasma": "Plasma",
@@ -276,7 +276,7 @@
     "strength": "Strength",
     "reach": "Reach",
     "dark": "Darken the rest",
-    "remove": "Remove glow",
+    "remove": "Remove OSL",
     "done": "Done"
   },
   "studio": {
