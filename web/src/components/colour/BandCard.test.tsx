@@ -9,10 +9,10 @@ const { owned } = vi.hoisted(() => ({ owned: { codes: new Set<string>() } }));
 vi.mock("../../store/catalogStore", () => ({ useCatalogStore: (sel: any) => sel({ paints: [], ownedCodes: owned.codes }) }));
 const { matchPaint } = vi.hoisted(() => ({ matchPaint: vi.fn() }));
 vi.mock("../../api/client", () => ({ matchPaint, generateRamp: vi.fn() }));
-const { removeBand, snapshotUndo, setPaletteSlot } = vi.hoisted(() => ({ removeBand: vi.fn(), snapshotUndo: vi.fn(), setPaletteSlot: vi.fn() }));
+const { removeBand, snapshotUndo, setPaletteSlot, setHexSlot } = vi.hoisted(() => ({ removeBand: vi.fn(), snapshotUndo: vi.fn(), setPaletteSlot: vi.fn(), setHexSlot: vi.fn() }));
 vi.mock("../../store/projectStore", () => ({
   useProjectStore: (sel: any) => sel({
-    setPaletteSlot, setHexSlot: () => {}, setBandCount: () => {},
+    setPaletteSlot, setHexSlot, setBandCount: () => {},
     removeBand, snapshotUndo,
   }),
 }));
@@ -43,6 +43,16 @@ describe("BandCard", () => {
     expect(screen.queryByLabelText("colour.delete_band")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Flat Red/ }));
     expect(onToggle).toHaveBeenCalledOnce();
+  });
+
+  it("an open paint offers both the colour picker and the name search", () => {
+    renderCard();
+    const hex = screen.getByLabelText("colour.custom_hint");
+    expect(screen.getByPlaceholderText("colour.search_paint")).toBeTruthy();
+    fireEvent.focus(hex); fireEvent.blur(hex);
+    expect(setHexSlot).not.toHaveBeenCalled();   // just passing through keeps the paint
+    fireEvent.change(hex, { target: { value: "#123456" } });
+    expect(setHexSlot).toHaveBeenCalledWith(0, 1, "#123456");
   });
 
   it("interior band renders a coverage slider", () => {

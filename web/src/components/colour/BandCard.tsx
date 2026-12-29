@@ -73,19 +73,11 @@ export function BandCard({ g, i, paint, finish, n, palette, role, coverageValue,
                 </Stack>}
           </Popover.Dropdown>
         </Popover>
-        {isCustom ? (
-          <>
-            <ColorInput value={paint.hex} onChange={(hex) => setHexSlot(g, i, hex)}
-              format="hex" size="xs" style={{ flex: 1 }} withEyeDropper={false} />
-            <PaintSearch onPick={(p) => setPaletteSlot(g, i, p)} style={{ flex: 1 }} />
-          </>
-        ) : (
-          <>
-            <PaintSearch value={paint.code} onPick={(p) => setPaletteSlot(g, i, p)} style={{ flex: 1 }} />
-            <Button size="compact-xs" variant="subtle" onClick={() => setHexSlot(g, i, paint.hex)}
-              title={t("colour.custom_hint")}>{t("colour.custom_short")}</Button>
-          </>
-        )}
+        {/* Leaving the field reports the unchanged colour: that must not turn a paint into a custom one. */}
+        <ColorInput aria-label={t("colour.custom_hint")} value={paint.hex} format="hex" size="xs" style={{ flex: 2 }}
+          withEyeDropper={false}
+          onChange={(hex) => { if (hex.toLowerCase() !== paint.hex.toLowerCase()) setHexSlot(g, i, hex); }} />
+        <PaintSearch value={isCustom ? null : paint.code} onPick={(p) => setPaletteSlot(g, i, p)} style={{ flex: 3 }} />
         {i > 0 && i < n - 1 && (
           <ActionIcon size="sm" variant="subtle" onClick={handleBlend} title={t("colour.blend")}>↕</ActionIcon>
         )}

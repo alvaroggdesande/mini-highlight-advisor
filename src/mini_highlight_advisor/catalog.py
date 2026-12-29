@@ -91,3 +91,13 @@ def find_by_code(catalog: list[PaintColor], code: str) -> PaintColor | None:
         if p.code == code:
             return p
     return None
+
+
+_NOT_FOR_LAYERS = {"Technical", "Dry", "3Gen Ink", "3Gen Transparent"}
+
+
+def is_layer_paint(paint: PaintColor) -> bool:
+    """A paint to suggest for a normal layer. Inks and fluorescents look nothing like their
+    screen colour, so they are only used when the painter picks them."""
+    return (paint.paint_range not in _NOT_FOR_LAYERS
+            and not re.search(r"\bfluo|\bink\b", paint.name, re.I))

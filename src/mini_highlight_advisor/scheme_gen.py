@@ -9,7 +9,7 @@ from __future__ import annotations
 import colorsys
 from dataclasses import dataclass
 
-from .color import hex_to_rgb, ramp_from_midtone, rgb_to_hex, hue_rotate
+from .color import hex_to_rgb, hue_rotate, lab_of_hex, lab_to_rgb, ramp_from_midtone, rgb_to_hex
 from .surfaces import REALISTIC, get_surface
 
 HARMONY_TONE = "__harmony__"
@@ -71,6 +71,17 @@ def _base_hue(spec: RegionColorSpec, is_anchor: bool,
     return harmony_hex if harmony_hex is not None else anchor_hex
 
 
+_DARKEST_MID, _LIGHTEST_MID = 22.0, 82.0   # L*
+
+
+def _with_room(hexv: str) -> str:
+    """Near-black and near-white have no room for shadows or highlights around them, so the
+    middle layer moves in a little: black is then shaded with dark greys, white with pale ones."""
+    L, a, b = lab_of_hex(hexv)
+    moved = min(max(L, _DARKEST_MID), _LIGHTEST_MID)
+    return hexv if moved == L else rgb_to_hex(lab_to_rgb((moved, a, b)))
+
+
 def generate_ramps(specs: list[RegionColorSpec], anchor_name: str,
                    anchor_hex: str, mood: str, variant: str) -> dict[str, list[str]]:
     """Region name -> dark→light hex ramp of length spec.n_bands. Paint-free."""
@@ -91,5 +102,5 @@ def generate_ramps(specs: list[RegionColorSpec], anchor_name: str,
         base = _base_hue(s, s.name == anchor_name, anchor_hex,
                          harmony_by_name.get(s.name))
         base = apply_mood(base, mood)
-        out[s.name] = ramp_from_midtone(base, s.n_bands)
+        out[s.name] = ramp_from_midtone(_with_room(base), s.n_bands)
     return out
