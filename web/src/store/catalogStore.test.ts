@@ -43,77 +43,43 @@ describe("catalogStore", () => {
 });
 
 describe("catalogStore — collection", () => {
-  const reset = () =>
-    useCatalogStore.setState({
-      paints: [],
-      status: "idle",
-      error: undefined,
-      ownedCodes: new Set(),
-      collectionStatus: "idle",
-    });
-
+  const store = () => useCatalogStore.getState();
+  const saved = () => JSON.parse(localStorage.getItem("mha.collection") ?? "null");
   beforeEach(() => {
-    reset();
-    vi.restoreAllMocks();
+    vi.restoreAllMocks(); localStorage.clear();
+    useCatalogStore.setState({ paints: [fakePaint("X1"), { ...fakePaint("X2"), name: "Mephiston Red" }], ownedCodes: new Set(), notSaved: false });
   });
 
-  it("loadCollection transitions idle → loading → ready and stores codes", async () => {
-    vi.spyOn(client, "getCollection").mockResolvedValue({ owned: ["X1", "X2"] });
-    expect(useCatalogStore.getState().collectionStatus).toBe("idle");
-    await useCatalogStore.getState().loadCollection();
-    const s = useCatalogStore.getState();
-    expect(s.collectionStatus).toBe("ready");
-    expect(s.ownedCodes).toEqual(new Set(["X1", "X2"]));
+  it("ticking and unticking is kept for the next visit", () => {
+    store().toggleOwned("X1"); store().toggleOwned("X2"); store().toggleOwned("X1");
+    expect(saved()).toEqual(["X2"]);
+    useCatalogStore.setState({ ownedCodes: new Set() });
+    store().loadCollection();
+    expect(store().ownedCodes).toEqual(new Set(["X2"]));
   });
 
-  it("loadCollection is idempotent — second call is a no-op", async () => {
-    const spy = vi.spyOn(client, "getCollection").mockResolvedValue({ owned: ["X1"] });
-    await useCatalogStore.getState().loadCollection();
-    await useCatalogStore.getState().loadCollection();
-    expect(spy).toHaveBeenCalledTimes(1);
+  it("keeps what another tab ticked", () => {
+    localStorage.setItem("mha.collection", '["X2"]');
+    store().toggleOwned("X1");
+    expect(saved()).toEqual(["X1", "X2"]);
   });
 
-  it("toggleOwned adds a code and persists", async () => {
-    vi.spyOn(client, "getCollection").mockResolvedValue({ owned: [] });
-    vi.spyOn(client, "putCollection").mockResolvedValue({ ok: true });
-    await useCatalogStore.getState().loadCollection();
-    await useCatalogStore.getState().toggleOwned("C1");
-    const s = useCatalogStore.getState();
-    expect(s.ownedCodes.has("C1")).toBe(true);
-    expect(client.putCollection).toHaveBeenCalledWith(expect.arrayContaining(["C1"]));
+  it("damaged data counts as empty instead of breaking the app", () => {
+    localStorage.setItem("mha.collection", "{oops");
+    store().loadCollection();
+    expect(store().ownedCodes.size).toBe(0);
   });
 
-  it("toggleOwned removes an already-owned code and persists", async () => {
-    vi.spyOn(client, "getCollection").mockResolvedValue({ owned: ["C1", "C2"] });
-    vi.spyOn(client, "putCollection").mockResolvedValue({ ok: true });
-    await useCatalogStore.getState().loadCollection();
-    await useCatalogStore.getState().toggleOwned("C1");
-    const s = useCatalogStore.getState();
-    expect(s.ownedCodes.has("C1")).toBe(false);
-    expect(s.ownedCodes.has("C2")).toBe(true);
-    expect(client.putCollection).toHaveBeenCalledWith(expect.arrayContaining(["C2"]));
-    expect(client.putCollection).toHaveBeenCalledWith(expect.not.arrayContaining(["C1"]));
+  it("says so when the browser refuses to save, and keeps every tick on screen", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new DOMException("", "QuotaExceededError"); });
+    store().toggleOwned("X1"); store().toggleOwned("X2");
+    expect(store().ownedCodes).toEqual(new Set(["X1", "X2"]));
+    expect(store().notSaved).toBe(true);
   });
 
-  it("toggleOwned reverts on API error", async () => {
-    vi.spyOn(client, "getCollection").mockResolvedValue({ owned: [] });
-    vi.spyOn(client, "putCollection").mockRejectedValue(new Error("network"));
-    await useCatalogStore.getState().loadCollection();
-    await useCatalogStore.getState().toggleOwned("C1");
-    expect(useCatalogStore.getState().ownedCodes.has("C1")).toBe(false);
-  });
-
-  it("setOwnedFromImport replaces the owned set", async () => {
-    vi.spyOn(client, "getCollection").mockResolvedValue({ owned: ["OLD"] });
-    await useCatalogStore.getState().loadCollection();
-    useCatalogStore.getState().setOwnedFromImport(["NEW1", "NEW2"]);
-    const s = useCatalogStore.getState();
-    expect(s.ownedCodes).toEqual(new Set(["NEW1", "NEW2"]));
-  });
-
-  it("loadCollection sets error on rejection", async () => {
-    vi.spyOn(client, "getCollection").mockRejectedValue(new Error("net"));
-    await useCatalogStore.getState().loadCollection();
-    expect(useCatalogStore.getState().collectionStatus).toBe("error");
+  it("imports add to the collection, by code or by an old unique name, and skip unknown paints", () => {
+    store().toggleOwned("X1");
+    expect(store().addOwned(["Mephiston Red", "nope", 5])).toBe(1);
+    expect(saved()).toEqual(["X1", "X2"]);
   });
 });

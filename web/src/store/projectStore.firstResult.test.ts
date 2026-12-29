@@ -1,5 +1,6 @@
 import { beforeEach, expect, it } from "vitest";
-import { activeBookOf, defaultCoverage, useProjectStore } from "./projectStore";
+import { defaultCoverage } from "../lib/roles";
+import { activeBookOf, useProjectStore } from "./projectStore";
 import type { PhotoResponse, SampleBook } from "../api/types";
 
 const whole = {

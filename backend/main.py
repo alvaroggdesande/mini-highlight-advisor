@@ -25,8 +25,8 @@ from backend.cache import LRU
 from backend.core_adapters import decode_image, default_whole, paint_from_model, paint_to_dict
 from backend.schemas import (
     AnalyzeRequest, RegionColorSpec as RegionColorSpecModel,
-    SchemeGenerateRequest, RampGenerateRequest, MatchRequest, RecipeModel,
-    StepsResponse, RegionPlanDto, StepImageDto, SaveProjectRequest,
+    SchemeGenerateRequest, RampGenerateRequest, MatchRequest,
+    StepsResponse, RegionPlanDto, StepImageDto,
     PlansManifestResponse, PlanNameDto,
 )
 from backend.serialize import png_data_uri, to_png_bytes
@@ -444,37 +444,13 @@ def scheme_generate(req: SchemeGenerateRequest):
 
 @app.get("/api/recipes")
 def list_recipes():
-    from mini_highlight_advisor.recipes import load_all
-    recipes = load_all()
+    """Built-in recipes only. A painter's own data never lives here: every visitor shares this server."""
+    from mini_highlight_advisor.recipes import load_builtin
+    recipes = load_builtin()
     return {"recipes": [{"name": r.name,
                          "steps": [{"label": s.label, "hex": s.hex, "paint_ref": s.paint_ref}
                                    for s in r.steps]}
                         for r in recipes]}
-
-
-@app.post("/api/recipes")
-def save_recipe(req: RecipeModel):
-    from mini_highlight_advisor.recipes import Recipe, RecipeStep, save_user
-    recipe = Recipe(
-        name=req.name,
-        steps=[RecipeStep(label=s.label, hex=s.hex, paint_ref=s.paint_ref) for s in req.steps],
-    )
-    save_user(recipe)
-    return {"ok": True}
-
-
-@app.get("/api/collection")
-def get_collection():
-    from mini_highlight_advisor.collection import load
-    return {"owned": sorted(load())}
-
-
-@app.put("/api/collection")
-def put_collection(body: dict):
-    from mini_highlight_advisor.collection import save
-    owned = set(body.get("owned", []))
-    save(owned)
-    return {"ok": True}
 
 
 _RAMP_DEGREES: dict[str, float] = {
@@ -492,136 +468,6 @@ def ramp_generate(req: RampGenerateRequest):
     rotated = hue_rotate(midtone, degrees)
     hexes = ramp_from_midtone(rotated, req.n)
     return {"hexes": hexes}
-
-
-@app.get("/api/recipes/export")
-def export_recipes():
-    from mini_highlight_advisor.recipes import export_to_json_bytes, load_all, load_builtin
-    all_recipes = load_all()
-    builtin = {r.name for r in load_builtin()}
-    user_recipes = [r for r in all_recipes if r.name not in builtin]
-    data = export_to_json_bytes(user_recipes)
-    return Response(content=data, media_type="application/json",
-                    headers={"Content-Disposition": "attachment; filename=recipes.json"})
-
-
-@app.post("/api/recipes/import")
-async def import_recipes(file: UploadFile = File(...)):
-    from mini_highlight_advisor.recipes import import_from_json_bytes, load_all, save_user
-    data = await file.read()
-    new_recipes = import_from_json_bytes(data)
-    for recipe in new_recipes:
-        save_user(recipe)
-    recipes = load_all()
-    return {"recipes": [{"name": r.name,
-                         "steps": [{"label": s.label, "hex": s.hex, "paint_ref": s.paint_ref}
-                                   for s in r.steps]}
-                        for r in recipes]}
-
-
-@app.get("/api/collection/export")
-def export_collection():
-    from mini_highlight_advisor.collection import export_to_json_bytes, load
-    data = export_to_json_bytes(load())
-    return Response(content=data, media_type="application/json",
-                    headers={"Content-Disposition": "attachment; filename=collection.json"})
-
-
-@app.post("/api/collection/import")
-async def import_collection(file: UploadFile = File(...)):
-    from mini_highlight_advisor.collection import import_from_json_bytes, load, save
-    data = await file.read()
-    new_owned = import_from_json_bytes(data, _catalog())
-    existing = load()
-    merged = existing | new_owned
-    save(merged)
-    return {"owned": sorted(merged)}
-
-
-@app.get("/api/projects")
-def list_projects():
-    return {"projects": project_store.list_projects()}
-
-
-@app.put("/api/projects")
-def save_project(req: SaveProjectRequest):
-    for angle in req.angles:
-        photo_id = angle.get("photo_id")
-        if photo_id and project_store.load_photo_bytes(photo_id) is None:
-            raise HTTPException(
-                status_code=409,
-                detail=f"photo {photo_id!r} not found on disk; re-upload the photo before saving",
-            )
-    manifest = {
-        "schema_version": 6,
-        "name": req.name,
-        "active_angle": req.active_angle,
-        "angles": req.angles,
-    }
-    slug = project_store.save_project(req.name, manifest)
-    saved = project_store.load_project(slug)
-    return {"slug": slug, "name": req.name, "updated_at": saved["updated_at"]}
-
-
-@app.get("/api/projects/{slug}/download")
-def download_project(slug: str):
-    try:
-        blob = project_store.project_to_blob(slug)
-    except FileNotFoundError:
-        raise HTTPException(status_code=404, detail="project not found")
-    return Response(
-        content=blob,
-        media_type="application/json",
-        headers={"Content-Disposition": f"attachment; filename={slug}.json"},
-    )
-
-
-@app.post("/api/projects/upload")
-async def upload_project_blob(file: UploadFile = File(...)):
-    data = await file.read()
-    try:
-        manifest, photos = project_store.project_from_blob(data)
-        for photo_id, (suffix, photo_bytes) in photos.items():
-            project_store.save_photo(photo_id, suffix, photo_bytes)
-            if shading_cache.get(photo_id) is None:
-                try:
-                    rgb, alpha = decode_image(photo_bytes, f"photo{suffix}")
-                    shading = prepare_shading(rgb, alpha)
-                    shading_cache.set(photo_id, (rgb, alpha, shading))
-                except Exception:
-                    pass
-        slug = project_store.save_project(manifest["name"], manifest)
-        return project_store.load_project(slug)
-    except (json.JSONDecodeError, KeyError, ValueError) as exc:
-        raise HTTPException(status_code=422, detail=f"invalid project blob: {exc}")
-
-
-@app.get("/api/projects/{slug}")
-def get_project(slug: str):
-    try:
-        manifest = project_store.load_project(slug)
-    except FileNotFoundError:
-        raise HTTPException(status_code=404, detail="project not found")
-    for angle in manifest.get("angles", []):
-        photo_id = angle.get("photo_id")
-        if photo_id and shading_cache.get(photo_id) is None:
-            result = project_store.load_photo_bytes(photo_id)
-            if result is None:
-                continue
-            photo_bytes, suffix = result
-            try:
-                rgb, alpha = decode_image(photo_bytes, f"photo{suffix}")
-                shading = prepare_shading(rgb, alpha)
-                shading_cache.set(photo_id, (rgb, alpha, shading))
-            except Exception:
-                continue
-    return manifest
-
-
-@app.delete("/api/projects/{slug}")
-def delete_project(slug: str):
-    project_store.delete_project(slug)
-    return {"ok": True}
 
 
 # Serve the built React SPA in production (after `npm run build`).

@@ -24,3 +24,15 @@ global.ResizeObserver = class ResizeObserver {
 
 // jsdom has no scrollIntoView; Mantine Combobox scrolls the selected option into view
 Element.prototype.scrollIntoView = () => {};
+
+// jsdom's Blob has no text(), which every browser we support does.
+if (!Blob.prototype.text) {
+  Blob.prototype.text = function () {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result));
+      r.onerror = () => reject(r.error);
+      r.readAsText(this);
+    });
+  };
+}

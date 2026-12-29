@@ -1,14 +1,8 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Group, Stack, Text } from "@mantine/core";
-import { exportRecipes, importRecipes } from "../../api/client";
+import { addRecipes, downloadFile, jsonBlob, readRecipes, recipesInFile } from "../../lib/browserStore";
 import { ErrorNotice } from "../ErrorNotice";
-
-function triggerDownload(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
-  URL.revokeObjectURL(url);
-}
 
 export function RecipeManager() {
   const { t } = useTranslation();
@@ -20,12 +14,12 @@ export function RecipeManager() {
     setError(null); setOk(null);
     try { await fn(); } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
   }
-  async function onRecipes(f: File) { await run(async () => { await importRecipes(f); setOk(t("recipes.import_success")); }); }
+  async function onRecipes(f: File) { await run(async () => { addRecipes(recipesInFile(await f.text())); setOk(t("recipes.import_success")); }); }
 
   return (
     <Stack gap={4}>
       <Group gap="xs" wrap="wrap">
-        <Button size="xs" variant="subtle" onClick={() => run(async () => triggerDownload(await exportRecipes(), "recipes.json"))}>
+        <Button size="xs" variant="subtle" onClick={() => run(async () => downloadFile(jsonBlob({ recipes: readRecipes() }), "recipes.json"))}>
           {t("recipes.export")}
         </Button>
         <Button size="xs" variant="subtle" onClick={() => recipeRef.current?.click()}>

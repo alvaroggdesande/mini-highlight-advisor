@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Box, Button, Collapse, Group, Stack, Text, TextInput, UnstyledButton } from "@mantine/core";
 import {
-  deleteProjectApi, downloadProjectBlob, listProjects,
-  loadProjectApi, saveProjectApi, uploadProjectBlob,
-} from "../api/client";
+  deleteProject, downloadProject, importProjects, listProjects, loadProject, saveProject, slugOf,
+} from "../api/projects";
 import { useProjectStore } from "../store/projectStore";
 import type { ProjectMeta } from "../api/types";
 
@@ -25,48 +24,55 @@ export function ProjectLibrary() {
   const setProjectMeta = useProjectStore((s) => s.setProjectMeta);
   const hasAngles = angles.length > 0;
 
-  useEffect(() => { if (projectName && !inputName) setInputName(projectName); }, [projectName]);
+  useEffect(() => { if (projectName) setInputName(projectName); }, [projectName]);
   useEffect(() => { if (!open) return; listProjects().then(setProjects).catch(() => setProjects([])); }, [open]);
 
   async function handleSave() {
     const name = inputName.trim();
     if (!name || !hasAngles) return;
+    const other = projects.find((p) => p.slug === slugOf(name) && p.slug !== slug);
+    if (other && !window.confirm(t("projects.confirm_replace", { name: other.name }))) return;
     setBusy("save"); setError(null);
     try {
-      const res = await saveProjectApi(name, activeAngle, angles);
+      const res = await saveProject(name, activeAngle, angles);
       setProjectMeta(res.name, res.slug);
       setProjects(await listProjects());
-    } catch (e) { setError(e instanceof Error ? e.message : t("errors.project_save")); }
+    } catch (e) { console.warn(e); setError(t("errors.project_save")); }
     finally { setBusy(null); }
   }
 
   async function handleLoad(projectSlug: string) {
     setBusy(`load:${projectSlug}`); setError(null);
-    try { initFromProject(await loadProjectApi(projectSlug)); }
-    catch (e) { setError(e instanceof Error ? e.message : t("errors.project_load")); }
+    try { initFromProject(await loadProject(projectSlug)); }
+    catch (e) { console.warn(e); setError(t("errors.project_load")); }
     finally { setBusy(null); }
   }
 
   async function handleDelete(projectSlug: string, name: string) {
     if (!window.confirm(t("projects.react_confirm_delete", { name }))) return;
     setBusy(`delete:${projectSlug}`); setError(null);
-    try { await deleteProjectApi(projectSlug); setProjects((prev) => prev.filter((p) => p.slug !== projectSlug)); }
-    catch (e) { setError(e instanceof Error ? e.message : t("errors.project_delete")); }
+    try { await deleteProject(projectSlug); setProjects((prev) => prev.filter((p) => p.slug !== projectSlug)); }
+    catch (e) { console.warn(e); setError(t("errors.project_delete")); }
     finally { setBusy(null); }
   }
 
   async function handleDownload(projectSlug: string) {
     setBusy(`download:${projectSlug}`); setError(null);
-    try { await downloadProjectBlob(projectSlug); }
-    catch (e) { setError(e instanceof Error ? e.message : t("errors.project_download")); }
+    try { await downloadProject(projectSlug); }
+    catch (e) { console.warn(e); setError(t("errors.project_download")); }
     finally { setBusy(null); }
   }
 
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]; if (!file) return;
+    const files = Array.from(e.target.files ?? []);
+    if (!files.length) return;
     setBusy("upload"); setError(null);
-    try { initFromProject(await uploadProjectBlob(file)); setProjects(await listProjects()); }
-    catch (e) { setError(e instanceof Error ? e.message : t("errors.project_upload")); }
+    try {
+      const slugs = await importProjects(files);
+      setProjects(await listProjects());
+      if (slugs.length === 1) initFromProject(await loadProject(slugs[0]));
+    }
+    catch (e) { console.warn(e); setError(t("errors.project_upload")); }
     finally { setBusy(null); if (fileRef.current) fileRef.current.value = ""; }
   }
 
@@ -98,8 +104,9 @@ export function ProjectLibrary() {
               loading={busy === "upload"}>
               {t("projects.react_import")}
             </Button>
-            <input ref={fileRef} type="file" accept=".json" style={{ display: "none" }} onChange={handleUpload} />
+            <input ref={fileRef} type="file" accept=".json" multiple style={{ display: "none" }} onChange={handleUpload} />
           </Group>
+          <Text size="xs" c="dimmed">{t("storage.here_only")}</Text>
           {projects.length === 0 ? (
             <Text c="dimmed" size="sm">{t("projects.react_empty")}</Text>
           ) : (

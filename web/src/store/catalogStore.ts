@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { fetchCatalog, getCollection, putCollection } from "../api/client";
+import { fetchCatalog } from "../api/client";
+import { readOwned, writeOwned } from "../lib/browserStore";
 import type { PaintColor } from "../api/types";
 
 interface CatalogState {
@@ -7,19 +8,19 @@ interface CatalogState {
   status: "idle" | "loading" | "ready" | "error";
   error?: string;
   ownedCodes: Set<string>;
-  collectionStatus: "idle" | "loading" | "ready" | "error";
+  notSaved: boolean;   // the browser refused to store the collection
   fetch(): Promise<void>;
   findByCode(code: string): PaintColor | undefined;
-  loadCollection(): Promise<void>;
-  toggleOwned(code: string): Promise<void>;
-  setOwnedFromImport(codes: string[]): void;
+  loadCollection(): void;
+  toggleOwned(code: string): void;
+  addOwned(entries: unknown[]): number;
 }
 
 export const useCatalogStore = create<CatalogState>((set, get) => ({
   paints: [],
   status: "idle",
   ownedCodes: new Set<string>(),
-  collectionStatus: "idle",
+  notSaved: false,
 
   fetch: async () => {
     const { status } = get();
@@ -35,32 +36,31 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
 
   findByCode: (code) => get().paints.find((p) => p.code === code),
 
-  loadCollection: async () => {
-    const { collectionStatus } = get();
-    if (collectionStatus === "ready" || collectionStatus === "loading") return;
-    set({ collectionStatus: "loading" });
-    try {
-      const res = await getCollection();
-      set({ ownedCodes: new Set(res.owned), collectionStatus: "ready" });
-    } catch (e) {
-      set({ collectionStatus: "error" });
-    }
-  },
+  loadCollection: () => set({ ownedCodes: new Set(readOwned()) }),
 
-  toggleOwned: async (code: string) => {
-    const { ownedCodes } = get();
-    const next = new Set(ownedCodes);
-    if (next.has(code)) next.delete(code);
+  toggleOwned: (code) => {
+    // Start from what is stored, so a second tab's ticks are kept; from memory if nothing can be stored.
+    const next = new Set(get().notSaved ? get().ownedCodes : readOwned());
+    if (get().ownedCodes.has(code)) next.delete(code);
     else next.add(code);
-    set({ ownedCodes: next });
-    try {
-      await putCollection([...next]);
-    } catch {
-      set({ ownedCodes }); // revert
-    }
+    set({ ownedCodes: next, notSaved: !store(next) });
   },
 
-  setOwnedFromImport: (codes: string[]) => {
-    set({ ownedCodes: new Set(codes), collectionStatus: "ready" });
+  /** Adds imported paints: codes, or names from old files. Returns how many were recognised. */
+  addOwned: (entries) => {
+    const { paints, ownedCodes } = get();
+    const found = new Set<string>();
+    for (const e of entries) {
+      const named = paints.filter((p) => p.name === e);
+      const paint = paints.find((p) => p.code === e) ?? (named.length === 1 ? named[0] : undefined);
+      if (paint?.code) found.add(paint.code);
+    }
+    const next = new Set([...ownedCodes, ...found]);
+    set({ ownedCodes: next, notSaved: !store(next) });
+    return found.size;
   },
 }));
+
+function store(codes: Set<string>): boolean {
+  try { writeOwned(codes); return true; } catch { return false; }
+}

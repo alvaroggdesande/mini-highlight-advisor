@@ -1,3 +1,4 @@
+import { readRecipes } from "../lib/browserStore";
 import type { AnalyzeRequest, AnalyzeResponse, PhotoResponse, SamplePhoto, SampleBook, StepsResponse, PlansManifest } from "./types";
 
 // The free host sits behind Cloudflare, which answers request bursts with
@@ -43,22 +44,32 @@ export class TokenExpiredError extends Error {
   constructor() { super("token expired"); }
 }
 
-export class PhotoExpiredError extends Error {
-  constructor() {
-    super("The app restarted while you were working — re-upload your photo to continue.");
-  }
-}
+/** Photos of this visit by id, to send one again when the server has forgotten it. */
+const photos = new Map<string, Blob>();
+export const photoFor = (id: string) => photos.get(id);
 
 export async function uploadPhoto(file: Blob, name = "upload.png"): Promise<PhotoResponse> {
   const fd = new FormData();
   fd.append("file", file, name);
-  return json<PhotoResponse>(await apiFetch("/api/photo", { method: "POST", body: fd }));
+  const res = await json<PhotoResponse>(await apiFetch("/api/photo", { method: "POST", body: fd }));
+  photos.set(res.photo_id, file);
+  return res;
 }
 
+/** A request about a photo. If the server restarted and lost the photo, sends it and asks once more. */
+async function withPhoto(id: string, send: () => Promise<Response>): Promise<Response> {
+  const res = await send(), photo = photoFor(id);
+  if (res.status !== 404 || !photo) return res;
+  await uploadPhoto(photo);
+  return send();
+}
+
+export const fetchPhotoImage = (id: string) => withPhoto(id, () => fetch(`/api/photo/${id}/image`));
+
 export async function analyze(req: AnalyzeRequest): Promise<AnalyzeResponse> {
-  return json<AnalyzeResponse>(await apiFetch("/api/analyze", {
+  return json<AnalyzeResponse>(await withPhoto(req.photo_id, () => apiFetch("/api/analyze", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req),
-  }));
+  })));
 }
 
 export async function listSamplePhotos(): Promise<SamplePhoto[]> {
@@ -104,48 +115,10 @@ export async function generateRamp(req: RampGenerateRequest): Promise<RampGenera
   }));
 }
 
+/** Built-in recipes plus the painter's own, which live in this browser. */
 export async function listRecipes(): Promise<{ recipes: Recipe[] }> {
-  return json<{ recipes: Recipe[] }>(await apiFetch("/api/recipes"));
-}
-
-export async function saveRecipe(recipe: Recipe): Promise<{ ok: boolean }> {
-  return json<{ ok: boolean }>(await apiFetch("/api/recipes", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(recipe),
-  }));
-}
-
-export async function exportRecipes(): Promise<Blob> {
-  const res = await apiFetch("/api/recipes/export");
-  if (!res.ok) throw new Error(`${res.status}`);
-  return res.blob();
-}
-
-export async function importRecipes(file: File): Promise<{ recipes: Recipe[] }> {
-  const fd = new FormData();
-  fd.append("file", file, file.name);
-  return json<{ recipes: Recipe[] }>(await apiFetch("/api/recipes/import", { method: "POST", body: fd }));
-}
-
-export async function getCollection(): Promise<{ owned: string[] }> {
-  return json<{ owned: string[] }>(await apiFetch("/api/collection"));
-}
-
-export async function putCollection(owned: string[]): Promise<{ ok: boolean }> {
-  return json<{ ok: boolean }>(await apiFetch("/api/collection", {
-    method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ owned }),
-  }));
-}
-
-export async function exportCollection(): Promise<Blob> {
-  const res = await apiFetch("/api/collection/export");
-  if (!res.ok) throw new Error(`${res.status}`);
-  return res.blob();
-}
-
-export async function importCollection(file: File): Promise<{ owned: string[] }> {
-  const fd = new FormData();
-  fd.append("file", file, file.name);
-  return json<{ owned: string[] }>(await apiFetch("/api/collection/import", { method: "POST", body: fd }));
+  const builtin = await json<{ recipes: Recipe[] }>(await apiFetch("/api/recipes"));
+  return { recipes: [...builtin.recipes, ...readRecipes()] };
 }
 
 export async function fetchSteps(token: string, plan?: string): Promise<StepsResponse> {
@@ -162,66 +135,4 @@ export async function fetchPlanNames(token: string): Promise<PlansManifest> {
   if (res.status === 409) throw new TokenExpiredError();
   if (!res.ok) throw new Error(await errorText(res));
   return res.json() as Promise<PlansManifest>;
-}
-
-import type { ProjectMeta, ProjectManifestDto } from "./types";
-import type { Angle } from "../store/projectStore";
-
-function toProjectAngleDto(a: Angle): object {
-  // anchor_id (★) is runtime-only: a loaded project always starts with the ★ on whole mini.
-  const { anchor_id: _anchor, ...book } = a.book;
-  return {
-    id: a.id,
-    label: a.label,
-    photo_id: a.photoId,
-    width: a.width,
-    height: a.height,
-    book,
-    settings: a.settings,
-  };
-}
-
-export async function listProjects(): Promise<ProjectMeta[]> {
-  const data = await json<{ projects: ProjectMeta[] }>(await apiFetch("/api/projects"));
-  return data.projects;
-}
-
-export async function saveProjectApi(
-  name: string,
-  activeAngle: number,
-  angles: Angle[],
-): Promise<{ slug: string; name: string; updated_at: string }> {
-  const res = await apiFetch("/api/projects", {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, active_angle: activeAngle, angles: angles.map(toProjectAngleDto) }),
-  });
-  if (res.status === 409) throw new PhotoExpiredError();
-  return json(res);
-}
-
-export async function loadProjectApi(slug: string): Promise<ProjectManifestDto> {
-  return json<ProjectManifestDto>(await apiFetch(`/api/projects/${encodeURIComponent(slug)}`));
-}
-
-export async function deleteProjectApi(slug: string): Promise<void> {
-  await json(await apiFetch(`/api/projects/${encodeURIComponent(slug)}`, { method: "DELETE" }));
-}
-
-export async function downloadProjectBlob(slug: string): Promise<void> {
-  const res = await apiFetch(`/api/projects/${encodeURIComponent(slug)}/download`);
-  if (!res.ok) throw new Error(await errorText(res));
-  const blob = await res.blob();
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${slug}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-export async function uploadProjectBlob(file: File): Promise<ProjectManifestDto> {
-  const fd = new FormData();
-  fd.append("file", file, file.name);
-  return json<ProjectManifestDto>(await apiFetch("/api/projects/upload", { method: "POST", body: fd }));
 }

@@ -102,4 +102,5 @@ See `backend/README.md` and `web/README.md` for test commands and more detail.
 Render builds the `Dockerfile` automatically on every push to `main`.
 Connect the GitHub repo on render.com → New Web Service → Docker → Free → Port 8000.
 `web/dist` is built inside the Docker image; FastAPI serves it at `/`. `/api/*` routes take precedence.
-Project files (`user_data/`) are ephemeral on free-tier containers — use JSON export to persist.
+The server keeps nothing personal: each visitor's collection, recipes and projects live in their own browser
+(`web/src/lib/browserStore.ts`, `projectDb.ts`). Never add an endpoint that stores them: every visitor shares the server.

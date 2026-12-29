@@ -27,8 +27,7 @@ export default function App() {
   useEffect(() => { if (hasAngle) fetchCatalog(); }, [hasAngle, fetchCatalog]);
 
   const loadCollection = useCatalogStore((s) => s.loadCollection);
-  const catalogStatus = useCatalogStore((s) => s.status);
-  useEffect(() => { if (catalogStatus === "ready") loadCollection(); }, [catalogStatus, loadCollection]);
+  useEffect(() => { loadCollection(); }, [loadCollection]);
 
   return (
     <Container size="xl" p="md">

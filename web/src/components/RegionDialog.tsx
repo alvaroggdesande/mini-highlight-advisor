@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Button, Center, Group, Loader, Modal, Stack, Text, TextInput } from "@mantine/core";
+import { fetchPhotoImage } from "../api/client";
 import { useProjectStore, activeAngleOf, activeBookOf } from "../store/projectStore";
 import { copyCanvas, ctx2d, photoToCanvas } from "../lib/cutout";
 import { REGION_COLORS } from "../lib/geometry";
@@ -35,7 +36,7 @@ export function RegionDialog({ regionId, onClose }: Props) {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch(`/api/photo/${photoId}/image`);
+        const res = await fetchPhotoImage(photoId);
         if (!res.ok) throw new Error(`photo: ${res.status}`);
         const photo = await photoToCanvas(await res.blob());
         if (!cancelled) setLoaded({ photo, mask: ringsToMask(start, photo, width, height) });
