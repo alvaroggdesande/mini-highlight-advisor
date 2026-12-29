@@ -6,8 +6,8 @@ import { useProjectStore, activeBookOf } from "../store/projectStore";
 import type { PhotoResponse } from "../api/types";
 
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (k: string) => k }) }));
-vi.mock("./ManagePanel", () => ({
-  ManagePanel: ({ onClose }: any) => <button onClick={onClose}>manage-panel</button>,
+vi.mock("./RegionDialog", () => ({
+  RegionDialog: ({ regionId, onClose }: any) => <button onClick={onClose}>{`dialog:${regionId ?? "new"}`}</button>,
 }));
 
 const photo = (): PhotoResponse => ({
@@ -71,25 +71,19 @@ describe("RegionTable", () => {
     expect(screen.getAllByLabelText("studio.anchor_aria")[0].textContent).toBe("★");
   });
 
-  it("'Draw a region' opens the drawing panel and relabels itself to hide it", () => {
-    ui();
-    const btn = screen.getByRole("button", { name: /studio.draw_region/ });
-    expect(btn.getAttribute("aria-expanded")).toBe("false");
-    expect(screen.queryByText("manage-panel")).toBeNull();
-    fireEvent.click(btn);
-    expect(btn.getAttribute("aria-expanded")).toBe("true");
-    expect(btn.textContent).toContain("studio.hide_drawing");
-    expect(screen.getByText("manage-panel")).toBeTruthy();
-    fireEvent.click(btn);
-    expect(screen.queryByText("manage-panel")).toBeNull();
-  });
-
-  it("drawing panel closes itself when it finishes (Add/Cancel)", () => {
+  it("'Draw a region' opens an empty dialog, which closes itself", () => {
     ui();
     fireEvent.click(screen.getByRole("button", { name: /studio.draw_region/ }));
-    fireEvent.click(screen.getByText("manage-panel"));   // mock calls onClose
-    expect(screen.queryByText("manage-panel")).toBeNull();
-    expect(screen.getByRole("button", { name: /studio.draw_region/ }).getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(screen.getByText("dialog:new"));
+    expect(screen.queryByText("dialog:new")).toBeNull();
+  });
+
+  it("✎ opens the dialog on that region without selecting it; whole mini has none", () => {
+    ui();
+    expect(screen.getAllByRole("button", { name: /region.edit/ })).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "region.edit Cloak" }));
+    expect(screen.getByText(`dialog:${book().drawn[0].id}`)).toBeTruthy();
+    expect(book().selected).toBe(0);
   });
 
   it("renaming a drawn region in its row", () => {

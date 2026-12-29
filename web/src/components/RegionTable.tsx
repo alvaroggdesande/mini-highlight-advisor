@@ -1,10 +1,10 @@
 import { useState } from "react";
 import type { MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { ActionIcon, Button, Checkbox, NativeSelect, Table, Text, TextInput } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, Group, NativeSelect, Table, Text, TextInput } from "@mantine/core";
 import { useProjectStore, activeBookOf, anchorIndexOf } from "../store/projectStore";
 import { SURFACES } from "../api/types";
-import { ManagePanel } from "./ManagePanel";
+import { RegionDialog } from "./RegionDialog";
 import { StepSection } from "./StepSection";
 
 // Inputs inside a row must not also select the row.
@@ -21,7 +21,7 @@ export function RegionTable() {
   const renameRegion = useProjectStore((s) => s.renameRegion);
   const toggleBlank = useProjectStore((s) => s.toggleBlank);
   const removeRegion = useProjectStore((s) => s.removeRegion);
-  const [drawOpen, setDrawOpen] = useState(false);
+  const [dialog, setDialog] = useState<{ regionId?: string } | null>(null);
 
   if (!book) return null;
   const anchor = anchorIndexOf(book);
@@ -87,8 +87,12 @@ export function RegionTable() {
                 </Table.Td>
                 <Table.Td onClick={stop}>
                   {g > 0 && (
-                    <ActionIcon size="sm" variant="subtle" color="red"
-                      aria-label={`${t("region.delete")} ${name}`} onClick={() => removeRegion(g)}>✕</ActionIcon>
+                    <Group gap={4} wrap="nowrap">
+                      <ActionIcon size="sm" variant="subtle" aria-label={`${t("region.edit")} ${name}`}
+                        onClick={() => setDialog({ regionId: id })}>✎</ActionIcon>
+                      <ActionIcon size="sm" variant="subtle" color="red"
+                        aria-label={`${t("region.delete")} ${name}`} onClick={() => removeRegion(g)}>✕</ActionIcon>
+                    </Group>
                   )}
                 </Table.Td>
               </Table.Tr>
@@ -96,15 +100,14 @@ export function RegionTable() {
           })}
         </Table.Tbody>
       </Table>
-      {book.drawn.length === 0 && !drawOpen && (
+      {book.drawn.length === 0 && (
         <Text size="xs" c="dimmed">{t("region.intro")}</Text>
       )}
       <Button size="xs" variant="subtle" style={{ alignSelf: "flex-start" }}
-        aria-expanded={drawOpen} onClick={() => setDrawOpen((o) => !o)}
-        rightSection={drawOpen ? "▴" : "▾"}>
-        {t(drawOpen ? "studio.hide_drawing" : "studio.draw_region")}
+        onClick={() => setDialog({})}>
+        {t("studio.draw_region")}
       </Button>
-      {drawOpen && <ManagePanel onClose={() => setDrawOpen(false)} />}
+      {dialog && <RegionDialog regionId={dialog.regionId} onClose={() => setDialog(null)} />}
     </StepSection>
   );
 }

@@ -99,3 +99,12 @@ def test_existing_region_construction_unchanged():
                material="nmm", surface="metal", tone=None, blank=False)
     assert r.ramp_midtone is None
     assert r.ramp_variant is None
+
+
+def test_polygon_to_mask_keeps_a_hole_joined_by_a_cut():
+    """The web editor saves an erased hole as one ring with a zero-width cut."""
+    ring = [(10, 10), (20, 20), (20, 40), (40, 40), (40, 20), (20, 20), (10, 10),
+            (50, 10), (50, 50), (10, 50)]
+    m = polygon_to_mask(ring, (60, 60))
+    assert not m[30, 30]
+    assert m[15, 15] and m[13, 40] and m[30, 12] and m[45, 45]

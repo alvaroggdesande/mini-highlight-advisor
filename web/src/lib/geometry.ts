@@ -5,23 +5,10 @@ export const REGION_COLORS: string[] = ["#b432ff", "#3264ff", "#fad21e", "#32c83
 export const REGION_EMOJIS: string[] = ["🟣", "🔵", "🟡", "🟢", "🔴"];
 export const WHOLE_MINI_EMOJI = "⬜";
 
-export function displaySize(srcW: number, srcH: number): { dispW: number; dispH: number } {
-  const dispW = Math.min(600, srcW);
-  const dispH = Math.round((srcH * dispW) / srcW);
-  return { dispW, dispH };
-}
-
-export function toImageSpace(pt: Pt, srcW: number, srcH: number, dispW: number, dispH: number): Pt {
-  return [pt[0] * (srcW / dispW), pt[1] * (srcH / dispH)];
-}
-
-export function toDisplaySpace(pt: Pt, srcW: number, srcH: number, dispW: number, dispH: number): Pt {
-  return [pt[0] * (dispW / srcW), pt[1] * (dispH / srcH)];
-}
-
 function perpDist(p: Pt, a: Pt, b: Pt): number {
   const dx = b[0] - a[0], dy = b[1] - a[1];
-  const len = Math.hypot(dx, dy) || 1e-9;
+  const len = Math.hypot(dx, dy);
+  if (len === 0) return Math.hypot(p[0] - a[0], p[1] - a[1]);   // a closed ring
   return Math.abs((p[0] - a[0]) * dy - (p[1] - a[1]) * dx) / len;
 }
 
