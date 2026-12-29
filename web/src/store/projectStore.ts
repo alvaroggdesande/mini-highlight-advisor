@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { PhotoResponse, SampleBook, Settings, Whole, PaintColor, QualityCheck, ProjectManifestDto } from "../api/types";
+import type { Crop, PhotoResponse, SampleBook, Settings, Whole, PaintColor, QualityCheck, ProjectManifestDto } from "../api/types";
 import { newId } from "../lib/id";
 import i18next from "i18next";
 
@@ -49,7 +49,7 @@ export interface Angle {
   id: string; label: string;
   photoId?: string; width?: number; height?: number; qualityChecks: QualityCheck[];
   book: Book; settings: Settings;
-  preview?: string; resultToken?: string; error?: string;
+  preview?: string; resultToken?: string; crop?: Crop; error?: string;
   analyzing?: boolean; analyzeNonce?: number;   // runtime-only, never persisted
 }
 
@@ -73,7 +73,7 @@ interface State {
   setCoverage(cov: number[]): void;
   setBandCount(n: number): void;
   removeBand(i: number): void;
-  setPreview(png: string, token: string): void;
+  setPreview(png: string, token: string, crop?: Crop): void;
   setError(msg?: string): void;
   setAnalyzing(on: boolean, angleId?: string): void;   // default: the active angle
   retryAnalyze(): void;
@@ -265,8 +265,8 @@ export const useProjectStore = create<State>((set) => ({
     return { ...b, drawn };
   })),
 
-  setPreview: (png, token) => set((s) =>
-    patchAngle(s, s.activeAngle, (a) => ({ ...a, preview: png, resultToken: token, error: undefined }))),
+  setPreview: (png, token, crop) => set((s) =>
+    patchAngle(s, s.activeAngle, (a) => ({ ...a, preview: png, resultToken: token, crop, error: undefined }))),
 
   setError: (msg) => set((s) => patchAngle(s, s.activeAngle, (a) => ({ ...a, error: msg }))),
 

@@ -15,15 +15,15 @@
 Files: `backend/main.py`, `backend/tests/test_first_result.py`, `web/src/api/types.ts`,
 `web/src/store/projectStore.ts`, `web/src/hooks/useAnalyze.ts`, `web/src/components/PaintTab.tsx`.
 Produces: `crop?: [y0, y1, x0, x1]` on `AnalyzeResponse`; `setPreview(png, token, crop?)`; `Angle.crop`.
-- [ ] Test: crop size equals preview size and lies inside the photo. Implement. Commit.
+- [x] Test: crop size equals preview size and lies inside the photo. Implement. Commit.
 
 ### Task 2: layout and drawing
 Files: `web/src/lib/shareCard.ts` + test.
 Produces: `cardParts(book, t)`, `layoutCard({title, aspect, parts}, measure)`, `drawCard(canvas, input)`, `cardFileName(title)`.
-- [ ] Tests: blank regions left out; hex for custom; no repeated code; list always above the footer;
+- [x] Tests: blank regions left out; hex for custom; no repeated code; list always above the footer;
   few regions larger than many; strips when crowded; hidden count. Implement. Commit.
 
 ### Task 3: dialog and button
 Files: `web/src/components/ShareCardDialog.tsx` + test, `StudioPanel.tsx` + test, `en.json`, `es.json`.
-- [ ] Tests: button disabled while analysing; Share only when supported; cancel is silent; failed photo
+- [x] Tests: button disabled while analysing; Share only when supported; cancel is silent; failed photo
   shows a message. Implement. Check in a real browser, desktop and phone. Commit.

@@ -54,6 +54,14 @@ def test_preview_and_steps_are_cropped_to_the_mini():
     assert max(_img(steps["plans"][0]["steps"][0]["zone_png"]).size) < 120
 
 
+def test_crop_says_where_the_preview_sits_in_the_photo():
+    up = _upload()
+    res = _analyze(up)
+    y0, y1, x0, x1 = res["crop"]
+    assert _img(res["preview_png"]).size == (x1 - x0, y1 - y0)
+    assert 0 <= y0 < y1 <= up["height"] and 0 <= x0 < x1 <= up["width"]
+
+
 def test_preview_is_smooth_by_default_and_layers_on_request():
     up = _upload()
     smooth = _analyze(up)["preview_png"]

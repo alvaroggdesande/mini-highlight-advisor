@@ -40,7 +40,7 @@ export function useAnalyze(delay = 150) {
       setAnalyzing(true, angleId);
       try {
         const res = await analyze({ photo_id: photoId, whole: book.whole, regions, settings });
-        if (isLatest() && isActive()) setPreview(res.preview_png, res.result_token);
+        if (isLatest() && isActive()) setPreview(res.preview_png, res.result_token, res.crop);
       } catch (e) {
         if (isLatest() && isActive()) setError(e instanceof Error ? e.message : String(e));
       } finally {

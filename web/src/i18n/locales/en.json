@@ -250,6 +250,19 @@
     "resolution": "The mini is small in the frame — move closer or crop so it fills most of the photo.",
     "input": "No mini detected — try a plainer background or a different photo."
   },
+  "card": {
+    "button": "Share card",
+    "title": "Share card",
+    "name": "Title on the card",
+    "bare": "Bare",
+    "plan": "Plan",
+    "made_with": "Made with",
+    "more": "+{{n}} more",
+    "download": "Download",
+    "share": "Share",
+    "failed": "The card could not be made. Upload the photo again and retry.",
+    "alt": "Card with the bare mini, the painted plan and its paints"
+  },
   "studio": {
     "go_to_paint": "See painting steps →",
     "step_regions": "Regions",

@@ -211,8 +211,11 @@ def analyze(req: AnalyzeRequest):
     result = _build_result(req, with_steps=False)
     token = hashlib.sha256((req.photo_id + req.model_dump_json()).encode("utf-8")).hexdigest()[:16]
     result_cache.set(token, req)  # cache the small request; steps rebuilt on demand
-    preview = _crop(result.combined_rgb, crop_box(result.mask))
-    return {"preview_png": png_data_uri(preview), "result_token": token}
+    box = crop_box(result.mask)
+    preview = _crop(result.combined_rgb, box)
+    # The share card cuts the bare photo with the same box, so both pictures line up.
+    return {"preview_png": png_data_uri(preview), "result_token": token,
+            "crop": [int(v) for v in box]}
 
 
 @app.get("/api/plans")
