@@ -24,6 +24,7 @@ function renderCard(over: Partial<React.ComponentProps<typeof BandCard>> = {}) {
     g: 0, i: 1, paint: paint(), finish: "matte", n: 4,
     palette: [paint(), paint(), paint(), paint()], role: "Base",
     coverageValue: 0.27, isAuto: false, onCoverage: () => {},
+    open: true, onToggle: () => {}, onRemoved: () => {},
     ...over,
   } as React.ComponentProps<typeof BandCard>;
   return render(<MantineProvider><BandCard {...props} /></MantineProvider>);
@@ -33,6 +34,15 @@ describe("BandCard", () => {
   it("shows the role name", () => {
     renderCard({ role: "Midtone" });
     expect(screen.getByText("Midtone")).toBeTruthy();
+  });
+
+  it("closed, it is one line with the paint name and no controls", () => {
+    const onToggle = vi.fn();
+    renderCard({ open: false, onToggle, paint: { ...paint(), name: "Flat Red" } });
+    expect(screen.queryByRole("slider")).toBeNull();
+    expect(screen.queryByLabelText("colour.delete_band")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Flat Red/ }));
+    expect(onToggle).toHaveBeenCalledOnce();
   });
 
   it("interior band renders a coverage slider", () => {

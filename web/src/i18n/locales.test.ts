@@ -29,8 +29,8 @@ it("no developer jargon (L2/L3, N2/N3, 'auto') in locale values", () => {
 });
 
 it("has the Studio step keys", () => {
-  for (const k of ["studio.step_regions", "studio.step_scheme", "studio.step_layers",
-                   "studio.save_share", "edges.enabled", "studio.fill_from"]) {
+  for (const k of ["studio.step_regions", "studio.step_colours", "studio.get_colours",
+                   "studio.save_share", "edges.enabled", "studio.from_main"]) {
     expect(keys(en)).toContain(k);
   }
 });

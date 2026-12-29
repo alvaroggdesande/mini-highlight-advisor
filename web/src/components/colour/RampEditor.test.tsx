@@ -14,7 +14,7 @@ const grey = { name: "custom", hex: "#808080", code: "" };
 const book = { selected: 0, hero_hex: null, drawn: [], whole: { palette: [grey, grey, grey, grey, grey] } };
 vi.mock("../../store/projectStore", () => ({
   activeBookOf: () => book,
-  useProjectStore: (sel: any) => sel({ setHexSlot, setPaletteSlot, setRampState }),
+  useProjectStore: (sel: any) => sel({ setHexSlot, setPaletteSlot, setRampState, snapshotUndo: () => {} }),
 }));
 
 function pickIvory() {

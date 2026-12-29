@@ -54,9 +54,9 @@ describe("StudioPanel", () => {
     expect(screen.getByText("quality.title")).toBeTruthy();
   });
 
-  it("shows the steps in order: regions → colour scheme → layers → save & share", () => {
+  it("shows the steps in order: regions → colours → save and share", () => {
     render(<MantineProvider><StudioPanel onGoToPaint={() => {}} /></MantineProvider>);
-    const order = ["step-regions", "step-scheme", "step-layers", "save-share"].map((id) => screen.getByTestId(id));
+    const order = ["step-regions", "step-colours", "save-share"].map((id) => screen.getByTestId(id));
     for (let i = 1; i < order.length; i++) {
       expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }

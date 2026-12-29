@@ -5,8 +5,8 @@ import { PreviewImage } from "./PreviewImage";
 import { ShareCardDialog } from "./ShareCardDialog";
 import { QualityAlert } from "./QualityAlert";
 import { RegionTable } from "./RegionTable";
-import { GeneratePanel } from "./colour/GeneratePanel";
-import { BandEditor } from "./colour/BandEditor";
+import { ColoursStep } from "./colour/ColoursStep";
+import { EdgeSettings } from "./EdgeSettings";
 import { GlowButton } from "./GlowDialog";
 import { SaveSharePanel } from "./colour/SaveSharePanel";
 import { useProjectStore, activeAngleOf } from "../store/projectStore";
@@ -32,9 +32,9 @@ export function StudioPanel({ onGoToPaint }: { onGoToPaint: () => void }) {
       </Box>
       <Stack data-testid="studio-editor" className="studio-editor" gap="xl">
         <RegionTable />
-        <GeneratePanel />
-        <BandEditor />
+        <ColoursStep />
         <Stack gap={4}>
+          <EdgeSettings />
           <GlowButton />
           <SaveSharePanel />
         </Stack>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Checkbox, Divider, Group, Slider, Stack, Text } from "@mantine/core";
+import { Button, Checkbox, Group, Slider, Stack, Text } from "@mantine/core";
 import { useProjectStore, activeAngleOf } from "../store/projectStore";
 
 /** Per-angle edge-highlight settings; changes re-run the preview via useAnalyze. */
@@ -11,12 +11,18 @@ export function EdgeSettings() {
   // Local value while dragging; committed on release so a drag is one analysis, not dozens.
   const [dragSens, setDragSens] = useState<number | null>(null);
 
+  const [open, setOpen] = useState(false);
+
   if (!settings) return null;
   const off = !settings.edge_hl;
 
   return (
     <Stack gap={4}>
-      <Divider label={t("edges.title")} labelPosition="left" />
+      <Button size="xs" variant="subtle" justify="flex-start" style={{ alignSelf: "flex-start" }}
+        aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? "▾" : "▸"} {t("edges.title")}
+      </Button>
+      {open && <Stack gap={4} pl="sm">
       <Group gap="md" wrap="wrap">
         <Checkbox size="xs" label={t("edges.enabled")} checked={settings.edge_hl}
           onChange={(e) => setSettings({ edge_hl: e.currentTarget.checked })} />
@@ -31,6 +37,7 @@ export function EdgeSettings() {
           onChangeEnd={(v) => { setDragSens(null); setSettings({ edge_sens: v }); }} />
         <Text size="xs" c="dimmed">{t("edges.more")}</Text>
       </Group>
+      </Stack>}
     </Stack>
   );
 }

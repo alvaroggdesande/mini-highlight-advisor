@@ -14,6 +14,7 @@ export function RampEditor() {
   const book = useProjectStore((s) => activeBookOf(s));
   const setHexSlot = useProjectStore((s) => s.setHexSlot);
   const setRampState = useProjectStore((s) => s.setRampState);
+  const snapshotUndo = useProjectStore((s) => s.snapshotUndo);
   const setPaletteSlot = useProjectStore((s) => s.setPaletteSlot);
   const paints = useCatalogStore((s) => s.paints);
 
@@ -48,6 +49,7 @@ export function RampEditor() {
     setLoading(variant);
     try {
       const res = await generateRamp({ midtone_hex: normalizedMidtoneHex, n, variant });
+      snapshotUndo();
       res.hexes.forEach((hex, i) => setHexSlot(g, i, hex));
       // A plain ramp keeps the midtone unrotated, so its middle layer IS the picked paint.
       if (picked && variant === "ramp") setPaletteSlot(g, Math.floor(n / 2), picked);
