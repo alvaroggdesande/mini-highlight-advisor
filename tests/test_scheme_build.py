@@ -56,3 +56,24 @@ def test_mapped_ramp_never_gets_darker_toward_the_highlight():
     pal = map_ramp_to_palette(["#8a8a8a", "#7c7c7c"], [a, b], [a, b], True)
     ls = [lab_of_hex(p.hex)[0] for p in pal]
     assert ls == sorted(ls)
+
+
+def test_each_layer_gets_its_own_paint_even_from_black_white_and_brown():
+    from mini_highlight_advisor.catalog import is_layer_paint, load_catalog
+    from mini_highlight_advisor.color import lab_of_hex
+    from mini_highlight_advisor.scheme_gen import RegionColorSpec
+    catalog = load_catalog()
+    for hexv in ("#0a0a0a", "#24140a", "#f5f5f0", "#ffe9a0", "#102040", "#c02030"):
+        spec = RegionColorSpec(name="r", surface="other", tone=None, n_bands=5)
+        pal = sb.build_scheme("s", [spec], "r", hexv, "neutral", "complementary", [], catalog, False).palettes["r"]
+        assert len({(p.name, p.code) for p in pal}) == 5, (hexv, [p.name for p in pal])
+        assert all(is_layer_paint(p) for p in pal)
+        light = [lab_of_hex(p.hex)[0] for p in pal]
+        assert light[-1] - light[0] > 30, (hexv, light)
+
+
+def test_owned_only_repeats_a_paint_rather_than_using_a_wrong_colour():
+    green = PaintColor("Green", "#2f7a35", code="g")
+    red = PaintColor("Red", "#c02030", code="r")
+    pal = sb.map_ramp_to_palette(["#2f7a35", "#33803a"], [green, red], [green, red], True)
+    assert [p.name for p in pal] == ["Green", "Green"]

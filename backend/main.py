@@ -2,7 +2,6 @@ import hashlib
 import json
 import math
 import os
-import re
 from collections import Counter
 from pathlib import Path
 
@@ -33,7 +32,7 @@ from backend.schemas import (
 from backend.serialize import png_data_uri, to_png_bytes
 from backend import project_store
 
-from mini_highlight_advisor.catalog import load_catalog as _load_catalog_raw
+from mini_highlight_advisor.catalog import load_catalog as _load_catalog_raw, is_layer_paint
 
 _catalog_cache: list | None = None
 
@@ -222,7 +221,6 @@ def _glow_inputs(req: AnalyzeRequest, result, box):
 
 
 OSL_PLAN = "__osl__"   # not a name: a drawn region may well be called "OSL"
-_NOT_FOR_GLAZES = {"Technical", "Dry", "3Gen Ink", "3Gen Transparent"}
 
 
 def _osl_paints(req: AnalyzeRequest, steps) -> list:
@@ -230,8 +228,7 @@ def _osl_paints(req: AnalyzeRequest, steps) -> list:
     glaze is lighter than the one before, or painting it would show nothing new."""
     brands = Counter(p.brand for part in [req.whole, *req.regions] for p in part.palette if p.brand)
     brand = brands.most_common(1)[0][0] if brands else None
-    matte = [p for p in _catalog() if p.finish == "matte" and p.paint_range not in _NOT_FOR_GLAZES
-             and not re.search(r"\bfluo|\bink\b", p.name, re.I)]   # screen colours mislead for these
+    matte = [p for p in _catalog() if p.finish == "matte" and is_layer_paint(p)]
     pool = [p for p in matte if p.brand == brand] or matte
     picked: list = []
     floor = 0.0   # lightness the next glaze has to beat
