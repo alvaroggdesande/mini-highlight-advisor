@@ -11,7 +11,7 @@ function buildRequest(angle: Angle): AnalyzeRequest {
     photo_id: angle.photoId!,
     whole: angle.book.whole,
     regions: angle.book.drawn
-      .filter((r) => !r.blank)
+      .filter((r) => !r.blank && r.rings.length > 0)
       .map((r) => ({ name: r.name, rings: r.rings, palette: r.palette, coverage: r.coverage, material: r.material })),
     settings: angle.settings,
   };

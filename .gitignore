@@ -15,6 +15,7 @@ models/
 # Local photos (don't commit user minis)
 spikes/input/
 *.jpg
+!web-landing/*.jpg
 *.jpeg
 *.png
 !docs/**/*.png

@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mini Highlight Advisor — see where to highlight, on your own mini</title>
 <meta name="description" content="Upload a photo of a primed miniature and get a paint-by-layer highlight plan drawn on your own photo." />
+<!-- Picture and text shown when the link is shared. -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Mini Highlight Advisor" />
+<meta property="og:description" content="See where to highlight, on a photo of your own mini. Descubre dónde iluminar tu mini, sobre tu propia foto." />
+<meta property="og:url" content="https://alvaroggdesande.github.io/mini-highlight-advisor/" />
+<meta property="og:image" content="https://alvaroggdesande.github.io/mini-highlight-advisor/preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <style>
   :root { --bg:#0e0f13; --panel:#171922; --ink:#f2f3f7; --muted:#a2a7b5; --accent:#e0348b; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -129,6 +138,7 @@
     document.getElementById("lblAfter").textContent  = t.after;
     document.getElementById("btnEn").classList.toggle("active", lang === "en");
     document.getElementById("btnEs").classList.toggle("active", lang === "es");
+    document.getElementById("cta").href = `${APP_URL}/?lang=${t.lang}`;   // the app opens in the same language
     localStorage.setItem("mha-lang", lang);
   }
 
@@ -136,10 +146,6 @@
   const stored = localStorage.getItem("mha-lang");
   const browserLang = navigator.language.startsWith("es") ? "es" : "en";
   setLang(stored || browserLang);
-
-  // Wire CTA href (innerHTML swap above keeps the href attribute intact,
-  // but set it here after setLang so it's always correct).
-  document.getElementById("cta").href = APP_URL;
 
   // Before/after slider (mouse + touch).
   const ba = document.getElementById("ba");

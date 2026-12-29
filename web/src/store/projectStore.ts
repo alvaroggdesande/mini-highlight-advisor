@@ -117,6 +117,12 @@ function makeAngle(res: PhotoResponse, label: string, settings: Settings): Angle
   };
 }
 
+/** The same mini from another side: same parts and paints, but the outlines belong to the old photo. */
+function bookForNewPhoto(from: Book): Book {
+  const drawn = from.drawn.map((r) => ({ ...r, id: newId(), rings: [], blank: false }));
+  return { ...from, drawn, selected: 0, schemes: [], anchor_id: drawn[anchorIndexOf(from) - 1]?.id };
+}
+
 function resize<T>(arr: T[], n: number, fill: (i: number) => T): T[] {
   const out = arr.slice(0, n);
   for (let i = out.length; i < n; i++) out.push(fill(i));
@@ -174,8 +180,11 @@ export const useProjectStore = create<State>((set) => ({
 
   addAngle: (res) => set((s) => {
     // The light belongs to one photo: its position means nothing on another.
-    const settings = { ...(s.angles[s.activeAngle]?.settings ?? DEFAULT_SETTINGS), glow: undefined };
-    const angles = s.angles.concat(makeAngle(res, angleLabel(s.angles.length + 1), settings));
+    const current = s.angles[s.activeAngle];
+    const settings = { ...(current?.settings ?? DEFAULT_SETTINGS), glow: undefined };
+    const angle = makeAngle(res, angleLabel(s.angles.length + 1), settings);
+    if (current) angle.book = bookForNewPhoto(current.book);
+    const angles = s.angles.concat(angle);
     return { angles, activeAngle: angles.length - 1 };
   }),
 
