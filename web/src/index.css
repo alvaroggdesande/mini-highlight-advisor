@@ -7,8 +7,24 @@ body {
   box-sizing: border-box;
 }
 
-/* On a phone the Studio is wider than the screen. Scroll it inside itself: a page
-   wider than the screen pushes dialogs, and their Save button, out of reach. */
-@media (max-width: 48em) {
-  .studio { overflow-x: auto; }
+.studio { display: flex; align-items: flex-start; gap: var(--mantine-spacing-xl); }
+.studio-preview { position: sticky; top: 16px; max-width: 360px; flex-shrink: 0; }
+.studio-editor { flex: 1; }
+
+/* On a phone or upright tablet the editor sits below the preview. Nothing here may be wider than the
+   screen: a wider page pushes dialogs, and their Save button, out of reach. */
+@media (max-width: 61.99em) {
+  .studio { flex-direction: column; align-items: stretch; }
+  .studio-preview { position: static; align-self: center; max-width: min(360px, 100%); }
+  .studio-editor { min-width: 0; }
+
+  /* Each region takes two lines: star, name, visible, edit/delete; then its settings. */
+  .region-table thead { display: none; }
+  .region-table tr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
+  .region-table td { padding: 4px; grid-column: span 4; }
+  .region-table td:nth-child(1) { order: 1; grid-column: span 1; padding-inline: 0; }
+  .region-table td:nth-child(2) { order: 2; grid-column: span 5; }
+  .region-table td:nth-child(6) { order: 3; grid-column: span 3; }
+  .region-table td:nth-child(7) { order: 4; grid-column: span 3; justify-self: end; }
+  .region-table td:nth-child(n + 3):nth-child(-n + 5) { order: 5; }
 }
