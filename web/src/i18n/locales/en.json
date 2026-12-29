@@ -255,6 +255,7 @@
     "input": "No mini detected — try a plainer background or a different photo."
   },
   "card": {
+    "no_osl": "The OSL paints could not be loaded, so they are not on the card. Analyze again and reopen it.",
     "button": "Share card",
     "title": "Share card",
     "name": "Title on the card",

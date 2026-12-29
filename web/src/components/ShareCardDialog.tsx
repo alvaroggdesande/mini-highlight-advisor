@@ -1,9 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Button, Center, Group, Loader, Modal, Stack, TextInput } from "@mantine/core";
+import { Alert, Button, Center, Group, Loader, Modal, Stack, Text, TextInput } from "@mantine/core";
 import { useProjectStore, activeAngleOf } from "../store/projectStore";
 import { photoToCanvas } from "../lib/cutout";
-import { cardFileName, cardParts, drawCard } from "../lib/shareCard";
+import { cardFileName, cardParts, drawCard, oslPart } from "../lib/shareCard";
+import { fetchSteps } from "../api/client";
+import { OSL_PLAN, type StepImageDto } from "../api/types";
+
+/** The OSL steps, or null when the server no longer has them. */
+async function loadOsl(token?: string): Promise<StepImageDto[] | null> {
+  if (!token) return [];
+  try { return (await fetchSteps(token, OSL_PLAN)).plans[0]?.steps ?? []; }
+  catch (e) { console.warn("card without the OSL paints", e); return null; }
+}
 
 async function loadImage(src: string): Promise<HTMLImageElement> {
   const img = new Image();
@@ -23,6 +32,7 @@ export function ShareCardDialog({ onClose }: { onClose: () => void }) {
   const [angle] = useState(() => activeAngleOf(useProjectStore.getState()));
   const [title, setTitle] = useState(() => useProjectStore.getState().projectName ?? "");
   const [images, setImages] = useState<{ photo: HTMLCanvasElement; plan: HTMLImageElement } | null>(null);
+  const [osl, setOsl] = useState<StepImageDto[] | null>([]);
   const [failed, setFailed] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -33,8 +43,9 @@ export function ShareCardDialog({ onClose }: { onClose: () => void }) {
         if (!angle?.photoId || !angle.preview || !angle.crop) throw new Error("no preview");
         const res = await fetch(`/api/photo/${angle.photoId}/image`);
         if (!res.ok) throw new Error(`photo: ${res.status}`);
-        const [photo, plan] = await Promise.all([res.blob().then(photoToCanvas), loadImage(angle.preview)]);
-        if (!cancelled) setImages({ photo, plan });
+        const [photo, plan, steps] = await Promise.all([
+          res.blob().then(photoToCanvas), loadImage(angle.preview), loadOsl(angle.oslToken)]);
+        if (!cancelled) { setOsl(steps); setImages({ photo, plan }); }
       } catch (e) {
         console.warn("could not make the card", e);
         if (!cancelled) setFailed(true);
@@ -47,14 +58,14 @@ export function ShareCardDialog({ onClose }: { onClose: () => void }) {
     if (!images || !angle?.crop || !canvasRef.current) return;
     try {
       drawCard(canvasRef.current, {
-        ...images, title, crop: angle.crop, parts: cardParts(angle.book, t),
+        ...images, title, crop: angle.crop, parts: [...cardParts(angle.book, t), ...oslPart(osl ?? [], t)],
         labels: { bare: t("card.bare"), plan: t("card.plan"), madeWith: t("card.made_with"), more: (n) => t("card.more", { n }) },
       });
     } catch (e) {
       console.warn("could not draw the card", e);
       setFailed(true);
     }
-  }, [images, angle, title, t]);
+  }, [images, osl, angle, title, t]);
 
   const toFile = () => new Promise<File>((resolve, reject) =>
     canvasRef.current!.toBlob((b) => b
@@ -90,6 +101,7 @@ export function ShareCardDialog({ onClose }: { onClose: () => void }) {
               onChange={(e) => setTitle(e.target.value)} />
             <canvas ref={canvasRef} role="img" aria-label={t("card.alt")} data-testid="share-card"
               style={{ width: "100%", display: "block", borderRadius: 8 }} />
+            {!osl && <Text size="xs" c="dimmed">{t("card.no_osl")}</Text>}
             <Group gap="xs" justify="flex-end">
               {canShareFiles() && <Button size="xs" variant="light" onClick={share}>{t("card.share")}</Button>}
               <Button size="xs" onClick={download}>{t("card.download")}</Button>

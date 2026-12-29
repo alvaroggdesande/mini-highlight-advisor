@@ -16,4 +16,6 @@ the light itself (near-white), wide glaze (deeper colour), tighter glaze (the co
 **Approaches:** a separate part (picked: OSL goes over the finished mini); extra steps inside every region
 (rejected: long, and the light crosses regions); only text advice (rejected: the areas are the hard part).
 
-**Not now:** erasing blocked areas, number of coats, OSL paints on the share card. Decide after a real test piece.
+The share card lists the OSL paints as its last part.
+
+**Not now:** erasing blocked areas, number of coats. Decide after a real test piece.

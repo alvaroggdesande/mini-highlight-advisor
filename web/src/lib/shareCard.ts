@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import type { PaintColor } from "../api/types";
+import type { PaintColor, StepImageDto } from "../api/types";
 import type { Book } from "../store/projectStore";
 import { ctx2d } from "./cutout";
 import { validHex } from "./color";
@@ -17,7 +17,7 @@ const FONT = "system-ui, 'Segoe UI', Roboto, sans-serif";
 export interface CardPaint { hex: string; name: string; code: string }
 export interface CardPart { name: string; paints: CardPaint[] }
 
-function cardPaint(p: PaintColor): CardPaint {
+function cardPaint(p: Pick<PaintColor, "hex" | "name" | "code">): CardPaint {
   const hex = validHex(p.hex) ?? "#808080";
   const name = p.name && p.name !== "custom" ? p.name : hex.toUpperCase();
   return { hex, name, code: p.code && p.code !== name ? p.code : "" };   // Citadel codes repeat the name
@@ -32,6 +32,13 @@ export function cardParts(book: Book, t: TFunction): CardPart[] {
     ...book.drawn.filter((r) => !r.blank && r.rings.length > 0)
       .map((r) => ({ name: r.name, paints: r.palette.map(cardPaint) })),
   ];
+}
+
+/** The light's paints, in painting order; nothing when the light misses the mini. */
+export function oslPart(steps: StepImageDto[], t: TFunction): CardPart[] {
+  const paints = steps.flatMap((s) => (s.paint_hex
+    ? [cardPaint({ hex: s.paint_hex, name: s.paint_name ?? "", code: s.paint_code ?? undefined })] : []));
+  return paints.length ? [{ name: t("osl.part"), paints }] : [];
 }
 
 export interface CardLayout {

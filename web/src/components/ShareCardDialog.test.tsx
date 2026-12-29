@@ -4,6 +4,7 @@ import { MantineProvider } from "@mantine/core";
 import { ShareCardDialog } from "./ShareCardDialog";
 import { drawCard } from "../lib/shareCard";
 import { useProjectStore } from "../store/projectStore";
+import * as client from "../api/client";
 
 vi.mock("react-i18next", () => { const t = (k: string) => k; return { useTranslation: () => ({ t }) }; });
 vi.mock("../lib/cutout", () => ({ photoToCanvas: async () => document.createElement("canvas") }));
@@ -39,6 +40,26 @@ describe("ShareCardDialog", () => {
     open();
     fireEvent.change(await screen.findByDisplayValue("Rat Ogre"), { target: { value: "Boss" } });
     expect(vi.mocked(drawCard).mock.lastCall![1].title).toBe("Boss");
+  });
+  it("lists the light's paints last", async () => {
+    useProjectStore.getState().setPreview("data:x", "tok", [0, 5, 0, 5], "osl1");
+    const step = { index: 0, label: "OSL Light", kind: "osl", zone_png: "", cumulative_png: "", exact_png: null,
+                   is_last: true, paint_name: "Dead White", paint_hex: "#f3f3ee", paint_code: "70.951" };
+    const steps = vi.spyOn(client, "fetchSteps")
+      .mockResolvedValue({ plans: [{ name: "__osl__", roles: [], coverage: [], steps: [step] }] });
+    open();
+    await screen.findByTestId("share-card");
+    expect(steps).toHaveBeenCalledWith("osl1", "__osl__");
+    const { parts } = vi.mocked(drawCard).mock.lastCall![1];
+    expect(parts).toHaveLength(2);
+    expect(parts[1]).toEqual({ name: "osl.part", paints: [{ hex: "#f3f3ee", name: "Dead White", code: "70.951" }] });
+  });
+  it("still makes the card, and says so, when the light's paints cannot be loaded", async () => {
+    useProjectStore.getState().setPreview("data:x", "tok", [0, 5, 0, 5], "osl1");
+    vi.spyOn(client, "fetchSteps").mockRejectedValue(new client.TokenExpiredError());
+    open();
+    expect(await screen.findByText("card.no_osl")).toBeTruthy();
+    expect(vi.mocked(drawCard).mock.lastCall![1].parts).toHaveLength(1);
   });
   it("downloads, and offers Share only where files can be shared", async () => {
     open();

@@ -255,6 +255,7 @@
     "input": "No se detecta ninguna mini: prueba con un fondo más liso u otra foto."
   },
   "card": {
+    "no_osl": "No se pudieron cargar las pinturas de OSL y no aparecen en la tarjeta. Vuelve a analizar y ábrela otra vez.",
     "button": "Tarjeta para compartir",
     "title": "Tarjeta para compartir",
     "name": "Título de la tarjeta",
