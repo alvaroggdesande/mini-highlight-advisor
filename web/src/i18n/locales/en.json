@@ -267,6 +267,15 @@
     "failed": "The card could not be made. Upload the photo again and retry.",
     "alt": "Card with the bare mini, the painted plan and its paints"
   },
+  "picture": {
+    "choose": "Choose a picture",
+    "another": "Another picture",
+    "private": "It stays on your device.",
+    "hint": "Tap a colour, here or in the picture, to use it for {{name}}. Tap another region below to colour that one.",
+    "use": "Use {{hex}}",
+    "alt": "Your picture. Tap it to pick a colour.",
+    "unreadable": "This picture could not be opened. Try a JPG or PNG."
+  },
   "osl": {
     "part": "OSL",
     "nothing": "The light does not reach the mini. Move it closer or give it more reach.",
@@ -304,6 +313,7 @@
     "all_regions": "All regions",
     "only_region": "Only {{name}}",
     "from_main": "From a main colour",
+    "from_picture": "A picture",
     "from_one": "Shades of one colour",
     "from_recipe": "A saved recipe",
     "save_share": "Save and share"

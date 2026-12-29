@@ -8,10 +8,12 @@ import type { PaintColor } from "../../api/types";
 import { StepSection } from "../StepSection";
 import { BandCard } from "./BandCard";
 import { GeneratePanel } from "./GeneratePanel";
+import { PicturePanel } from "./PicturePanel";
+import type { Picture } from "./PicturePanel";
 import { RampEditor } from "./RampEditor";
 import { RecipeLoader } from "./RecipeLoader";
 
-type Source = "scheme" | "ramp" | "recipe";
+type Source = "scheme" | "ramp" | "recipe" | "picture";
 
 const outOfOrder = (palette: PaintColor[]) => paletteHasValidHexes(palette) && isRampOutOfOrder(palette);
 
@@ -24,6 +26,7 @@ export function ColoursStep() {
   const canUndo = useProjectStore((s) => s.undoSnapshot !== null);
   const [open, setOpen] = useState(false);          // the selected region's layers
   const [source, setSource] = useState<Source | null>(null);
+  const [picture, setPicture] = useState<Picture | null>(null);   // kept while the panel is closed
 
   if (!book) return null;
   const regions = [
@@ -37,6 +40,7 @@ export function ColoursStep() {
     scheme: `${t("studio.from_main")} · ${t("studio.all_regions")}`,
     ramp: `${t("studio.from_one")} · ${current.name}`,
     recipe: `${t("studio.from_recipe")} · ${current.name}`,
+    picture: `${t("studio.from_picture")} · ${current.name}`,
   };
 
   return (
@@ -50,6 +54,7 @@ export function ColoursStep() {
               <Menu.Label>{t("studio.all_regions")}</Menu.Label>
               <Menu.Item onClick={() => setSource("scheme")}>{t("studio.from_main")}</Menu.Item>
               <Menu.Label>{t("studio.only_region", { name: current.name })}</Menu.Label>
+              <Menu.Item onClick={() => setSource("picture")}>{t("studio.from_picture")}</Menu.Item>
               <Menu.Item onClick={() => setSource("ramp")}>{t("studio.from_one")}</Menu.Item>
               <Menu.Item onClick={() => setSource("recipe")}>{t("studio.from_recipe")}</Menu.Item>
             </Menu.Dropdown>
@@ -63,6 +68,7 @@ export function ColoursStep() {
             <ActionIcon size="sm" variant="subtle" aria-label={t("paint.close")} onClick={() => setSource(null)}>✕</ActionIcon>
           </Group>
           {source === "scheme" && <GeneratePanel onDone={() => setSource(null)} />}
+          {source === "picture" && <PicturePanel picture={picture} onPicture={setPicture} regionName={current.name} />}
           {/* Keyed by region: a colour seeded from one region must not carry over to another. */}
           {source === "ramp" && <RampEditor key={current.id} />}
           {source === "recipe" && <RecipeLoader key={current.id} onRecipeLoaded={() => setSource(null)} />}
