@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { act, render, screen, fireEvent } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
 import { StudioPanel } from "./StudioPanel";
 import { useProjectStore } from "../store/projectStore";
@@ -18,12 +18,11 @@ const reset = () => useProjectStore.setState(useProjectStore.getInitialState(), 
 describe("StudioPanel", () => {
   beforeEach(() => { reset(); useProjectStore.getState().initFromPhoto(photo()); });
 
-  it("renders a sticky preview column and an editor column", () => {
+  it("puts the preview before the editor, so the regions sit below it on a phone", () => {
     render(<MantineProvider><StudioPanel onGoToPaint={() => {}} /></MantineProvider>);
     const preview = screen.getByTestId("studio-preview");
-    expect(preview).toBeTruthy();
-    expect(preview.style.position).toBe("sticky");
-    expect(screen.getByTestId("studio-editor")).toBeTruthy();
+    const editor = screen.getByTestId("studio-editor");
+    expect(preview.compareDocumentPosition(editor) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("'see painting steps' is disabled until the first result, then calls onGoToPaint", () => {
@@ -36,6 +35,16 @@ describe("StudioPanel", () => {
     rerender(<MantineProvider><StudioPanel onGoToPaint={go} /></MantineProvider>);
     fireEvent.click(btn());
     expect(go).toHaveBeenCalledOnce();
+  });
+
+  it("the share card waits for a finished, up-to-date preview", () => {
+    render(<MantineProvider><StudioPanel onGoToPaint={() => {}} /></MantineProvider>);
+    const btn = () => screen.getByRole("button", { name: "card.button" });
+    expect(btn()).toBeDisabled();
+    act(() => useProjectStore.getState().setPreview("data:x", "tok", [0, 5, 0, 5]));
+    expect(btn()).toBeEnabled();
+    act(() => useProjectStore.getState().setAnalyzing(true));
+    expect(btn()).toBeDisabled();
   });
 
   it("shows the photo-quality alert when a check fails", () => {

@@ -6,14 +6,14 @@ import { useProjectStore, activeAngleOf } from "../store/projectStore";
 import { StepList } from "./StepList";
 import { PaintAlong } from "./PaintAlong";
 import { ErrorNotice } from "./ErrorNotice";
-import type { RegionPlanDto, RegionPayload, PlansManifest, StepsResponse } from "../api/types";
+import type { Crop, RegionPlanDto, RegionPayload, PlansManifest, StepsResponse } from "../api/types";
 
 const WHOLE_MINI_PLAN = "Whole mini";   // backend plan name (pipeline.WHOLE_MINI) — display translated
 
 /** Re-run analyze for the active angle to mint a fresh result token (used when a
  *  cached token has expired after a worker restart). Returns the new token. */
 async function reanalyze(
-  setPreview: (png: string, token: string) => void,
+  setPreview: (png: string, token: string, crop?: Crop) => void,
 ): Promise<string> {
   const { angles, activeAngle } = useProjectStore.getState();
   const a = angles[activeAngle];
@@ -22,7 +22,7 @@ async function reanalyze(
     .filter((r) => !r.blank && r.rings.length > 0)
     .map((r) => ({ name: r.name, rings: r.rings, palette: r.palette, coverage: r.coverage, material: r.material }));
   const res = await analyze({ photo_id: a.photoId, whole: a.book.whole, regions, settings: a.settings });
-  setPreview(res.preview_png, res.result_token);
+  setPreview(res.preview_png, res.result_token, res.crop);
   return res.result_token;
 }
 

@@ -250,6 +250,19 @@
     "resolution": "La mini sale pequeña en el encuadre: acércate o recorta para que ocupe casi toda la foto.",
     "input": "No se detecta ninguna mini: prueba con un fondo más liso u otra foto."
   },
+  "card": {
+    "button": "Tarjeta para compartir",
+    "title": "Tarjeta para compartir",
+    "name": "Título de la tarjeta",
+    "bare": "Sin pintar",
+    "plan": "Plan",
+    "made_with": "Hecho con",
+    "more": "+{{n}} más",
+    "download": "Descargar",
+    "share": "Compartir",
+    "failed": "No se pudo crear la tarjeta. Vuelve a subir la foto e inténtalo de nuevo.",
+    "alt": "Tarjeta con la mini sin pintar, el plan de pintura y sus pinturas"
+  },
   "studio": {
     "go_to_paint": "Ver pasos de pintura →",
     "step_regions": "Regiones",
