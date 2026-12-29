@@ -24,6 +24,19 @@ export function StepPaintGuide({ step }: { step: StepImageDto }) {
   </Text>;
 }
 
+const OSL_TIP: Record<string, string> = {
+  "OSL Light": "osl.tip_light", "OSL Wide Glaze": "osl.tip_wide",
+  "OSL Tight Glaze": "osl.tip_tight", "OSL Bright Spots": "osl.tip_bright",
+};
+
+/** How to paint an OSL step; nothing for the usual layers. */
+export function StepTip({ step }: { step: StepImageDto }) {
+  const { t } = useTranslation();
+  const tip = step.kind === "osl" && OSL_TIP[step.label];
+  if (!tip) return null;
+  return <Text size="sm" mb="xs">{t(tip)}{step.dark_beneath && ` ${t("osl.tip_dark")}`}</Text>;
+}
+
 export function StepHeader({ step }: { step: StepImageDto }) {
   const { t } = useTranslation();
   const role = t(ROLE_KEY[step.label] ?? step.label);

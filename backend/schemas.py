@@ -125,7 +125,7 @@ class RecipeModel(BaseModel):
 class StepImageDto(BaseModel):
     index: int
     label: str
-    kind: str  # "band" | "edge" | "shade"
+    kind: str  # "band" | "edge" | "shade" | "osl"
     zone_png: str
     cumulative_png: str
     exact_png: str | None
@@ -134,6 +134,7 @@ class StepImageDto(BaseModel):
     paint_hex: str | None = None
     paint_code: str | None = None
     paint_finish: str | None = None
+    dark_beneath: bool = False   # osl only: needs a light undercoat to show
 
 
 class RegionPlanDto(BaseModel):

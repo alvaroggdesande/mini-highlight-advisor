@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Center, CloseButton, Group, Loader, Modal, NativeSelect, Progress, SegmentedControl, Text } from "@mantine/core";
+import { OSL_PLAN } from "../api/types";
 import type { RegionPlanDto } from "../api/types";
 import { useWakeLock } from "../hooks/useWakeLock";
 import { loadStep, saveStep } from "../lib/paintProgress";
 import { ErrorNotice } from "./ErrorNotice";
-import { StepHeader, StepPaintGuide } from "./StepPaint";
+import { StepHeader, StepPaintGuide, StepTip } from "./StepPaint";
 
 type View = "zone" | "after" | "final";
 
@@ -49,7 +50,8 @@ export function PaintAlong({ photoId, parts, active, partName, plan, error, onSe
             onSelectPart={onSelectPart} onClose={onClose} />
         : error
           ? <ErrorNotice message={t("errors.steps")} detail={error} onRetry={onRetry} />
-          : !plan && <Center flex={1}><Loader /></Center>}
+          : plan ? plan.name === OSL_PLAN && <Text p="md">{t("osl.nothing")}</Text>
+          : <Center flex={1}><Loader /></Center>}
     </Modal>
   );
 }
@@ -98,6 +100,7 @@ function Steps({ plan, photoId, part, nextPart, partName, onSelectPart, onClose 
         <Text size="xs" c="dimmed" aria-live="polite">{t("paint.step_of", { n: index + 1, total })}</Text>
         <StepHeader step={step} />
         {step.paint_hex && <StepPaintGuide step={step} />}
+        <StepTip step={step} />
         <Group grow gap="sm" wrap="nowrap" preventGrowOverflow={false}>
           <Button size="lg" variant="default" disabled={index === 0} onClick={() => go(index - 1)}>{t("paint.back")}</Button>
           <Button size="lg" onClick={last ? finishPart : () => go(index + 1)}>

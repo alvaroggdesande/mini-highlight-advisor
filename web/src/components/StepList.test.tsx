@@ -28,6 +28,18 @@ const plan: RegionPlanDto = {
 };
 
 describe("StepList", () => {
+  it("explains OSL steps, and warns only where the paint beneath is dark", () => {
+    const osl = (i: number, label: string, dark: boolean) =>
+      ({ ...makeStep(i, i === 1), exact_png: null, kind: "osl", label, dark_beneath: dark });
+    const plan = { name: "__osl__", roles: [], coverage: [], steps: [osl(0, "OSL Light", false), osl(1, "OSL Wide Glaze", true)] };
+    const { rerender } = render(<MantineProvider><StepList plan={plan} /></MantineProvider>);
+    expect(screen.getByText("osl.hint")).toBeTruthy();
+    expect(screen.getByText("osl.tip_light")).toBeTruthy();
+    expect(screen.getByText("osl.tip_wide osl.tip_dark")).toBeTruthy();
+    rerender(<MantineProvider><StepList plan={{ ...plan, steps: [] }} /></MantineProvider>);
+    expect(screen.getByText("osl.nothing")).toBeTruthy();
+  });
+
   it("renders the step label for each step", () => {
     render(<MantineProvider><StepList plan={plan} /></MantineProvider>);
     expect(screen.getByText("roles.shadow")).toBeTruthy();

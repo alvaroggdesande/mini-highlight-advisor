@@ -113,3 +113,39 @@ def test_bad_glow_values_are_refused():
             "photo_id": up["photo_id"], "whole": up["default_whole"],
             "settings": {"glow": {**GLOW, **bad}}})
         assert r.status_code == 422, bad
+
+
+def _osl_steps(res):
+    return client.get("/api/steps", params={"token": res["osl_token"], "plan": "__osl__"})
+
+
+def test_osl_steps_come_with_real_paints_from_the_plans_brand():
+    up = _upload()
+    res = _analyze(up, glow={**GLOW, "x": 100, "y": 100})
+    plan = _osl_steps(res).json()["plans"][0]
+    assert len(plan["steps"]) >= 3 and all(s["kind"] == "osl" for s in plan["steps"])
+    codes = [s["paint_code"] for s in plan["steps"]]
+    assert len(set(codes)) == len(codes)
+    brand = up["default_whole"]["palette"][0]["brand"]
+    by_code = {p.code: p for p in load_catalog()}
+    assert {by_code[c].brand for c in codes} == {brand}
+    glazes = [lab_of_hex(s["paint_hex"])[0] for s in plan["steps"] if s["label"] != "OSL Light"]
+    assert glazes == sorted(glazes)
+    # The usual steps are untouched and do not list the OSL part.
+    names = [p["name"] for p in client.get("/api/plans", params={"token": res["result_token"]}).json()["plans"]]
+    assert "__osl__" not in names
+
+
+def test_osl_token_follows_the_light_and_is_absent_without_one():
+    up = _upload()
+    a, b = _analyze(up, glow=GLOW), _analyze(up, glow={**GLOW, "x": 50})
+    assert a["osl_token"] != b["osl_token"] and a["result_token"] == b["result_token"]
+    plain = _analyze(up)
+    assert plain["osl_token"] is None
+    r = client.get("/api/steps", params={"token": plain["result_token"], "plan": "__osl__"})
+    assert r.status_code == 404
+
+
+def test_light_far_from_the_mini_gives_no_steps_instead_of_an_error():
+    r = _osl_steps(_analyze(_upload(), glow={**GLOW, "x": -9000}))
+    assert r.status_code == 200 and r.json()["plans"][0]["steps"] == []

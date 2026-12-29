@@ -49,7 +49,7 @@ export interface Angle {
   id: string; label: string;
   photoId?: string; width?: number; height?: number; qualityChecks: QualityCheck[];
   book: Book; settings: Settings;
-  preview?: string; resultToken?: string; crop?: Crop; error?: string;
+  preview?: string; resultToken?: string; oslToken?: string; crop?: Crop; error?: string;
   analyzing?: boolean; analyzeNonce?: number;   // runtime-only, never persisted
 }
 
@@ -73,7 +73,7 @@ interface State {
   setCoverage(cov: number[]): void;
   setBandCount(n: number): void;
   removeBand(i: number): void;
-  setPreview(png: string, token: string, crop?: Crop): void;
+  setPreview(png: string, token: string, crop?: Crop, oslToken?: string | null): void;
   setError(msg?: string): void;
   setAnalyzing(on: boolean, angleId?: string): void;   // default: the active angle
   retryAnalyze(): void;
@@ -266,8 +266,8 @@ export const useProjectStore = create<State>((set) => ({
     return { ...b, drawn };
   })),
 
-  setPreview: (png, token, crop) => set((s) =>
-    patchAngle(s, s.activeAngle, (a) => ({ ...a, preview: png, resultToken: token, crop, error: undefined }))),
+  setPreview: (png, token, crop, oslToken) => set((s) =>
+    patchAngle(s, s.activeAngle, (a) => ({ ...a, preview: png, resultToken: token, crop, oslToken: oslToken ?? undefined, error: undefined }))),
 
   setError: (msg) => set((s) => patchAngle(s, s.activeAngle, (a) => ({ ...a, error: msg }))),
 

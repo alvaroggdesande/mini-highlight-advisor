@@ -19,7 +19,11 @@
     "bright_highlight": "Iluminado brillante",
     "edge_highlight": "Resalte de borde",
     "extreme_edge_highlight": "Resalte de borde extremo",
-    "recess_shade": "Sombreado de receso"
+    "recess_shade": "Sombreado de receso",
+    "osl_light": "La propia luz",
+    "osl_wide": "Veladura amplia",
+    "osl_tight": "Veladura más cerrada",
+    "osl_bright": "Puntos de luz"
   },
   "technique": {
     "material": "Acabado",
@@ -262,6 +266,16 @@
     "share": "Compartir",
     "failed": "No se pudo crear la tarjeta. Vuelve a subir la foto e inténtalo de nuevo.",
     "alt": "Tarjeta con la mini sin pintar, el plan de pintura y sus pinturas"
+  },
+  "osl": {
+    "part": "OSL",
+    "nothing": "La luz no llega a la mini. Acércala o dale más alcance.",
+    "hint": "Experimental. Píntalo al final, sobre la mini terminada. Las zonas se estiman a partir de una sola foto: sáltate lo que la luz no pueda alcanzar. Si has oscurecido el resto, pinta la mini un poco más oscura de lo normal.",
+    "tip_light": "Pinta la fuente de luz casi blanca. Nada más en la mini debería ser más brillante.",
+    "tip_wide": "Diluye mucho la pintura, para que se siga viendo el color de debajo. Ve sumando varias capas.",
+    "tip_tight": "Un poco menos diluida, y solo en las superficies que miran a la luz.",
+    "tip_bright": "Toques pequeños en los bordes y relieves más cercanos a la luz.",
+    "tip_dark": "Gran parte de esta zona es oscura: pon antes una capa fina de gris claro, o la veladura apenas se verá."
   },
   "glow": {
     "add": "+ Añadir OSL (efecto de luz)",

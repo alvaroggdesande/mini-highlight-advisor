@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from mini_highlight_advisor.glow import Glow, apply_glow
+from mini_highlight_advisor.glow import Glow, apply_glow, glow_steps
 
 GREEN = np.array([60, 255, 70], np.float32)
 
@@ -66,3 +66,29 @@ def test_mini_missing_or_filling_the_whole_picture_is_fine(fill):
     preview = np.full((200, 200, 3), 120, np.uint8)
     out = apply_glow(preview, preview, np.full((200, 200), fill), _glow(y=100))[..., 1].astype(int)
     assert (out[100, 100] > out[0, 0]) == fill
+
+
+def test_steps_go_from_the_light_to_wide_to_tight_and_end_at_the_preview():
+    ball, glow = _ball(), _glow(y=150)
+    steps = glow_steps(*ball, glow)
+    assert [s.label for s in steps] == ["OSL Light", "OSL Wide Glaze", "OSL Tight Glaze", "OSL Bright Spots"]
+    light, wide, tight, bright = (s.zone for s in steps)
+    assert light[150, 100] and not (light & wide).any()
+    assert wide.sum() > tight.sum() > bright.sum() > 0
+    assert (bright <= tight).all() and (tight <= wide).all()
+    assert not (wide & ~ball[2]).any()
+    assert np.array_equal(steps[-1].after, apply_glow(*ball, glow))
+    brightness = [int(s.after.astype(int).sum()) for s in steps]
+    assert brightness == sorted(brightness)
+
+
+def test_steps_with_nothing_to_paint_are_left_out():
+    assert "OSL Light" not in [s.label for s in glow_steps(*_ball(), _glow(y=199))]
+    assert glow_steps(*_ball(), _glow(x=-5000)) == []
+
+
+def test_steps_say_when_the_paint_beneath_is_dark():
+    dark = glow_steps(*_ball((30, 28, 26)), _glow(y=150))
+    pale = glow_steps(*_ball((196, 141, 130)), _glow(y=150))
+    assert [s.dark_beneath for s in dark] == [False, True, True, True]
+    assert not any(s.dark_beneath for s in pale)

@@ -27,7 +27,7 @@ export interface PhotoResponse {
 }
 /** Where the preview sits in the photo: [y0, y1, x0, x1] in pixels. */
 export type Crop = [number, number, number, number];
-export interface AnalyzeResponse { preview_png: string; result_token: string; crop?: Crop; }
+export interface AnalyzeResponse { preview_png: string; result_token: string; crop?: Crop; osl_token?: string | null; }
 export interface SamplePhoto { id: string; name: string; has_book?: boolean; }
 /** Ready-made regions + palettes for a sample photo. */
 export interface SampleBook {
@@ -76,7 +76,7 @@ export const SURFACES = [
 export interface StepImageDto {
   index: number;
   label: string;
-  kind: string;  // "band" | "edge" | "shade"
+  kind: string;  // "band" | "edge" | "shade" | "osl"
   zone_png: string;
   cumulative_png: string;
   exact_png: string | null;
@@ -85,7 +85,11 @@ export interface StepImageDto {
   paint_hex?: string | null;
   paint_code?: string | null;
   paint_finish?: string | null;
+  dark_beneath?: boolean;   // osl: a glaze alone would hardly show here
 }
+
+/** Plan name of the OSL painting steps (backend OSL_PLAN). Shown translated. */
+export const OSL_PLAN = "__osl__";
 
 export interface RegionPlanDto {
   name: string;
