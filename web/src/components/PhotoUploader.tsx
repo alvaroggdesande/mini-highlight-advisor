@@ -7,7 +7,9 @@ import { useProjectStore } from "../store/projectStore";
 import { useCutout } from "../hooks/useCutout";
 import { downscaleImage } from "../lib/downscale";
 import { ErrorNotice } from "./ErrorNotice";
+import { HowItWorks } from "./HowItWorks";
 import { PhotoTips } from "./PhotoTips";
+import { track } from "../lib/track";
 
 export function PhotoUploader() {
   const { t } = useTranslation();
@@ -21,9 +23,9 @@ export function PhotoUploader() {
 
   useEffect(() => { listSamplePhotos().then(setSamples).catch(() => setSamples([])); }, []);
 
-  async function handleBlob(blob: Blob, name: string, book?: SampleBook) {
+  async function handleBlob(blob: Blob, name: string, step: string, book?: SampleBook) {
     setBusy(true); setError(null);
-    try { initFromPhoto(await uploadPhoto(await downscaleImage(blob), name), book); }
+    try { initFromPhoto(await uploadPhoto(await downscaleImage(blob), name), book); track(step); }
     catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
@@ -34,7 +36,7 @@ export function PhotoUploader() {
     try {
       const photo = await downscaleImage(file);
       const cut = await cutOut(photo);
-      if (cut) await handleBlob(cut, cut === photo ? file.name : "cutout.png");
+      if (cut) await handleBlob(cut, cut === photo ? file.name : "cutout.png", "own photo uploaded");
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
@@ -44,7 +46,7 @@ export function PhotoUploader() {
     try {
       const [blob, book] = await Promise.all([
         samplePhotoBlob(s.id), s.has_book ? sampleBook(s.id) : undefined]);
-      await handleBlob(blob, `${s.id}.png`, book);
+      await handleBlob(blob, `${s.id}.png`, "sample opened", book);
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
@@ -64,6 +66,7 @@ export function PhotoUploader() {
           </Group>
         ))}
       </Group>
+      <HowItWorks />
       <Button size="md" style={{ alignSelf: "flex-start" }} loading={busy} onClick={() => fileRef.current?.click()}>
         {t("upload.button")}
       </Button>

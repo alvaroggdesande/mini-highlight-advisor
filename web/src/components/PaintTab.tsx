@@ -7,6 +7,7 @@ import { StepList } from "./StepList";
 import { PaintAlong } from "./PaintAlong";
 import { ErrorNotice } from "./ErrorNotice";
 import { OSL_PLAN } from "../api/types";
+import { track } from "../lib/track";
 import type { Crop, RegionPlanDto, RegionPayload, PlansManifest, StepsResponse } from "../api/types";
 
 const WHOLE_MINI_PLAN = "Whole mini";   // backend plan name (pipeline.WHOLE_MINI) — display translated
@@ -51,6 +52,8 @@ export function PaintTab({ active: visible = true }: { active?: boolean } = {}) 
   const [retryNonce, setRetryNonce] = useState(0);
   const [following, setFollowing] = useState(false);
   const loadedNamesToken = useRef<string | undefined>(undefined);
+
+  useEffect(() => { if (visible && token) track("painting steps opened"); }, [visible, token]);
 
   // Load the region manifest (names only) whenever the result token changes.
   useEffect(() => {
