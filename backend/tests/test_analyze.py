@@ -34,7 +34,7 @@ def test_analyze_returns_preview_and_token():
     r = client.post("/api/analyze", json=req)
     assert r.status_code == 200
     body = r.json()
-    assert body["preview_png"].startswith("data:image/png;base64,")
+    assert body["preview_png"].startswith("data:image/jpeg;base64,")
     assert len(body["result_token"]) == 16
 
 
@@ -65,7 +65,7 @@ def test_analyze_with_region_returns_preview_and_token():
     r = client.post("/api/analyze", json=req)
     assert r.status_code == 200
     body = r.json()
-    assert body["preview_png"].startswith("data:image/png;base64,")
+    assert body["preview_png"].startswith("data:image/jpeg;base64,")
     assert len(body["result_token"]) == 16
 
 
