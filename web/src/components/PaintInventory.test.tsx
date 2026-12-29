@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { act, render, screen, fireEvent } from "@testing-library/react";
 import { it, expect, vi, beforeEach } from "vitest";
 import { MantineProvider } from "@mantine/core";
 import { PaintInventory } from "./PaintInventory";
@@ -19,13 +19,12 @@ function seedCatalog(codes: string[], ownedCodes: string[] = []) {
   useCatalogStore.setState({
     paints: codes.map((c) => fakePaint(c)),
     status: "ready",
-    ownedCodes: new Set(ownedCodes),
-    collectionStatus: "ready",
+    ownedCodes: new Set(ownedCodes),
   });
 }
 
 beforeEach(() => {
-  useCatalogStore.setState({ paints: [], status: "idle", ownedCodes: new Set(), collectionStatus: "idle" });
+  useCatalogStore.setState({ paints: [], status: "idle", ownedCodes: new Set() });
   vi.restoreAllMocks();
 });
 
@@ -132,4 +131,29 @@ it("builds a long catalogue 100 rows at a time", () => {
   expect(screen.getAllByRole("checkbox")).toHaveLength(100);
   fireEvent.click(screen.getByText(/paints.show_more/));
   expect(screen.getAllByRole("checkbox")).toHaveLength(150);
+});
+
+it("'Mine' lists only owned paints, and search works in it", () => {
+  seedCatalog(["C1", "C2", "C3"], ["C1", "C2"]);
+  render(<MantineProvider><PaintInventory /></MantineProvider>);
+  fireEvent.click(screen.getByRole("radio", { name: /paints.mine \(2\)/ }));
+  expect(screen.getAllByRole("checkbox")).toHaveLength(2);
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "C2" } });
+  expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+});
+
+it("a paint unticked in 'Mine' stays there to be ticked again", () => {
+  seedCatalog(["C1", "C2"], ["C1"]);
+  render(<MantineProvider><PaintInventory /></MantineProvider>);
+  fireEvent.click(screen.getByRole("radio", { name: /paints.mine/ }));
+  act(() => useCatalogStore.setState({ ownedCodes: new Set() }));
+  expect(screen.getByRole("checkbox")).not.toBeChecked();
+});
+
+it("an empty 'Mine' says what to do, and a code equal to the name is not repeated", () => {
+  useCatalogStore.setState({ paints: [fakePaint("White Scar", "White Scar")], status: "ready", ownedCodes: new Set() });
+  render(<MantineProvider><PaintInventory /></MantineProvider>);
+  expect(screen.getAllByText("White Scar")).toHaveLength(1);
+  fireEvent.click(screen.getByRole("radio", { name: /paints.mine/ }));
+  expect(screen.getByText("paints.none_owned")).toBeInTheDocument();
 });

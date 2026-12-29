@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { Crop, PhotoResponse, SampleBook, Settings, Whole, PaintColor, QualityCheck, ProjectManifestDto } from "../api/types";
 import { newId } from "../lib/id";
+import { defaultCoverage } from "../lib/roles";
 import i18next from "i18next";
 
 /** Default label for the n-th angle, translated once i18n is initialised (main.tsx). */
@@ -138,13 +139,6 @@ function patchAngle(s: State, i: number, fn: (a: Angle) => Angle): Partial<State
   return { angles };
 }
 
-/** Layer sizes for a new region: shadow widest, top highlight thinnest.
- *  Mirrors default_coverage() in palette.py. */
-export function defaultCoverage(n: number): number[] {
-  const total = (n * (n + 1)) / 2;
-  return Array.from({ length: n }, (_, i) => (n - i) / total);
-}
-
 /** A new region starts with the whole mini's paints, so it never turns flat grey. */
 function newRegion(book: Book): DrawnRegion {
   const n = book.whole.palette.length;
@@ -154,6 +148,12 @@ function newRegion(book: Book): DrawnRegion {
     coverage: defaultCoverage(n),
     material: "matte", blank: false,
   };
+}
+
+/** A region with new paints. Its areas must match them one to one, or the server cannot paint it. */
+function withPalette<R extends { palette: PaintColor[]; coverage: number[] }>(region: R, palette: PaintColor[]): R {
+  const coverage = region.coverage.length === palette.length ? region.coverage : defaultCoverage(palette.length);
+  return { ...region, palette, coverage };
 }
 
 const INITIAL_STATE = { activeAngle: 0, angles: [] as Angle[], projectName: null as string | null, slug: null as string | null, undoSnapshot: null as { angle: number; book: Book } | null };
@@ -319,9 +319,9 @@ export const useProjectStore = create<State>((set) => ({
   })),
 
   setPaletteAt: (g, palette) => set((s) => patchBook(s, (b) => {
-    if (g === 0) return { ...b, whole: { ...b.whole, palette } };
+    if (g === 0) return { ...b, whole: withPalette(b.whole, palette) };
     const drawn = b.drawn.slice();
-    drawn[g - 1] = { ...drawn[g - 1], palette };
+    drawn[g - 1] = withPalette(drawn[g - 1], palette);
     return { ...b, drawn };
   })),
 
@@ -359,10 +359,10 @@ export const useProjectStore = create<State>((set) => ({
     const scheme = b.schemes.find((sc) => sc.id === id);
     if (!scheme) return b;
     const wholePal = scheme.palettes["__whole__"];
-    const whole = wholePal ? { ...b.whole, palette: wholePal.slice() } : b.whole;
+    const whole = wholePal ? withPalette(b.whole, wholePal.slice()) : b.whole;
     const drawn = b.drawn.map((r) => {
       const pal = scheme.palettes[r.id];
-      return pal ? { ...r, palette: pal.slice() } : r;
+      return pal ? withPalette(r, pal.slice()) : r;
     });
     return { ...b, whole, drawn };
   })),
@@ -384,7 +384,9 @@ export const useProjectStore = create<State>((set) => ({
       qualityChecks: [] as QualityCheck[],
       book: {
         ...a.book,
-        drawn: a.book.drawn.map((d) => ({ ...d, blank: d.blank ?? false })),
+        // Older saves could hold more areas than paints: see withPalette.
+        whole: withPalette(a.book.whole, a.book.whole.palette),
+        drawn: a.book.drawn.map((d) => ({ ...withPalette(d, d.palette), blank: d.blank ?? false })),
         anchor_id: undefined,   // runtime-only: never restored from a manifest
       },
       settings: a.settings,

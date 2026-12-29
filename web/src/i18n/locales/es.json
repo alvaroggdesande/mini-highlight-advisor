@@ -135,7 +135,14 @@
     "view_after": "Después",
     "view_final": "Queda visible"
   },
+  "storage": {
+    "here_only": "Guardado solo en este navegador. Exporta para tener una copia o pasarlo a otro dispositivo.",
+    "refused": "El navegador no ha dejado guardar. Pasa en ventanas privadas o sin espacio; exporta para conservar tus datos."
+  },
   "paints": {
+    "all": "Todas",
+    "mine": "Mías",
+    "none_owned": "Aún no has marcado pinturas. Marca las tuyas en \"Todas\".",
     "heading": "Pinturas",
     "search_placeholder": "Buscar por nombre, código o gama…",
     "owned_count": "{{owned}} / {{total}} propias",
@@ -151,6 +158,7 @@
     "show_more": "Mostrar más (quedan {{count}})"
   },
   "projects": {
+    "confirm_replace": "\"{{name}}\" ya existe. ¿Reemplazarlo?",
     "react_toggle": "Proyectos",
     "react_name_placeholder": "Nombre del proyecto",
     "react_save": "Guardar",

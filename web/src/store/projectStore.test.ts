@@ -437,3 +437,32 @@ describe("projectStore settings + anchor", () => {
     expect(s.angles[1].settings.edge_extreme).toBe(true);
   });
 });
+
+describe("paints and areas always match", () => {
+  const paints = (n: number) => Array.from({ length: n }, (_, i) => ({ name: `p${i}`, hex: "#101010" }));
+  const whole = () => activeBookOf(useProjectStore.getState())!.whole;
+  const start = (n: number, areas = n) => {
+    useProjectStore.setState(useProjectStore.getInitialState(), true);
+    useProjectStore.getState().initFromPhoto({ photo_id: "p", width: 1, height: 1, quality_checks: [],
+      default_whole: { palette: paints(n), coverage: Array(areas).fill(1 / areas), material: "matte" } });
+  };
+
+  it("a 3-paint recipe on a 5-layer region gets 3 areas; the same size keeps yours", () => {
+    start(5);
+    useProjectStore.getState().setPaletteAt(0, paints(3));
+    expect(whole().coverage).toHaveLength(3);
+    expect(whole().coverage.reduce((a, b) => a + b, 0)).toBeCloseTo(1);
+    useProjectStore.getState().setCoverage([0.6, 0.3, 0.1]);
+    useProjectStore.getState().setPaletteAt(0, paints(3));
+    expect(whole().coverage).toEqual([0.6, 0.3, 0.1]);
+  });
+
+  it("opening a project saved with too many areas repairs it", () => {
+    const region = { palette: paints(3), coverage: [0.2, 0.2, 0.2, 0.2, 0.2], material: "matte" };
+    useProjectStore.getState().initFromProject({ name: "x", slug: "x", active_angle: 0, updated_at: "", angles: [
+      { id: "a", label: "1", photo_id: "p", settings: {}, book: { whole: region, drawn: [{ ...region, id: "r", name: "cloth", rings: [] }], selected: 0, schemes: [] } },
+    ] } as any);
+    expect(whole().coverage).toHaveLength(3);
+    expect(activeBookOf(useProjectStore.getState())!.drawn[0].coverage).toHaveLength(3);
+  });
+});

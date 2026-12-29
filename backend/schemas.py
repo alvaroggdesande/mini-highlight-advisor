@@ -109,19 +109,6 @@ class MatchRequest(BaseModel):
     _validate_hex = field_validator("hex")(_normalise_hex)
 
 
-class RecipeStepModel(BaseModel):
-    label: str
-    hex: str
-    paint_ref: str | None = None
-
-    _validate_hex = field_validator("hex")(_normalise_hex)
-
-
-class RecipeModel(BaseModel):
-    name: str
-    steps: list[RecipeStepModel]
-
-
 class StepImageDto(BaseModel):
     index: int
     label: str
@@ -154,9 +141,3 @@ class PlanNameDto(BaseModel):
 
 class PlansManifestResponse(BaseModel):
     plans: list[PlanNameDto]
-
-
-class SaveProjectRequest(BaseModel):
-    name: str
-    active_angle: int = 0
-    angles: list[dict] = Field(default_factory=list)

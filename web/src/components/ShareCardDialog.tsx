@@ -4,7 +4,7 @@ import { Alert, Button, Center, Group, Loader, Modal, Stack, Text, TextInput } f
 import { useProjectStore, activeAngleOf } from "../store/projectStore";
 import { photoToCanvas } from "../lib/cutout";
 import { cardFileName, cardParts, drawCard, oslPart } from "../lib/shareCard";
-import { fetchSteps } from "../api/client";
+import { fetchPhotoImage, fetchSteps } from "../api/client";
 import { OSL_PLAN, type StepImageDto } from "../api/types";
 
 /** The OSL steps, or null when the server no longer has them. */
@@ -41,7 +41,7 @@ export function ShareCardDialog({ onClose }: { onClose: () => void }) {
     (async () => {
       try {
         if (!angle?.photoId || !angle.preview || !angle.crop) throw new Error("no preview");
-        const res = await fetch(`/api/photo/${angle.photoId}/image`);
+        const res = await fetchPhotoImage(angle.photoId);
         if (!res.ok) throw new Error(`photo: ${res.status}`);
         const [photo, plan, steps] = await Promise.all([
           res.blob().then(photoToCanvas), loadImage(angle.preview), loadOsl(angle.oslToken)]);

@@ -1,32 +1,27 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Divider, Group, Stack, Text } from "@mantine/core";
-import { exportCollection, importCollection } from "../api/client";
+import { downloadFile, jsonBlob, listInFile } from "../lib/browserStore";
 import { useCatalogStore } from "../store/catalogStore";
 import { PaintInventory } from "./PaintInventory";
 
 export function PaintsTab() {
   const { t } = useTranslation();
-  const setOwnedFromImport = useCatalogStore((s) => s.setOwnedFromImport);
+  const addOwned = useCatalogStore((s) => s.addOwned);
+  const notSaved = useCatalogStore((s) => s.notSaved);
   const ownedCodes = useCatalogStore((s) => s.ownedCodes);
   const [importing, setImporting] = useState(false);
   const [message, setMessage] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  async function handleExport() {
-    const blob = await exportCollection();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a"); a.href = url; a.download = "my_paints.json"; a.click();
-    URL.revokeObjectURL(url);
-  }
+  const handleExport = () => downloadFile(jsonBlob({ owned: [...ownedCodes].sort() }), "my_paints.json");
 
   async function handleImport(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]; if (!file) return;
     setImporting(true); setMessage(null);
     try {
-      const res = await importCollection(file);
-      setOwnedFromImport(res.owned);
-      setMessage({ kind: "ok", text: t("paints.import_success", { count: res.owned.length }) });
+      const count = addOwned(listInFile(await file.text(), "owned"));
+      setMessage({ kind: "ok", text: t("paints.import_success", { count }) });
     } catch (err) {
       setMessage({ kind: "err", text: t("paints.import_error", { err: String(err) }) });
     } finally { setImporting(false); if (fileRef.current) fileRef.current.value = ""; }
@@ -37,7 +32,8 @@ export function PaintsTab() {
       <PaintInventory />
       <Divider />
       <Stack gap="xs">
-        <Text size="xs" c="dimmed">{t("paints.manage_section")}</Text>
+        <Text size="xs" c="dimmed">{t("paints.manage_section")} · {t("storage.here_only")}</Text>
+        {notSaved && <Text size="sm" c="red">{t("storage.refused")}</Text>}
         <Group gap="xs" wrap="wrap">
           {ownedCodes.size > 0 && (
             <Button size="xs" variant="default" onClick={handleExport}>{t("paints.export_btn")}</Button>

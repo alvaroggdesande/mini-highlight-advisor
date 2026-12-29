@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { uploadPhoto, listSamplePhotos } from "./client";
+import { analyze, uploadPhoto, listSamplePhotos } from "./client";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -82,24 +82,6 @@ describe("fetchPlanNames", () => {
   });
 });
 
-import { saveProjectApi } from "./client";
-import type { Angle } from "../store/projectStore";
-
-describe("saveProjectApi", () => {
-  it("never sends the runtime-only ★ anchor_id", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ slug: "s", name: "n", updated_at: "" }) });
-    vi.stubGlobal("fetch", fetchMock);
-    const angle = {
-      id: "a1", label: "angle 1", photoId: "p1", qualityChecks: [],
-      book: { whole: { palette: [], coverage: [], material: "matte" }, drawn: [], selected: 0, schemes: [], anchor_id: "r1" },
-      settings: { edge_hl: true, edge_extreme: false, edge_sens: 0.5, relief_cap: true, per_region_norm: false },
-    } as unknown as Angle;
-    await saveProjectApi("n", 0, [angle]);
-    const sent = JSON.parse(fetchMock.mock.calls[0][1].body);
-    expect(sent.angles[0].book).not.toHaveProperty("anchor_id");
-    expect(sent.angles[0].book.selected).toBe(0);
-  });
-});
 
 describe("rate-limit retry", () => {
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
@@ -136,5 +118,23 @@ describe("rate-limit retry", () => {
     vi.stubGlobal("fetch", fetchMock);
     await expect(listSamplePhotos()).rejects.toThrow("500 boom");
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("a server that forgot the photo", () => {
+  const ok = (b: unknown) => new Response(JSON.stringify(b)), gone = () => new Response("{}", { status: 404 });
+  it("gets it again, and the request goes through", async () => {
+    const f = vi.fn().mockResolvedValueOnce(ok({ photo_id: "p9" })).mockResolvedValueOnce(gone())
+      .mockResolvedValueOnce(ok({ photo_id: "p9" })).mockResolvedValueOnce(ok({ result_token: "t" }));
+    vi.stubGlobal("fetch", f);
+    await uploadPhoto(new Blob(["x"]));
+    expect((await analyze({ photo_id: "p9" } as any)).result_token).toBe("t");
+    expect(f.mock.calls.map((c) => c[0])).toEqual(["/api/photo", "/api/analyze", "/api/photo", "/api/analyze"]);
+  });
+  it("an unknown photo fails instead of looping", async () => {
+    const f = vi.fn(async () => gone());
+    vi.stubGlobal("fetch", f);
+    await expect(analyze({ photo_id: "never" } as any)).rejects.toThrow();
+    expect(f).toHaveBeenCalledOnce();
   });
 });
