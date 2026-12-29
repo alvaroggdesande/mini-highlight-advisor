@@ -92,3 +92,24 @@ def test_sample_without_a_plan_404s_and_thumb_is_small():
     assert client.get(f"/api/samples/photos/{plain['id']}/book").status_code == 404
     thumb = client.get(f"/api/samples/photos/{plain['id']}/thumb")
     assert max(Image.open(io.BytesIO(thumb.content)).size) <= 320
+
+
+GLOW = {"x": 40, "y": 40, "colour": "#3cff46"}
+
+
+def test_glow_changes_the_preview_but_keeps_the_painting_steps():
+    up = _upload()
+    plain, lit = _analyze(up), _analyze(up, glow=GLOW)
+    assert lit["preview_png"] != plain["preview_png"]
+    assert lit["crop"] == plain["crop"]
+    assert lit["result_token"] == plain["result_token"]
+    assert _analyze(up, glow=None)["preview_png"] == plain["preview_png"]
+
+
+def test_bad_glow_values_are_refused():
+    up = _upload()
+    for bad in ({"colour": "#12"}, {"strength": 5}, {"reach": 0}, {"dark": -1}):
+        r = client.post("/api/analyze", json={
+            "photo_id": up["photo_id"], "whole": up["default_whole"],
+            "settings": {"glow": {**GLOW, **bad}}})
+        assert r.status_code == 422, bad

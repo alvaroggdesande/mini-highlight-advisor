@@ -263,6 +263,22 @@
     "failed": "No se pudo crear la tarjeta. Vuelve a subir la foto e inténtalo de nuevo.",
     "alt": "Tarjeta con la mini sin pintar, el plan de pintura y sus pinturas"
   },
+  "glow": {
+    "add": "+ Añadir resplandor",
+    "edit": "Resplandor",
+    "title": "Resplandor",
+    "hint": "Toca la imagen para colocar la luz. Es una estimación a partir de una sola foto, para ayudarte a imaginarlo.",
+    "picture": "Vista previa con el resplandor",
+    "colour": "Color",
+    "torch": "Antorcha",
+    "plasma": "Plasma",
+    "gem": "Gema",
+    "strength": "Intensidad",
+    "reach": "Alcance",
+    "dark": "Oscurecer el resto",
+    "remove": "Quitar resplandor",
+    "done": "Listo"
+  },
   "studio": {
     "go_to_paint": "Ver pasos de pintura →",
     "step_regions": "Regiones",

@@ -263,6 +263,22 @@
     "failed": "The card could not be made. Upload the photo again and retry.",
     "alt": "Card with the bare mini, the painted plan and its paints"
   },
+  "glow": {
+    "add": "+ Add glow",
+    "edit": "Glow",
+    "title": "Glow",
+    "hint": "Tap the picture to place the light. This is an estimate from one photo, to help you imagine it.",
+    "picture": "Preview with the glow",
+    "colour": "Colour",
+    "torch": "Torch",
+    "plasma": "Plasma",
+    "gem": "Gem",
+    "strength": "Strength",
+    "reach": "Reach",
+    "dark": "Darken the rest",
+    "remove": "Remove glow",
+    "done": "Done"
+  },
   "studio": {
     "go_to_paint": "See painting steps →",
     "step_regions": "Regions",

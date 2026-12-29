@@ -7,6 +7,7 @@ import { QualityAlert } from "./QualityAlert";
 import { RegionTable } from "./RegionTable";
 import { GeneratePanel } from "./colour/GeneratePanel";
 import { BandEditor } from "./colour/BandEditor";
+import { GlowButton } from "./GlowDialog";
 import { SaveSharePanel } from "./colour/SaveSharePanel";
 import { useProjectStore, activeAngleOf } from "../store/projectStore";
 
@@ -33,7 +34,10 @@ export function StudioPanel({ onGoToPaint }: { onGoToPaint: () => void }) {
         <RegionTable />
         <GeneratePanel />
         <BandEditor />
-        <SaveSharePanel />
+        <Stack gap={4}>
+          <GlowButton />
+          <SaveSharePanel />
+        </Stack>
       </Stack>
     </div>
   );

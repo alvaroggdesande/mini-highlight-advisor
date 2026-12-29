@@ -173,7 +173,8 @@ export const useProjectStore = create<State>((set) => ({
   },
 
   addAngle: (res) => set((s) => {
-    const settings = s.angles[s.activeAngle]?.settings ?? DEFAULT_SETTINGS;
+    // The light belongs to one photo: its position means nothing on another.
+    const settings = { ...(s.angles[s.activeAngle]?.settings ?? DEFAULT_SETTINGS), glow: undefined };
     const angles = s.angles.concat(makeAngle(res, angleLabel(s.angles.length + 1), settings));
     return { angles, activeAngle: angles.length - 1 };
   }),

@@ -35,6 +35,18 @@ class WholeModel(BaseModel):
     material: str = "matte"
 
 
+class GlowModel(BaseModel):
+    """One coloured light on the preview. x, y are pixels in the uploaded photo."""
+    x: float = Field(allow_inf_nan=False)
+    y: float = Field(allow_inf_nan=False)
+    colour: str
+    strength: float = Field(0.6, ge=0, le=1)
+    reach: float = Field(0.2, gt=0, le=1)
+    dark: float = Field(0.5, ge=0, le=1)
+
+    _validate_colour = field_validator("colour")(_normalise_hex)
+
+
 class SettingsModel(BaseModel):
     edge_hl: bool = True
     edge_extreme: bool = False
@@ -42,6 +54,7 @@ class SettingsModel(BaseModel):
     relief_cap: bool = True
     per_region_norm: bool = False
     smooth_preview: bool = True
+    glow: GlowModel | None = None
 
 
 class AnalyzeRequest(BaseModel):

@@ -13,6 +13,8 @@ from mini_highlight_advisor.pipeline import (
 )
 from mini_highlight_advisor.regions import Region, polygons_to_mask
 from mini_highlight_advisor.masking import crop_box
+from mini_highlight_advisor.color import hex_to_rgb
+from mini_highlight_advisor.glow import Glow, apply_glow
 from mini_highlight_advisor.input_check import check_input
 from mini_highlight_advisor import samples
 from backend.cache import LRU
@@ -209,10 +211,18 @@ def _plan_to_dto(plan) -> RegionPlanDto:
 def analyze(req: AnalyzeRequest):
     # Preview only — no step images built or cached (keeps peak memory low).
     result = _build_result(req, with_steps=False)
-    token = hashlib.sha256((req.photo_id + req.model_dump_json()).encode("utf-8")).hexdigest()[:16]
+    # Glow only changes the preview: leaving it out keeps the painting steps already loaded.
+    plan_json = req.model_dump_json(exclude={"settings": {"glow"}})
+    token = hashlib.sha256((req.photo_id + plan_json).encode("utf-8")).hexdigest()[:16]
     result_cache.set(token, req)  # cache the small request; steps rebuilt on demand
     box = crop_box(result.mask)
     preview = _crop(result.combined_rgb, box)
+    if req.settings.glow:
+        g = req.settings.glow
+        rgb = _get_shading(req.photo_id)[0]
+        preview = apply_glow(preview, _crop(rgb, box), _crop(result.mask, box), Glow(
+            x=g.x - box[2], y=g.y - box[0], rgb=hex_to_rgb(g.colour),
+            strength=g.strength, reach=g.reach, dark=g.dark))
     # The share card cuts the bare photo with the same box, so both pictures line up.
     return {"preview_png": png_data_uri(preview), "result_token": token,
             "crop": [int(v) for v in box]}

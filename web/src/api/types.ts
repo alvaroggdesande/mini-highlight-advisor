@@ -3,10 +3,15 @@ export interface PaintColor {
   paint_range?: string | null; code?: string; finish?: string;
 }
 export interface Whole { palette: PaintColor[]; coverage: number[]; material: string; }
+/** One coloured light on the preview; x, y are photo pixels, reach is a share of the mini's height. */
+export interface Glow {
+  x: number; y: number; colour: string; strength: number; reach: number; dark: number;
+}
 export interface Settings {
   edge_hl: boolean; edge_extreme: boolean; edge_sens: number;
   relief_cap: boolean; per_region_norm: boolean;
   smooth_preview?: boolean;   // absent in older saved projects = on
+  glow?: Glow | null;
 }
 export interface RegionPayload {
   name: string; rings: number[][][];

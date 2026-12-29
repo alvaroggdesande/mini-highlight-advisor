@@ -33,6 +33,9 @@ Streamlit app now; UI-agnostic core so a web app can reuse it later.
   OSL now lives in the editor's PS-mode **Glow tab** (`ui/osl_panel.py`); the glow
   composites into the main preview via `ui/helpers.build_osl_result`, and its glazing
   steps render in the Paint tab through `results.render_osl_steps`.
+- `glow.py` — the web app's glow: one coloured light on the PREVIEW only, shape guessed from a
+  single photo (no normals), painter's-glaze colour. Optional `settings.glow` on `/api/analyze`;
+  left out of the result token so painting steps are not reloaded. `osl.py` is the PS-mode one.
 - `app.py` (repo root) — the Streamlit UI.
 
 ## Core conventions
