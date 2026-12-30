@@ -33,6 +33,14 @@ describe("RegionTable", () => {
     expect(screen.getByLabelText("region.name_aria")).toHaveProperty("value", "Cloak");
   });
 
+  it("a part without an outline on this photo offers to draw it", () => {
+    act(() => useProjectStore.getState().addAngle({ ...photo(), photo_id: "p2" }));
+    ui();
+    expect(screen.queryByLabelText(/region.visible/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "region.draw_aria" }));
+    expect(screen.getByText(`dialog:${book().drawn[0].id}`)).toBeTruthy();
+  });
+
   it("clicking a row selects it and marks it aria-selected", () => {
     const { rerender } = ui();
     fireEvent.click(screen.getByTestId("region-row-1"));

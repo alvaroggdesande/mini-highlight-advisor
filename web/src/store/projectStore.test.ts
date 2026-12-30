@@ -69,7 +69,7 @@ describe("projectStore regions + angles", () => {
     st.addRegion([[[2, 2], [3, 2], [3, 3]]], "onA1");
     const s = useProjectStore.getState();
     expect(s.angles[0].book.drawn.map((r) => r.name)).toEqual(["onA0"]);
-    expect(s.angles[1].book.drawn.map((r) => r.name)).toEqual(["onA1"]);
+    expect(s.angles[1].book.drawn.map((r) => r.name)).toEqual(["onA0", "onA1"]);   // starts with angle 0's parts
   });
 
   it("setPreview stores preview on the active angle only", () => {
@@ -425,7 +425,7 @@ describe("projectStore settings + anchor", () => {
     expect(anchorIndexOf(activeBookOf(useProjectStore.getState())!)).toBe(1);
   });
 
-  it("a new angle starts with the anchor on whole mini but inherits settings", () => {
+  it("a new angle keeps the anchor on the same part and inherits settings", () => {
     const st = useProjectStore.getState();
     st.initFromPhoto(photo("p1"));
     st.addRegion(tri, "Cloak");
@@ -433,7 +433,7 @@ describe("projectStore settings + anchor", () => {
     useProjectStore.getState().setSettings({ edge_extreme: true });
     useProjectStore.getState().addAngle(photo("p2"));
     const s = useProjectStore.getState();
-    expect(anchorIndexOf(activeBookOf(s)!)).toBe(0);
+    expect(anchorIndexOf(activeBookOf(s)!)).toBe(1);
     expect(s.angles[1].settings.edge_extreme).toBe(true);
   });
 });

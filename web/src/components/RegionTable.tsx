@@ -80,7 +80,11 @@ export function RegionTable() {
                            { value: "metallic", label: t("technique.metallic") }]} />
                 </Table.Td>
                 <Table.Td onClick={stop}>
-                  {g > 0 && (
+                  {g > 0 && book.drawn[g - 1].rings.length === 0 && (
+                    <Button size="compact-xs" variant="light" aria-label={t("region.draw_aria", { name })}
+                      onClick={() => setDialog({ regionId: id })}>{t("region.draw")}</Button>
+                  )}
+                  {g > 0 && book.drawn[g - 1].rings.length > 0 && (
                     <Group gap={4} wrap="nowrap">
                       <Checkbox size="xs" aria-label={`${t("region.visible")} ${name}`}
                         checked={!book.drawn[g - 1].blank} onChange={() => toggleBlank(g)} />
@@ -106,6 +110,9 @@ export function RegionTable() {
       </Table>
       {book.drawn.length === 0 && (
         <Text size="xs" c="dimmed">{t("region.intro")}</Text>
+      )}
+      {book.drawn.some((r) => r.rings.length === 0) && (
+        <Text size="xs" c="dimmed">{t("region.not_drawn")}</Text>
       )}
       <Button size="xs" variant="subtle" style={{ alignSelf: "flex-start" }}
         onClick={() => setDialog({})}>
